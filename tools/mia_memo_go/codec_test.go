@@ -243,12 +243,12 @@ func TestWordCandidates(t *testing.T) {
 	}
 }
 
-// TestSameAsPython: 게임의 mia_letter.py 에 적힌 값과 Go 상수가 같은지 본다.
+// TestSameAsPython: 편지 형식의 단일 상수 정의와 Go 상수가 같은지 본다.
 // 한쪽 글자만 고치면 여기서 깨진다.
 func TestSameAsPython(t *testing.T) {
-	src, err := os.ReadFile(filepath.Join("..", "..", "game", "python-packages", "mia_letter.py"))
+	src, err := os.ReadFile(filepath.Join("..", "..", "game", "python-packages", "mia_letters", "constants.py"))
 	if err != nil {
-		t.Skip("mia_letter.py 를 찾을 수 없음:", err)
+		t.Fatal("편지 상수 정의를 찾을 수 없음:", err)
 	}
 	py := map[string]string{}
 	re := regexp.MustCompile(`(?m)^([A-Z_]+) = b?"([^"]*)"`)
@@ -266,7 +266,7 @@ func TestSameAsPython(t *testing.T) {
 	}
 	for k, g := range want {
 		if p, ok := py[k]; !ok {
-			t.Errorf("mia_letter.py 에 %s 가 없음", k)
+			t.Errorf("mia_letters/constants.py 에 %s 가 없음", k)
 		} else if p != g {
 			t.Errorf("%s: 파이썬 %q / Go %q", k, p, g)
 		}

@@ -195,7 +195,7 @@ $ cue.clear_queue("ui")
 
 CUE 핸들과 예약은 현재 실행 세션에만 유효합니다. 로드와 새 파트, 메인 메뉴 진입 시 현재 재생과 예약을 초기화합니다. 재생 위치의 저장/로드 복원은 제공하지 않습니다. 기존 본편의 실제 시각 기반 세이브 문제도 해결 대상으로 확장하지 않았습니다.
 
-다른 게임에 엔진만 옮길 때 필요한 것은 `mia_cue.rpy`, `python-packages/mia_cue/`, `audio/cues.json`, 사용 음원, `fonts/`입니다. 이 프로젝트의 `mia_elapsed()`와 개발실 타이머 연동 부분은 MIA 전용입니다. 다른 프로젝트는 자체 타이머와 연동하세요. 개발실은 `config.developer`가 켜진 경우에만 F8로 엽니다.
+다른 게임에 엔진과 개발실을 옮길 때 필요한 것은 `mia_cue.rpy`, `mia_cue_studio.rpy`, `mia_cue_screens.rpy`, `python-packages/mia_cue/`, `audio/cues.json`, 사용 음원, `fonts/`입니다. 세 `.rpy` 파일은 런타임·개발실 로직·화면을 각각 담당합니다. 이 프로젝트의 `mia_elapsed()`와 개발실 타이머 연동 부분은 MIA 전용입니다. 다른 프로젝트는 자체 타이머와 연동하세요. 개발실은 `config.developer`가 켜진 경우에만 F8로 엽니다.
 
 외부 패키지는 게임 실행에 필요하지 않습니다. 합성 음원 재생성 도구만 numpy와 ffmpeg를 사용합니다. `tools/generate_test_audio.py`와 `tools/check_cues.py`는 Python 표준 라이브러리만 사용합니다.
 

@@ -26,7 +26,7 @@ def step(name, ok):
 
 def main():
     results = []
-    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", os.path.join(ROOT, "tests"), "-p", "test_letter.py"],
+    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", os.path.join(ROOT, "tests"), "-p", "test_letter*.py"],
                        capture_output=True, text=True)
     results.append(step("파이썬 시험", r.returncode == 0))
     if r.returncode:

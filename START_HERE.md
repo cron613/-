@@ -10,9 +10,11 @@
 | 폐막 · 둘만 아는 말 · 마지막 목소리 | `game/mia_closing.rpy` |
 | 쿠키 이야기 제???몽 | `game/mia_bap.rpy` |
 | 편지 · 종료 거부 · 창 제목 · 오류 연출 | `game/mia_meta.rpy` |
-| 편지 형식(잠금·인장) — **기준** | `game/python-packages/mia_letter.py` |
+| 편지 형식(잠금·인장) — **기준** | `game/python-packages/mia_letters/` (`mia_letter.py`는 호환 진입점) |
 | 게임 자체 메모장 · 메모장 띄우기 | `game/mia_memo.rpy` |
 | 소리 엔진 | `game/mia_cue.rpy`, `game/python-packages/mia_cue/` |
+| 소리 개발실 로직·화면 | `game/mia_cue_studio.rpy`, `game/mia_cue_screens.rpy` |
+| 화면 감독 도구·모듈 구조 | `screen-studio/index.html`, `docs/모듈_구조.md` |
 | 기록(관찰 오류.txt) | `game/mia_log.rpy` |
 | 켤 때 자체 수리 | `game/mia_repair.rpy` |
 | 파일 검사(게임 안) | `game/mia_integrity.rpy` |

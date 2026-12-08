@@ -28,7 +28,7 @@ init python:
     ## 다시 엔딩을 볼 때마다 49번째, 50번째 편지가 이어 붙는다. 그 회차의 기록(건너뛴 대사, 망설인 시간)이 들어간다.
     ## 파일 맨 아래에 답장을 쓰면 다음 편지에서 미아가 그 말을 인용한다. 편지를 지우면 그것도 안다.
     ## 파일의 수정 날짜는 이번 달 17일 17:07로 맞춘다.
-    ## 편지 이름·답장 표시 줄·안내 문구는 mia_letter.py 한 곳에서만 정한다 (Go 메모장도 시험으로 맞춰 봄)
+    ## 편지 이름·답장 표시 줄·안내 문구는 mia_letters/constants.py 한 곳에서만 정한다 (Go 메모장도 시험으로 맞춰 봄)
     MIA_LETTER_NAME = _mia_letter_codec.NAME
     MIA_LETTER_OLD = "언니에게.txt"   # v3.6까지 쓰던 이름. 새 편지를 쓸 때 지운다.
     MIA_REPLY_MARK = _mia_letter_codec.MARK
