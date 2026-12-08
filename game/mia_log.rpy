@@ -15,7 +15,8 @@
 ## 파일이 512KB 를 넘으면 「관찰 오류.old.txt」로 넘기고 새로 시작한다(하나만 남김). 기록하다 실패해도 게임은 그대로 간다.
 
 init -40 python:
-    import os as _ml_os, time as _ml_t, platform as _ml_pf
+    import os as _ml_os, time as _ml_t
+    _ml_pf = mia_import("platform", MiaMissingModule("platform"))
 
     MIA_LOG_NAME = "관찰 오류.txt"
     MIA_LOG_MAX = 512 * 1024

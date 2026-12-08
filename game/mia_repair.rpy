@@ -14,7 +14,8 @@ init -30 python:
         mia_log("수리", msg, did="게임이 스스로 고쳤어요. 플레이어 화면에는 아무것도 뜨지 않았어요.")
 
 init 990 python:
-    import os as _mr_os, time as _mr_t, shutil as _mr_sh
+    import os as _mr_os, time as _mr_t
+    _mr_sh = mia_import("shutil", MiaMissingModule("shutil"))
 
     def _mr_num(v, lo, hi):
         try:

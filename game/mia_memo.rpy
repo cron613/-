@@ -8,8 +8,10 @@ init -999 python:
     MIA_MEMO_MODE = _memo_os.environ.get("MIA_MEMO") == "1"
 
 init 999 python:
-    import sys as _memo_sys, subprocess as _memo_sp
-    import pygame_sdl2
+    import sys as _memo_sys
+    ## 메모장 띄우기에만 쓴다 — 없으면 게임 화면 메모장으로 (게임은 그대로 켜진다)
+    _memo_sp = mia_import("subprocess", MiaMissingModule("subprocess"))
+    pygame_sdl2 = mia_import("pygame_sdl2", MiaMissingModule("pygame_sdl2"))
 
     def mia_memo_command():
         """지금 실행 중인 게임과 같은 실행 파일로 메모장 모드를 띄울 명령."""

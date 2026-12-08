@@ -19,8 +19,10 @@ default persistent.mia_letter_reply_forged = False
 default mia_letter_whisper = ""
 
 init python:
-    import os as _mia_os, sys as _mia_sys, subprocess as _mia_sp, time as _mia_time2
-    import mia_letter as _mia_letter_codec
+    import os as _mia_os, sys as _mia_sys, time as _mia_time2
+    _mia_sp = mia_import("subprocess", MiaMissingModule("subprocess"))
+    ## 편지 모듈을 못 불러오면 편지만 빠진다(이야기는 끝까지) — game/mia_fallback.rpy
+    _mia_letter_codec = mia_import("mia_letter") or MiaLetterUnavailable()
 
     # ---------- 1. 편지 ----------
     ## 엔딩을 보면 저장 폴더에 "언니에게.mia"를 쓴다. 다른 폴더는 절대 건드리지 않는다.
@@ -445,7 +447,6 @@ screen mia_leave():
 ## 「기록 일부가 손상되었습니다.」만 띄운 뒤 다음 줄로 넘어간다. 짧은 시간에 여러 번 나면(같은 곳에서 반복)
 ## 무한히 넘기지 않도록 Ren'Py 기본 오류 화면으로 보낸다.
 init python:
-    from mia_guard import ErrorBudget as _MiaErrorBudget
     _mia_err_budget = _MiaErrorBudget(window=10.0, same_limit=4, total_limit=40)
 
     def mia_exception_handler(te, *more):

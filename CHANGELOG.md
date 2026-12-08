@@ -2,6 +2,16 @@
 
 > 예전 START_HERE.md 의 내용을 그대로 옮긴 것. 새 기록은 맨 위에 덧붙인다.
 
+## v3.48 — 무엇을 못 불러와도 게임은 켜진다 (import 오류·데이터 손상)
+- 재현: 게임 모듈(mia_guard·mia_cue·mia_letter …) 하나가 없거나 깨지면, 또는 events.json 이 깨지면 init 에서 터져 게임이 아예 안 켜졌다
+- `game/mia_fallback.rpy`(init -995, python-packages 를 쓰지 않음): `mia_import()` · 대체물 MiaNull(소리 없이) · MiaMissingModule(쓰는 순간 실패 → 원래 try 로) ·
+  기본 화면 감독 · MiaLetterUnavailable(편지만 빠짐) · 대체 퓨즈. 빠진 것은 「관찰 오류.txt」에 [오류]
+- import 바꿈: mia_guard·mia_cue·mia_cue.events·director·director_ai·mia_letter·subprocess·platform·shutil·hashlib·csv·io·pygame_sdl2
+- events.json 이 깨져도 사건 소리만 빠지고 켜짐
+- mia_letter: subprocess·tempfile·getpass 는 명령줄에서만 불러옴 · hashlib.pbkdf2_hmac 없는 빌드용 순수 파이썬 PBKDF2(결과 같음)
+- 시험 154 → 169: 게임 모듈 8개 × (없음·깨짐), 선택 표준 모듈 15개, python-packages 통째로 없음, 전부 한꺼번에,
+  데이터 파일 5개 × 4가지 손상, 대체물 글자·기본값이 진짜와 같은지, init 블록이 mia_import 없이 불러오는 곳이 없는지
+
 ## v3.47 — 말이 맞으면 편지가 열린다 (.mia 말 규칙)
 - 같은 말을 기억하는데 안 열리던 것들을 재현해 고침: NFD 자모(맥·일부 입력기·붙여넣기) · 띄어쓰기 · 보이지 않는 글자(BOM 등) ·
   한/영 전환 실수(rPfksakfdl) · Caps Lock · 한글 모드로 친 영문(메ㅔㅣㄷ) · 전각 문자

@@ -15,6 +15,7 @@
 | 소리 엔진 | `game/mia_cue.rpy`, `game/python-packages/mia_cue/` |
 | 기록(관찰 오류.txt) | `game/mia_log.rpy` |
 | 퓨즈(고장 나도 이야기는 끝까지) | `game/mia_guard.rpy`, `game/python-packages/mia_guard.py` |
+| 대체물(무엇을 못 불러와도 켜짐) | `game/mia_fallback.rpy` |
 | 켤 때 자체 수리 | `game/mia_repair.rpy` |
 | 파일 검사(게임 안) | `game/mia_integrity.rpy` |
 | MIA 메모장(Go) | `tools/mia_memo_go/` |
