@@ -1,3 +1,11 @@
 @echo off
-rem 창이 안 뜰 때: 브라우저로 MIA 메모장을 연다. .mia 파일을 이 파일 위에 끌어다 놓아도 된다.
-start "" "%~dp0MIA 메모장.exe" --web %*
+rem MIA memo in a web browser - for computers where the memo window does not open.
+rem You can also drop a .mia file onto this file.
+rem ASCII only on purpose: a Korean file name written inside a .bat breaks on non-Korean Windows (code page),
+rem so find the memo program next to this file by pattern instead (MIA *.exe = the MIA memo program).
+for %%F in ("%~dp0MIA *.exe") do (
+    start "" "%%~fF" --web %*
+    goto :eof
+)
+echo MIA memo program (MIA *.exe) was not found next to this file.
+pause

@@ -14,7 +14,8 @@ init -30 python:
         mia_log("수리", msg, did="게임이 스스로 고쳤어요. 플레이어 화면에는 아무것도 뜨지 않았어요.")
 
 init 990 python:
-    import os as _mr_os, time as _mr_t, shutil as _mr_sh
+    import os as _mr_os, time as _mr_t
+    _mr_sh = mia_import("shutil", MiaMissingModule("shutil"))
 
     def _mr_num(v, lo, hi):
         try:
@@ -35,11 +36,12 @@ init 990 python:
                     _mr_os.replace(letter, letter + ".broken")
                     _mr_sh.copy2(bak, letter)
                     mia_repair_note("깨진 편지를 예비본으로 되돌림 (깨진 것은 %s.broken)" % MIA_LETTER_NAME)
-            # 2. 끊긴 저장의 임시 파일
+            # 2. 끊긴 저장의 임시 파일 — 지우지 않고 옆으로(원래 편지가 상했을 때 MIA 수리기사가 쓸 수 있게)
             tmp = letter + ".tmp"
             if _mr_os.path.exists(tmp):
-                _mr_os.remove(tmp)
-                mia_repair_note("저장하다 끊긴 임시 파일을 치움")
+                kept = letter + ".끊긴저장-" + _mr_t.strftime("%Y%m%d-%H%M%S")
+                _mr_os.replace(tmp, kept)
+                mia_repair_note("저장하다 끊긴 임시 파일을 옆으로 치움 (%s)" % _mr_os.path.basename(kept))
         except Exception as e:
             mia_log("주의", "켤 때 편지를 점검하지 못했어요.", ["%s: %s" % (type(e).__name__, e)],
                     did="편지는 건드리지 않고 그대로 두었어요.")

@@ -3,7 +3,8 @@
 ## 기준 파일이 없으면 검사하지 않는다. 파이썬이 없는 축제 컴퓨터에서도 게임이 직접 확인할 수 있게.
 
 init python:
-    import os as _mi_os, json as _mi_json, hashlib as _mi_hash
+    import os as _mi_os, json as _mi_json
+    _mi_hash = mia_import("hashlib", MiaMissingModule("hashlib"))
 
     MIA_INTEGRITY_NAME = "MIA_무결성.json"
     _MI_SKIP_DIRS = {"saves", "cache", "__pycache__", ".git", "tmp", "backups"}
@@ -44,6 +45,13 @@ init python:
 
     def mia_integrity_show():
         msg, ok = mia_integrity_check()
+        try:   ## 의존성 관리자(mia_deps.rpy)의 점검도 함께
+            deps = mia_deps_summary()
+            msg += "\n\n" + deps
+            if ok and any(not r["ok"] for r in MIA_DEPS_STATUS):
+                ok = None
+        except Exception:
+            pass
         renpy.show_screen("mia_integrity_result", msg=msg, ok=ok)
         renpy.restart_interaction()
 

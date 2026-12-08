@@ -11,7 +11,13 @@
 ## 시험: tests/test_chaos.py (일부러 고장 낸 뒤 13몽을 끝까지 걷는다)
 
 init -900 python:
-    from mia_guard import Guard as _MiaGuard, wait_seconds as mia_wait_seconds, as_dict as mia_as_dict
+    _mg = mia_import("mia_guard")
+    if _mg is not None:
+        _MiaGuard, mia_wait_seconds, mia_as_dict = _mg.Guard, _mg.wait_seconds, _mg.as_dict
+        _MiaSafeProxy, _MiaErrorBudget = _mg.SafeProxy, _mg.ErrorBudget
+    else:   ## 퓨즈 모듈이 없으면 아주 작은 대체 퓨즈로 (game/mia_fallback.rpy)
+        _MiaGuard, mia_wait_seconds, mia_as_dict = MiaFallbackGuard, mia_fallback_wait_seconds, mia_fallback_as_dict
+        _MiaSafeProxy, _MiaErrorBudget = type("NoSafeProxy", (object,), {}), MiaFallbackErrorBudget
 
     _MIA_GUARD_WORDS = {"fail": ("주의", "처음으로 실패했어요."),
                         "trip": ("오류", "계속 실패해서 잠시 꺼 두었어요."),
@@ -70,11 +76,11 @@ init 999 python:
             if isinstance(lst, list):
                 lst[:] = [mia_guard.wrap("%s:%s" % (attr, getattr(f, "__name__", "?")), f) for f in lst]
         ## 소리 엔진·화면 감독: 메서드 부르기만 감싼다(값 읽기·쓰기는 그대로)
-        from mia_guard import SafeProxy as _SP
+        _SP = _MiaSafeProxy
         if "cue" in g and not isinstance(g["cue"], _SP):
             g["cue"] = mia_guard.proxy(g["cue"], "cue", fallbacks={"validate": [], "play": None})
         if "screen_director" in g and not isinstance(g["screen_director"], _SP):
             g["screen_director"] = mia_guard.proxy(g["screen_director"], "screen_director")
 
-    ## 맨 처음(기록 시작 다음)에 감싸야 자체 수리·다른 시작 함수도 감싼 것을 쓴다
-    config.start_callbacks.insert(1 if config.start_callbacks else 0, mia_guard_install)
+    ## 설치는 init 맨 끝(game/mia_zz_install.rpy)에서 한다 — 게임 시작 뒤에 store 이름을 바꿔 끼우면
+    ## Ren'Py 가 그 이름들을 「바뀐 변수」로 보고 세이브에 넣으려다(함수·퓨즈는 저장할 수 없음) 세이브가 실패한다.

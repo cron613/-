@@ -2,6 +2,55 @@
 
 > 예전 START_HERE.md 의 내용을 그대로 옮긴 것. 새 기록은 맨 위에 덧붙인다.
 
+## v3.51 — 정리: 실행 파일이 저장소를 키우지 않게 · 안내문 · 브랜치
+- 메모장 빌드에 `-buildvcs=false`: git 커밋 번호·시각이 실행 파일에 들어가, 소스가 그대로여도 다시 빌드할 때마다 바이트가 바뀌어
+  저장소가 커졌다 → 이제 소스를 고칠 때만 바뀐다. 실행 파일은 git 에 그대로 둔다(Go 없이도 배포판을 만들 수 있게)
+- `tests/test_memo_release.py`: 커밋된 실행 파일 7개가 지금 소스로 빌드한 것과 바이트까지 같은지(같은 Go 판일 때)
+- 루트 `README.txt`(v1.2 음향 개발실 메모)를 `docs/음향_개발실.md` 로. 플레이어 안내 `읽어주세요.txt` 에 「편지가 안 열릴 때」(말 규칙·수리기사)
+- 브랜치: v3.47~v3.50(#5~#8 로 겹쳐 있던 것)을 main 위 하나로
+
+## v3.50 — 의존성 관리자 · 세이브 고침
+- `game/mia_deps.rpy`: 게임이 기대는 것 25개(모듈 15 · 데이터 5 · 글꼴 2 · 소리 2 · 프로그램 1)를 한 표(MIA_DEPS)에.
+  켤 때 점검 → 빠진 것은 기능 이름으로 「관찰 오류.txt」에, 설정 › 기록 › 「파일 검사」에도 요약
+- 대체 연결: 글꼴 파일이 빠지면 글꼴 묶음 mia 에서 그 파일을 Ren'Py 기본 글꼴로(안 그러면 글자를 그릴 때마다 오류 — 화면이 안 그려짐).
+  `mia_font.rpy` 는 조각 목록(MIA_FONT_PARTS)을 들고 있게 바꿈
+- `python tools/mia_deps.py [--check]`: 기능별 표
+- **세이브 고침(v3.46 에서 생긴 문제)**: 퓨즈 설치를 게임 시작 뒤(start_callbacks)에서 init 맨 끝(`mia_zz_install.rpy`)으로.
+  시작 뒤에 store 이름 30개(bell·cue·clock_fn …)를 퓨즈로 바꿔 끼우면 Ren'Py 가 세이브에 넣으려다 실패했다
+- 퓨즈 프록시가 값(사전·빈 것)까지 감싸 `x in cue.cues` 가 오류 나던 것(소리 엔진이 없을 때) — 메서드·함수만 감쌈
+- 시험 172 → 187: 표가 빠짐없나(mia_import·renpy.file·글꼴·메모장), 하나씩 빼기, 글꼴 대체, 세이브 안전
+
+## v3.49 — MIA 수리기사 (.mia 편지 진단·수리)
+- MIA 메모장이 편지를 못 열면 수리기사가 같은 말로 살펴보고, 인장까지 확인되면 고쳐서 연다 (창 · 브라우저 · 터미널)
+- `MIA 수리기사.bat`(= `MIA 메모장 --repair`): .mia 를 끌어다 놓거나 두 번 눌러 진단·수리만. 명령줄 `repair`
+- 고치는 것: 이름이 바뀜 · BOM · CRLF(원래 CR LF 두 자리까지 가려냄) · 끝에 빈 줄·^Z · latin-1/cp1252 · 봉투 겉면 긁힘 · 끊긴 저장 · 예비본 · 읽기 전용
+- 확인된 것만 고치고, 상한 원본은 `.고장-날짜` 로 옆에 둔다. 말이 틀린 것은 머리말(pk.seed)만 보고 바로 안다
+- 말투는 작품 속 「보존 기록 수리기사」 — `repair_text.go` 한 곳에
+- 고친 버그: 머리말 앞에 무엇이 붙은 편지를 메모장·게임이 일반 텍스트로 보여 주던 것(그대로 저장하면 편지를 덮음) ·
+  게임이 켤 때 끊긴 저장(.tmp)을 그냥 지우던 것 · Go 편지 저장(v3)에 fsync·임시 파일 정리
+- 시험: Go repair_test.go(상처 9가지 × 견본 3개, 이름 바뀜, 진짜 편지를 덮지 않음, 예비본·끊긴 저장, 틀린 말·말 없음은 손대지 않음, 속도) · 파이썬 3개
+- MIA 메모장 실행 파일 7개 다시 빌드
+
+## v3.48 — 무엇을 못 불러와도 게임은 켜진다 (import 오류·데이터 손상)
+- 재현: 게임 모듈(mia_guard·mia_cue·mia_letter …) 하나가 없거나 깨지면, 또는 events.json 이 깨지면 init 에서 터져 게임이 아예 안 켜졌다
+- `game/mia_fallback.rpy`(init -995, python-packages 를 쓰지 않음): `mia_import()` · 대체물 MiaNull(소리 없이) · MiaMissingModule(쓰는 순간 실패 → 원래 try 로) ·
+  기본 화면 감독 · MiaLetterUnavailable(편지만 빠짐) · 대체 퓨즈. 빠진 것은 「관찰 오류.txt」에 [오류]
+- import 바꿈: mia_guard·mia_cue·mia_cue.events·director·director_ai·mia_letter·subprocess·platform·shutil·hashlib·csv·io·pygame_sdl2
+- events.json 이 깨져도 사건 소리만 빠지고 켜짐
+- mia_letter: subprocess·tempfile·getpass 는 명령줄에서만 불러옴 · hashlib.pbkdf2_hmac 없는 빌드용 순수 파이썬 PBKDF2(결과 같음)
+- 시험 154 → 169: 게임 모듈 8개 × (없음·깨짐), 선택 표준 모듈 15개, python-packages 통째로 없음, 전부 한꺼번에,
+  데이터 파일 5개 × 4가지 손상, 대체물 글자·기본값이 진짜와 같은지, init 블록이 mia_import 없이 불러오는 곳이 없는지
+
+## v3.47 — 말이 맞으면 편지가 열린다 (.mia 말 규칙)
+- 같은 말을 기억하는데 안 열리던 것들을 재현해 고침: NFD 자모(맥·일부 입력기·붙여넣기) · 띄어쓰기 · 보이지 않는 글자(BOM 등) ·
+  한/영 전환 실수(rPfksakfdl) · Caps Lock · 한글 모드로 친 영문(메ㅔㅣㄷ) · 전각 문자
+- 말 규칙: 파이썬 `word_key`·`word_candidates` 와 Go `word.go` 에 똑같이. 편지 형식은 그대로, 규칙 전에 잠근 편지도 그대로 열림
+- 견본 `tests/letter_vectors/word_rule.json`(357개)을 Go 시험이 글자 하나까지 맞춰 봄 · 새 견본 편지 v3_rule·v3_rule_en
+- 브라우저 메모장: 한글 조합 중 Enter 가 크롬(Windows)·파이어폭스에서 아무 일도 안 하던 것, 크롬(맥)에서 마지막 글자가 빠진 말을 먼저 보내던 것,
+  답을 기다리는 동안 두 번 보내던 것을 고침 (`tests/test_memo_word_input.py`)
+- `MIA 메모장 브라우저로 열기.bat`: CP949 한글 파일 이름 → ASCII 만(한국어가 아닌 Windows 에서도 실행). 모든 .bat 이 ASCII 인지 시험
+- MIA 메모장 실행 파일 7개 다시 빌드 (go1.24.7, 이전과 같은 설정)
+
 ## v3.46 — 고장 나도 이야기는 끝까지 (장애 주입 시험 + 퓨즈)
 - 시험 추가: 명세 `tests/test_game.py`(19) · 장애 주입 `tests/test_chaos.py`(35) · C 장애 주입 `tests/test_native_faults.py`(13). 전체 82 → 149
 - 퓨즈 `mia_guard`: 핫 함수(소리·사건 틱, 시계, 건너뛰기 감시, 선택지 시간, 콜백)·연출 함수·소리 엔진·화면 감독을 감쌈. 3번 연달아 실패하면 끊고 30초마다 다시 시도

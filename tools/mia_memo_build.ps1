@@ -32,7 +32,9 @@ try {
         # Windows 판은 기호 정보를 남긴다(-s -w 빼기): 백신이 Go 프로그램을 잘못 막는 일을 줄이려고
         $flags = if ($t[0] -eq 'windows') { '-H windowsgui' } else { '-s -w' }
         Push-Location $src
-        try { & $Go build -trimpath -ldflags $flags -o $t[3] . } finally { Pop-Location }
+        # -buildvcs=false: git 커밋 번호·시각을 실행 파일에 넣지 않는다 → 같은 소스·같은 Go 면 언제 빌드해도 같은 바이트
+        #   (메모장 소스를 고치지 않았으면 다시 빌드해도 실행 파일이 바뀌지 않는다 → 저장소가 커지지 않는다)
+        try { & $Go build -buildvcs=false -trimpath -ldflags $flags -o $t[3] . } finally { Pop-Location }
         if ($LASTEXITCODE -ne 0) { $failed++; Write-Host ('  실패  ' + (Split-Path -Leaf $t[3])) -ForegroundColor Red }
         else { Write-Host ('  만듦  ' + (Split-Path -Leaf $t[3])) }
     }

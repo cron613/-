@@ -15,9 +15,14 @@
 | 소리 엔진 | `game/mia_cue.rpy`, `game/python-packages/mia_cue/` |
 | 기록(관찰 오류.txt) | `game/mia_log.rpy` |
 | 퓨즈(고장 나도 이야기는 끝까지) | `game/mia_guard.rpy`, `game/python-packages/mia_guard.py` |
+| 대체물(무엇을 못 불러와도 켜짐) | `game/mia_fallback.rpy` |
+| 의존성 관리자(게임이 기대는 것 25개) | `game/mia_deps.rpy` · 표 `python tools/mia_deps.py` |
 | 켤 때 자체 수리 | `game/mia_repair.rpy` |
 | 파일 검사(게임 안) | `game/mia_integrity.rpy` |
 | MIA 메모장(Go) | `tools/mia_memo_go/` |
+| MIA 수리기사 (.mia 진단·수리) | `tools/mia_memo_go/repair.go`, 말투 `repair_text.go`, `MIA 수리기사.bat` |
+
+플레이어가 보는 안내는 `읽어주세요.txt`(배포판에 들어감). 예전 음향 개발실 메모는 `docs/음향_개발실.md`.
 
 ## 자주 쓰는 명령 (Windows)
 
