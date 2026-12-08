@@ -1,0 +1,28 @@
+{
+  "peak": 0.2628365755081177,
+  "duration": 54.5,
+  "rate": 32000,
+  "channels": 2,
+  "event": "perception.encounter",
+  "renderer": "Web Audio OfflineAudioContext",
+  "page_errors": [],
+  "windows": {
+    "room": {
+      "rms_dbfs": -54.07,
+      "peak": 0.008087
+    },
+    "far_approach": {
+      "rms_dbfs": -46.17,
+      "peak": 0.136047
+    },
+    "near_approach": {
+      "rms_dbfs": -37.13,
+      "peak": 0.262817
+    },
+    "quiet": {
+      "rms_dbfs": -180.0,
+      "peak": 0.0
+    }
+  },
+  "near_far_rms_difference_db": 9.04
+}

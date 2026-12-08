@@ -1,0 +1,23 @@
+{
+  "schema": "mia.screen-actions",
+  "version": 1,
+  "dry_run": true,
+  "commands": [
+    {
+      "op": "set",
+      "scene": "lab",
+      "values": {
+        "text_size": 30,
+        "dialogue_y": 0.7
+      }
+    },
+    {
+      "op": "copy",
+      "source": "lab",
+      "targets": [
+        "corridor"
+      ],
+      "preserve_images": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MIA · Perception Studio</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="brand"><strong>MIA</strong><span>PERCEPTION<br>STUDIO / 01</span></div><div class="project"><span class="eyebrow">INTERACTIVE SOUND AUTHORING</span><b id="eventTitle">소리가 오기 전의 시간</b></div><div class="headerActions"><button id="folderBtn" class="primary">game 폴더 연결</button><button id="importBtn">이벤트 불러오기</button><button id="exportBtn">뱅크 저장</button></div></header>
+<input type="file" id="folderInput" webkitdirectory multiple hidden><input type="file" id="bankInput" accept=".json" hidden>
+<div class="transport"><div class="cluster"><button id="playBtn" class="primary">▶ 재생</button><button id="pauseBtn">Ⅱ 일시정지</button><button id="stopBtn">■ 정지</button><button id="arcBtn">추적 장면 듣기</button></div><div class="time"><b id="time">00:00.00</b><span id="state">STOPPED</span></div><div class="cluster"><button id="undoBtn">↶ 취소</button><button id="redoBtn">↷ 복원</button><label class="check"><input id="snapGrid" type="checkbox" checked> 0.25초 맞춤</label><button id="wavBtn">WAV 렌더</button></div></div>
+<main>
+<aside class="left"><div class="paneTitle"><span>EVENT BROWSER</span><button id="duplicateEvent" title="선택 이벤트 복제">＋</button></div><input id="search" placeholder="이벤트 검색" aria-label="이벤트 검색"><div id="eventList" class="eventList"></div><div class="assetBox"><span class="eyebrow">CLIP SOURCE</span><select id="assetSelect" aria-label="추가할 음원"></select><button id="addClip">타임라인에 추가</button><div id="assetStatus">game 폴더를 연결하면 원본 소리를 읽습니다.</div></div></aside>
+<section class="center"><div class="sectionHeading"><div><span class="eyebrow">EVENT TIMELINE</span><h1 id="name">인식 연출</h1></div><div class="eventSettings"><label>길이 <input id="eventLength" type="number" min="1" max="180" step=".25"> s</label><label class="check"><input id="eventLoop" type="checkbox"> 반복</label></div></div>
+<div id="timeline" class="timeline"><div id="ruler"></div><div id="markers"></div><div id="lanes"></div><div id="playhead"></div></div>
+<div class="lower"><section class="curves"><div class="paneTitle"><span>PARAMETER AUTOMATION</span><button id="deleteAutomation">연결 해제</button></div><div class="curveToolbar"><select id="curveProperty" aria-label="자동화 대상"><option value="gain">음량 배율</option><option value="distance">거리</option><option value="cutoff">대역 상한</option><option value="pan">좌우</option></select><select id="curveParameter" aria-label="입력 매개변수"></select><button id="applyCurve">곡선 적용</button></div><svg id="curve" viewBox="0 0 600 155" role="img" aria-label="자동화 곡선"></svg><textarea id="curvePoints" aria-label="곡선 좌표" spellcheck="false">[[0,0],[1,1]]</textarea><small>그래프를 클릭해 점 추가 · 좌표를 수정한 뒤 적용. 입력은 사람의 감정 측정값이 아닌 소리의 연출값입니다.</small></section><section class="meterPanel"><div class="paneTitle">LIVE OUTPUT</div><div class="masterMeter"><div id="masterLevel"></div></div><b id="masterDb">−∞ dBFS</b><div id="meters"></div><div class="stats" id="stats">0 voices · 0.0 MB</div><span id="overload">출력 전단 여유 확인</span></section></div>
+</section>
+<aside class="right"><div class="paneTitle">PERCEPTION CONTROLS</div><div class="recipes" id="recipes"></div><div id="parameters"></div><div class="paneTitle separator">CLIP INSPECTOR</div><div id="clipInspector"></div><button id="removeClip" class="danger">선택 클립 삭제</button><div class="paneTitle separator">BUS MIXER</div><div id="busMixer"></div></aside>
+</main>
+<footer><span id="message">시작: game 폴더 연결 → 이벤트 선택 → 재생. 파일은 브라우저 안에서 처리됩니다.</span><button id="logBtn">기록 내보내기</button><span id="engineStatus">WEB AUDIO / READY</span></footer>
+<dialog id="help"><h2>소리를 연결하세요</h2><p>압축을 푼 프로젝트의 <b>game</b> 폴더를 선택하세요. 음원은 기기 안에서 읽으며 서버로 전송하지 않습니다.</p><button onclick="this.closest('dialog').close()">확인</button></dialog>
+<script src="seed.js"></script><script src="audio-engine.js"></script><script src="studio.js"></script><script>
+/* 브라우저에 남는 흔적 지우기: 이 도구는 작업을 이 브라우저의 localStorage(mia-event-bank-v1)에만 저장한다. 게임 파일은 건드리지 않는다. */
+(function(){var k='mia-event-bank-v1';var b=document.createElement('button');b.type='button';b.textContent='브라우저 저장 지우기';
+b.title='이 브라우저에 남은 작업 기록('+k+')을 지웁니다. 게임 파일은 그대로입니다.';
+b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;font:12px sans-serif;padding:4px 8px;opacity:.55;cursor:pointer';
+b.onmouseenter=function(){b.style.opacity='1'};b.onmouseleave=function(){b.style.opacity='.55'};
+b.onclick=function(){if(!confirm('이 브라우저에 저장된 작업 기록을 지울까요?\n(저장하지 않은 작업도 사라집니다. 게임 파일은 그대로입니다.)'))return;
+try{localStorage.removeItem(k);sessionStorage.clear();}catch(e){}alert('지웠습니다. 창을 닫으면 이 도구의 흔적은 남지 않습니다.');};
+document.body.appendChild(b);})();
+</script></body></html>

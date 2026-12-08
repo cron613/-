@@ -1,0 +1,74 @@
+[
+  {
+    "key": "cooking",
+    "author": "A.karu742",
+    "sound_id": 623412,
+    "page": "https://freesound.org/people/A.karu742/sounds/623412/",
+    "preview": "https://cdn.freesound.org/previews/623/623412_13775739-hq.mp3",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloaded": "2026-11-30",
+    "sha256": "4391094725c893f0b8dbdce9ad846449242c7ca53e73bae8872b8c0601682997",
+    "bytes": 573840
+  },
+  {
+    "key": "tile_steps",
+    "author": "RutgerMuller",
+    "sound_id": 50725,
+    "page": "https://freesound.org/people/RutgerMuller/sounds/50725/",
+    "preview": "https://cdn.freesound.org/previews/50/50725_179538-hq.mp3",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloaded": "2026-11-30",
+    "sha256": "0b922371fc4df4a6a39c6755cf9d39ee634ca2905c661c01cf8737d88088fac3",
+    "bytes": 547485
+  },
+  {
+    "key": "air_vent",
+    "author": "lfyaudio",
+    "sound_id": 848969,
+    "page": "https://freesound.org/people/lfyaudio/sounds/848969/",
+    "preview": "https://cdn.freesound.org/previews/848/848969_14122564-hq.mp3",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloaded": "2026-11-30",
+    "sha256": "3b98142cc2a83a47448ec4584a8b787bfd7ce8a10f06f565c82d6125c9b32f53",
+    "bytes": 2418384
+  },
+  {
+    "key": "fridge",
+    "author": "TRP",
+    "sound_id": 616830,
+    "page": "https://freesound.org/people/TRP/sounds/616830/",
+    "preview": "https://cdn.freesound.org/previews/616/616830_97550-hq.mp3",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloaded": "2026-11-30",
+    "sha256": "0cbaad881328b62b1e032be59cff0ddd4854a79a27fe02be761c82235ffa5c70",
+    "bytes": 906528
+  },
+  {
+    "key": "metal_door",
+    "author": "Krokulator",
+    "sound_id": 679461,
+    "page": "https://freesound.org/people/Krokulator/sounds/679461/",
+    "preview": "https://cdn.freesound.org/previews/679/679461_13579627-hq.mp3",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloaded": "2026-11-30",
+    "sha256": "d75b869062f0c9704ead5ea42152aba9b6777b319fba75d3a6cae29cab0fb063",
+    "bytes": 106464
+  },
+  {
+    "key": "glass",
+    "author": "qubodup",
+    "sound_id": 171939,
+    "page": "https://freesound.org/people/qubodup/sounds/171939/",
+    "preview": "https://cdn.freesound.org/previews/171/171939_71257-hq.mp3",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloaded": "2026-11-30",
+    "sha256": "7906cd9fe8e1f824e0e439fa01a685760be07577be1507f7285a342287aabf7e",
+    "bytes": 15792
+  }
+]

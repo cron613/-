@@ -1,0 +1,124 @@
+{
+  "rate": 32000,
+  "assets": {
+    "own_0": {
+      "duration": 1.61284,
+      "peak": 0.67427,
+      "rms": 0.016983,
+      "sha256": "8953743663bf354770b167f2ee4dafe679b07dd81801086e6e33f825c9934c39"
+    },
+    "own_1": {
+      "duration": 1.61284,
+      "peak": 0.62748,
+      "rms": 0.017444,
+      "sha256": "1ad4fb1d59084cb68755a040770a20e36802a450d451e005d4b34a4785fce0fc"
+    },
+    "other_far_0": {
+      "duration": 1.65684,
+      "peak": 0.30594,
+      "rms": 0.012241,
+      "sha256": "2e145ab74a4eaf768a10024dec3fe6520c4013bb6d00810dbc5a1c03cf54de26"
+    },
+    "other_far_1": {
+      "duration": 1.65684,
+      "peak": 0.36081,
+      "rms": 0.009097,
+      "sha256": "06b6ad1e9200ae1aad61fcbde7d4bb5779b9feaa8edcc8ca95c480fc03ccc02f"
+    },
+    "other_mid_0": {
+      "duration": 1.65684,
+      "peak": 0.45558,
+      "rms": 0.019388,
+      "sha256": "0094606f8798a4af291dbfcac2c2e83295f889fa8669bbcd05c1b3c3461fcf36"
+    },
+    "other_mid_1": {
+      "duration": 1.65684,
+      "peak": 0.51855,
+      "rms": 0.014088,
+      "sha256": "b6e9b086a937db17e2f288f59b1d0fdc0fbd3ac70f2630855d77b8ab47bf41d4"
+    },
+    "other_near_0": {
+      "duration": 1.65684,
+      "peak": 0.57224,
+      "rms": 0.027702,
+      "sha256": "8cf52a42300db03ab0ca0c8086d5794b02ed88ebfcd75a28fd2e767f46c96bfe"
+    },
+    "other_near_1": {
+      "duration": 1.65684,
+      "peak": 0.61879,
+      "rms": 0.019605,
+      "sha256": "4175baa66194a49746cefee5705029ff1e9c55b41b9bd5e2fae405599815ddc0"
+    },
+    "other_close_0": {
+      "duration": 1.65684,
+      "peak": 0.61715,
+      "rms": 0.032713,
+      "sha256": "c45eebb933b6ab7bf2b8c581b91208b590800403d6f371a22654c0a54a6497a7"
+    },
+    "other_close_1": {
+      "duration": 1.65684,
+      "peak": 0.6513,
+      "rms": 0.022814,
+      "sha256": "3cd27739eddc3022b480b195bf5a90492e812a90c00e44afe99e958c70957ece"
+    },
+    "door_step_0": {
+      "duration": 1.65684,
+      "peak": 0.2324,
+      "rms": 0.012426,
+      "sha256": "a09a38bf71b78da20f43a6a110b907e2fb554ff77327772009e6c4e45e16db67"
+    },
+    "door_step_1": {
+      "duration": 1.65684,
+      "peak": 0.2359,
+      "rms": 0.008582,
+      "sha256": "bb00d7409b0140f6d29e24e7cf403bc57e10a0a8127784c208b3ec89a8998812"
+    },
+    "latch": {
+      "duration": 1.57284,
+      "peak": 0.26638,
+      "rms": 0.026212,
+      "sha256": "6991135eb1debaa0a222a0b5208211c7b1cce47bdc0e84854576b7ad155b2e25"
+    },
+    "close_air": {
+      "duration": 2.10288,
+      "peak": 0.27573,
+      "rms": 0.025522,
+      "sha256": "9db515720c8ac8c275dd2827bab652568c71da640add8e03f8a8b0cedd95070f"
+    },
+    "air": {
+      "duration": 24.0,
+      "peak": 0.03297,
+      "rms": 0.00717,
+      "sha256": "f21007837197be8c36540cdc6a538705676dc81e7dbbc19404277e42c9bdc0b9"
+    },
+    "strain": {
+      "duration": 9.15284,
+      "peak": 0.00483,
+      "rms": 0.001272,
+      "sha256": "ade615f1bfbad6190d675f19c5a39dad02bd3f85fb824be334246549cebf6c94"
+    },
+    "bell": {
+      "duration": 4.65284,
+      "peak": 0.14347,
+      "rms": 0.019688,
+      "sha256": "7bd3675669042c573a8e1d08c18922527d7b121cfe400f9d84f9684048174277"
+    },
+    "shutter": {
+      "duration": 4.95284,
+      "peak": 0.16527,
+      "rms": 0.026139,
+      "sha256": "3b2dc54cad0d04bd987a07ff7d9c09ad7ca46b974a04c2cf7856f9dcf815822b"
+    },
+    "phone": {
+      "duration": 1.15288,
+      "peak": 0.06773,
+      "rms": 0.024357,
+      "sha256": "c9dfc8bcf74ce5d3d2066b0200e7e7c521eef06f309ca778501d008a1c5959bc"
+    }
+  },
+  "hrir": "MIT KEMAR compact; Gardner & Martin (1994)",
+  "distance": "modeled",
+  "source_steps": "Freesound 50725 / RutgerMuller / CC0",
+  "source_latch": "Freesound 679461 / Krokulator / CC0",
+  "level_note": "v1.2: all suspense assets +3.5 dB (x1.5) for playable loudness"
+}

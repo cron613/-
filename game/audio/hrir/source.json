@@ -1,0 +1,23 @@
+{
+  "dataset": "MIT KEMAR compact HRIR",
+  "authors": [
+    "Bill Gardner",
+    "Keith Martin"
+  ],
+  "year": 1994,
+  "page": "https://sound.media.mit.edu/resources/KEMAR.html",
+  "archive": "https://sound.media.mit.edu/resources/KEMAR/compact.zip",
+  "archive_sha256": "0bcd69f8e8760cf8eacff4a89594ceca7d44fb94f28ecf0bf19970003bbfb3e0",
+  "selected_files": [
+    "H-20e015a.wav",
+    "H-20e000a.wav",
+    "H-20e030a.wav",
+    "H-20e180a.wav",
+    "H-20e165a.wav",
+    "H-20e150a.wav",
+    "H0e000a.wav",
+    "H0e150a.wav",
+    "H0e165a.wav",
+    "H0e180a.wav"
+  ]
+}
