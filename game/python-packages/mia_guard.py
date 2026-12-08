@@ -14,9 +14,13 @@
                 같은 줄이 짧은 시간에 계속 터질 때만 멈춘다(진짜 무한 반복). 다른 줄들이 하나씩 터지는 건 건너뛴다.
     wait_seconds / as_dict  깨진 값(NaN·무한대·문자열·None)을 안전한 값으로.
 """
+import functools
 import math
 import time
+import types
 from collections import deque
+
+_CALLS = (types.MethodType, types.FunctionType, types.BuiltinFunctionType, types.BuiltinMethodType, functools.partial)
 
 __all__ = ['Fuse', 'Guard', 'SafeProxy', 'ErrorBudget', 'wait_seconds', 'as_dict']
 
@@ -142,7 +146,8 @@ class SafeProxy:
     def __getattr__(self, attr):
         target = object.__getattribute__(self, '_target')
         value = getattr(target, attr)
-        if attr.startswith('__') or not callable(value) or isinstance(value, type):
+        # 메서드·함수만 감싼다. 값(사전·목록·빈 것 MiaNull 처럼 부를 수도 있는 물건)은 그대로 — `x in cue.cues` 가 되도록
+        if attr.startswith('__') or not isinstance(value, _CALLS):
             return value
         cache = object.__getattribute__(self, '_cache')
         fuse = cache.get(attr)

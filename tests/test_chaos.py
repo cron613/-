@@ -33,11 +33,11 @@ def boom(*a, **k):
 
 def play(fault=None, guard=True, policy='new', read_seconds=0.3, when='before'):
     """고장을 넣고 대본을 끝까지 걷는다. 돌려줌: Stage."""
-    stage = Stage(policy=policy)
+    stage = Stage(policy=policy, install_guard=guard)
     assert not stage.load_errors, stage.load_errors
     if fault and when == 'before':
         fault(stage)
-    stage.start(install_guard=guard)
+    stage.start()
     if fault and when == 'after':
         fault(stage)
     stage.walk(read_seconds=read_seconds)
@@ -63,7 +63,12 @@ def cue_engine_broken(stage):
 def cue_tick_broken(stage):
     """매 프레임 도는 소리 틱 자체가 고장(엔진 안쪽의 update 가 예외를 내고 틱이 그걸 못 잡는 경우)."""
     cbs = stage.ns['config'].periodic_callbacks
-    cbs[:] = [boom if getattr(cb, '__name__', '') == 'cue_tick' else cb for cb in cbs]
+    for i, cb in enumerate(cbs):
+        if getattr(cb, '__name__', '') == 'cue_tick':
+            if hasattr(cb, 'fn'):
+                cb.fn = boom      # 퓨즈 안의 함수가 고장(퓨즈는 init 끝에 이미 감싸 둠)
+            else:
+                cbs[i] = boom     # 퓨즈 없이(고치기 전)
 
 
 def clock_broken(stage):
@@ -269,9 +274,9 @@ class DeathWithoutFuseTests(unittest.TestCase):
 
     def test_nan_wait_traps_the_player_in_hard_pause(self):
         """고치기 전 label mia_jolt: renpy.pause(mia_jolt_hush(...), hard=True) — 값을 그대로 넣었다."""
-        s = Stage()
+        s = Stage(install_guard=False)
         random_nan(s)
-        s.start(install_guard=False)
+        s.start()
         s.run('mia_jolt.rpy', lambda: s.ns['renpy'].pause(s.ns['mia_jolt_hush']('prologue', 1.0, 3.2), hard=True))
         self.assertIsNotNone(s.hung, '깨진 값이 못 건너뛰는 pause 에 들어가 갇힌다')
 
@@ -470,6 +475,35 @@ class DataCorruptionTests(unittest.TestCase):
         s = boot(corrupt={p: b'' for p in self.FILES})
         self.assertEqual(s.load_errors, [])
         self.assertTrue(s.alive, s.verdict())
+
+
+class SaveSafetyTests(unittest.TestCase):
+    """Ren'Py 는 세이브할 때 「게임이 켜진 뒤 바뀐 store 이름」을 pickle 로 저장한다.
+    그 값이 함수·람다·퓨즈·프록시면 저장할 수 없어 세이브가 실패한다 → 그런 것은 init 안에서만 바꾼다."""
+
+    UNSAVEABLE = ('Fuse', 'SafeProxy', 'function', 'builtin_function_or_method', 'method', 'MiaNull', 'guarded')
+
+    def changed_unsaveable(self, s):
+        out = []
+        for k, v in s.ns.items():
+            if k in s.init_ids and s.init_ids[k] == id(v):
+                continue
+            if type(v).__name__ in self.UNSAVEABLE or (callable(v) and not isinstance(v, type)):
+                out.append('%s (%s)' % (k, type(v).__name__))
+        return sorted(out)
+
+    def test_nothing_unsaveable_changes_after_start(self):
+        s = Stage()
+        s.start()
+        s.walk(read_seconds=0.3)
+        self.assertEqual(self.changed_unsaveable(s), [], '게임 시작 뒤 바뀐, 저장할 수 없는 store 값')
+
+    def test_same_with_modules_missing(self):
+        with BrokenImports({'mia_cue': ImportError, 'mia_guard': ImportError, 'mia_letter': ImportError}):
+            s = Stage()
+            s.start()
+            s.walk(read_seconds=0.3)
+        self.assertEqual(self.changed_unsaveable(s), [])
 
 
 class SelfRepairTests(unittest.TestCase):

@@ -23,10 +23,10 @@ if str(PKG) not in sys.path:
 
 from mia_guard import ErrorBudget  # noqa: E402
 
-LOAD_FILES = ['mia_fallback.rpy', 'mia_story.rpy', 'mia_guard.rpy', 'mia_log.rpy', 'mia_cue.rpy', 'mia_events.rpy', 'mia_settings.rpy',
+LOAD_FILES = ['mia_fallback.rpy', 'mia_font.rpy', 'mia_story.rpy', 'mia_guard.rpy', 'mia_log.rpy', 'mia_cue.rpy', 'mia_events.rpy', 'mia_settings.rpy',
               'mia_system.rpy', 'mia_screen_director.rpy', 'mia_screen_ai.rpy', 'mia_story_fx.rpy', 'mia_jolt.rpy',
               'mia_meta.rpy', 'mia_closing.rpy', 'mia_bap.rpy', 'mia_repair.rpy', 'mia_integrity.rpy', 'mia_memo.rpy',
-              'mia_title.rpy']
+              'mia_title.rpy', 'mia_deps.rpy', 'mia_zz_install.rpy']
 STORY_FILES = ['mia_story.rpy', 'mia_bap.rpy', 'mia_closing.rpy']
 
 
@@ -147,8 +147,10 @@ class FakeRenpy(types.SimpleNamespace):
         self.version_string = "Ren'Py 8.5.3 (가짜)"
 
     # 파일은 진짜 game/ 폴더에서
-    def loadable(self, path): return (GAME / path).is_file()
+    def loadable(self, path): return path not in self.stage.missing and (GAME / path).is_file()
     def file(self, path):
+        if path in self.stage.missing:
+            raise IOError('일부러 없앤 파일: ' + path)
         if path in self.stage.corrupt:
             import io
             return io.BytesIO(self.stage.corrupt[path])
@@ -243,6 +245,14 @@ def say_function(*a, **k):
     return None
 
 
+class FontGroup:
+    """Ren'Py FontGroup 흉내: 어떤 파일을 어느 글자 범위에 쓰는지 적어 둔다."""
+    def __init__(self): self.parts = []
+    def add(self, path, start, end):
+        self.parts.append((path, start, end))
+        return self
+
+
 class Character:
     def __init__(self, *a, **k):
         self.args, self.who_args, self.what_args = a, {}, {}
@@ -253,7 +263,9 @@ class Character:
 class Stage:
     FRAME = 0.05   # Ren'Py 가 핫 함수를 부르는 간격(초)
 
-    def __init__(self, seed=17, policy='new', corrupt=None):
+    def __init__(self, seed=17, policy='new', corrupt=None, install_guard=True, missing=()):
+        self.missing = set(missing)          # {'fonts/MiaCueUI.otf'} — renpy.loadable·renpy.file 에서 없는 파일
+        self.install_guard = install_guard   # False: 퓨즈를 설치하지 않음(고치기 전 동작)
         self.corrupt = dict(corrupt or {})   # {'audio/events.json': b'{깨진'} — renpy.file 이 이 내용을 준다
         self.now = 1000.0
         self.where = ('?', 0)
@@ -325,7 +337,7 @@ class Stage:
     # ---- 만들기
     def _build(self):
         ns = self.ns
-        cfg = Config(periodic_callbacks=[], interact_callbacks=[], start_interact_callbacks=[],
+        cfg = Config(font_name_map={}, periodic_callbacks=[], interact_callbacks=[], start_interact_callbacks=[],
                      all_character_callbacks=[], after_load_callbacks=[], start_callbacks=[],
                      overlay_screens=[], developer=False, savedir=self.tmp.name, basedir=str(ROOT),
                      gamedir=str(GAME), window_title='MIA', name='MIA', version='test', skipping=None,
@@ -343,13 +355,15 @@ class Stage:
             DynamicDisplayable=lambda *a, **k: None, Image=lambda *a, **k: None, im=Anything('im'),
             gui=Anything('gui'), build=Anything('build'), ui=Anything('ui'), achievement=Anything('achievement'),
             _=lambda s: s, _p=lambda s: s, main_menu=False, quick_menu=True, _return=None,
-            hpunch=None, vpunch=None, with_statement=None, InputValue=type('InputValue', (object,), {}),
+            hpunch=None, vpunch=None, with_statement=None, FontGroup=FontGroup, InputValue=type('InputValue', (object,), {}),
             Action=type('Action', (object,), {}), BarValue=type('BarValue', (object,), {}),
         )
         ns['store'] = FakeStore(ns)
         self.load_errors = []
         for prio, fname, line, kind, body in collect(LOAD_FILES):
             self.where = (fname, line)
+            if not self.install_guard and fname == 'mia_zz_install.rpy':
+                body = body.replace('mia_guard_install()', 'pass')
             try:
                 if kind == 'python':
                     exec(compile(body, '%s:%d' % (fname, line), 'exec'), ns)
@@ -368,11 +382,10 @@ class Stage:
         if 'mia_guard' in ns:
             ns['mia_guard'].clock = self.clock      # 퓨즈도 무대 시계로(30초 쉬기를 시험 안에서 감는다)
 
-    def start(self, install_guard=True):
-        """Ren'Py 가 게임을 켤 때처럼 start_callbacks 를 부른다. install_guard=False 면 퓨즈 없이(옛 동작)."""
+    def start(self):
+        """Ren'Py 가 게임을 켤 때처럼 start_callbacks 를 부른다. (퓨즈는 init 끝에 이미 설치됨 — install_guard)"""
+        self.init_ids = {k: id(v) for k, v in self.ns.items()}   # init 이 끝난 때의 store — 세이브 시험용
         for cb in list(self.ns['config'].start_callbacks):
-            if not install_guard and getattr(cb, '__name__', '') == 'mia_guard_install':
-                continue
             self.run('start', cb)
         return self
 
