@@ -1028,10 +1028,26 @@ def read_text(path, key=None, word=None):
     with open(path, "rb") as f:
         data = f.read()
     if data[:4] != MAGIC:
+        if looks_like_broken_mia(data):
+            # 이진 편지를 글로 착각해 보여 주지 않는다(그대로 저장하면 원래 편지를 덮는다) → MIA 수리기사
+            raise MiaFormatError(BROKEN_TEXT)
         return data.decode("utf-8-sig", "replace")
     if key is None and data[4] == 2:
         key = load_key(os.path.dirname(os.path.abspath(path)))
     return decode(data, key, word)
+
+
+def looks_like_broken_mia(data):
+    """머리말이 없는데(앞에 무엇이 붙었거나 긁힘) 글도 아닌 것 — 옛날 일반 텍스트 편지가 아니다.
+    Go 메모장(codec.go looksLikeBrokenMia)과 같은 규칙."""
+    i = data.find(MAGIC)
+    if 0 <= i <= 16:
+        return True
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return True
+    return b"\x00" in data
 
 
 def looks_valid(path):

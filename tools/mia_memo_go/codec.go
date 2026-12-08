@@ -19,6 +19,7 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+	"unicode/utf8"
 	"unsafe"
 )
 
@@ -117,7 +118,41 @@ func ReadText(path string) (string, error) {
 	if bytes.HasPrefix(data, miaMagic) {
 		return Decode(data, loadKey(filepath.Dir(path)))
 	}
+	if looksLikeBrokenMia(data) {
+		return "", errBroken // 이진 파일을 글로 착각해 보여 주지 않는다(그대로 저장하면 원래 편지를 덮는다) → 수리기사
+	}
 	return string(bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))), nil
+}
+
+// looksLikeBrokenMia: 머리말이 없는데(앞에 무엇이 붙었거나 긁힘) 글도 아닌 것 — 옛날 일반 텍스트 편지가 아니다.
+// mia_letter.py looks_like_broken_mia 와 같은 규칙.
+func looksLikeBrokenMia(data []byte) bool {
+	if i := bytes.Index(data, miaMagic); i >= 0 && i <= 16 {
+		return true
+	}
+	return !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0
+}
+
+// atomicWrite: 임시 파일에 다 쓰고 디스크에 내려쓴(Sync) 뒤에만 바꿔치기. 실패하면 임시 파일을 지운다.
+func atomicWrite(path string, data []byte) error {
+	tmp := path + ".tmp"
+	f, err := os.Create(tmp)
+	if err != nil {
+		return err
+	}
+	if _, err = f.Write(data); err == nil {
+		err = f.Sync()
+	}
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err == nil {
+		err = os.Rename(tmp, path)
+	}
+	if err != nil {
+		os.Remove(tmp)
+	}
+	return err
 }
 
 // WriteText 는 임시 파일에 쓴 뒤 바꿔 끼운다. 수정 날짜는 mtime 으로 맞춘다.
@@ -129,20 +164,7 @@ func WriteText(path, text string, mtime time.Time) error {
 	} else {
 		data = Encode(text, uint32(time.Now().Unix()))
 	}
-	tmp := path + ".tmp"
-	f, err := os.Create(tmp)
-	if err != nil {
-		return err
-	}
-	if _, err = f.Write(data); err == nil {
-		err = f.Sync()
-	}
-	f.Close()
-	if err != nil {
-		os.Remove(tmp)
-		return err
-	}
-	if err = os.Rename(tmp, path); err != nil {
+	if err := atomicWrite(path, data); err != nil {
 		return err
 	}
 	os.Chtimes(path, mtime, mtime)

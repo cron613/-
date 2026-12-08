@@ -113,6 +113,7 @@ const (
 	mbYesNoCancel = 0x03
 	mbIconError   = 0x10
 	mbIconWarning = 0x30
+	mbIconInfo    = 0x40
 	idYes         = 6
 	idNo          = 7
 
@@ -600,16 +601,27 @@ func main() {
 	m.zoom = 100
 
 	// --web : 창 대신 브라우저로 연다 (창이 안 뜨는 컴퓨터용)
-	web := false
+	// --repair : MIA 수리기사만 (「MIA 수리기사.bat」 — .mia 를 끌어다 놓아도 된다)
+	web, repairOnly := false, false
 	args := []string{os.Args[0]}
 	for _, a := range os.Args[1:] {
-		if a == "--web" {
+		switch a {
+		case "--web":
 			web = true
-		} else {
+		case "--repair":
+			repairOnly = true
+		default:
 			args = append(args, a)
 		}
 	}
+	if repairOnly {
+		runRepairUI(findLetterForRepair(args))
+		return
+	}
 	m.path = findLetter(args)
+	if m.path == "" {
+		m.path = findLetterForRepair(args) // 이름이 바뀐 편지·끊긴 저장본만 있으면 수리기사가 되돌린다
+	}
 	if m.path == "" {
 		msgBox(letterName+notFoundText+"\n게임에서 엔딩을 보면 저장 폴더에 생깁니다.", mbIconWarning)
 		return
@@ -618,43 +630,27 @@ func main() {
 	var text string
 	var err error
 	if web {
-		// 브라우저 화면이 직접 말을 묻는다
-		if !isWordLocked(m.path) {
-			if text, err = ReadText(m.path); err != nil {
-				msgBox(m.name+"\n"+err.Error(), mbIconError)
-				return
-			}
+		// 브라우저 화면이 직접 말을 묻는다(안 열리면 수리기사가 같은 말로 살펴본다)
+		var report string
+		if text, m.path, report, err = prepareWeb(m.path); err != nil {
+			msgBox(err.Error(), mbIconError)
+			return
+		}
+		if report != "" {
+			pMessageBoxW.Call(0, uintptr(unsafe.Pointer(u16(report))), uintptr(unsafe.Pointer(u16(repairTitle))), mbIconInfo)
 		}
 		if err := runWeb(m.path, text); err != nil {
 			msgBox(err.Error(), mbIconError)
 		}
 		return
 	}
-	if isWordLocked(m.path) {
-		// 둘만 아는 말을 물어본다. 맞을 때까지(또는 닫을 때까지).
-		prompt := wordText
-		for {
-			word, ok := askWord(prompt)
-			if !ok {
-				return
-			}
-			text, m.info, err = ReadLetter(m.path, word)
-			if err == nil {
-				break
-			}
-			if err != errWrongWord && err != errNeedWord {
-				msgBox(m.name+"\n"+err.Error(), mbIconError)
-				return
-			}
-			prompt = wrongRetry
-		}
-	} else {
-		text, err = ReadText(m.path)
-	}
-	if err != nil {
-		msgBox(m.name+"\n"+err.Error(), mbIconError)
+	// 둘만 아는 말을 묻고 연다. 안 열리면(깨짐 · 이름이 바뀜 · 말은 맞는데 상함) MIA 수리기사가 살펴보고 고친다.
+	var opened bool
+	text, m.info, m.path, opened = openWithRepairman(m.path)
+	if !opened {
 		return
 	}
+	m.name = filepath.Base(m.path)
 	var reply string
 	m.body, reply = splitLetter(text)
 	m.bodyLen = len(utf16.Encode([]rune(m.body)))

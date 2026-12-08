@@ -15,7 +15,9 @@ import (
 	"crypto/subtle"
 	"errors"
 	"os"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -60,9 +62,30 @@ func isWordLocked(path string) bool {
 	return n == 5 && string(h[:4]) == string(miaMagic) && h[4] == 3
 }
 
+// wordMaster 는 말에서 master 를 만든다(PBKDF2 20만 번). 같은 말·소금이면 다시 계산하지 않는다 —
+// 수리기사가 한 편지를 여러 모양으로 맞춰 볼 때 말마다 한 번만 계산하도록.
 func wordMaster(word string, salt []byte, iters int) []byte {
-	return pbkdf2SHA256([]byte(strings.TrimSpace(word)), append([]byte("MIA/S-07/"), salt...), iters, 32)
+	key := strings.TrimSpace(word) + "\x00" + string(salt) + "\x00" + strconv.Itoa(iters)
+	masterMu.Lock()
+	m, ok := masterCache[key]
+	masterMu.Unlock()
+	if ok {
+		return append([]byte(nil), m...)
+	}
+	m = pbkdf2SHA256([]byte(strings.TrimSpace(word)), append([]byte("MIA/S-07/"), salt...), iters, 32)
+	masterMu.Lock()
+	if len(masterCache) > 64 {
+		masterCache = map[string][]byte{}
+	}
+	masterCache[key] = m
+	masterMu.Unlock()
+	return append([]byte(nil), m...)
 }
+
+var (
+	masterMu    sync.Mutex
+	masterCache = map[string][]byte{}
+)
 
 func aesKey(master, salt []byte) []byte {
 	prk := hmacSHA256(salt, master)
@@ -247,12 +270,7 @@ func WriteLetter(path, text string, info *sealInfo, mtime time.Time) error {
 	if info == nil {
 		return WriteText(path, text, mtime)
 	}
-	data := EncodeWord(text, info)
-	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, data, 0o644); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, path); err != nil {
+	if err := atomicWrite(path, EncodeWord(text, info)); err != nil {
 		return err
 	}
 	os.Chtimes(path, mtime, mtime)

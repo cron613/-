@@ -136,5 +136,48 @@ class MissingPieces(unittest.TestCase):
             self.assertEqual(fresh.read_sealed(self.path, "귤")[0], self.text)
 
 
+
+class Repairman(unittest.TestCase):
+    """MIA 수리기사(Go 메모장 · tools/mia_memo_go/repair.go)와 게임(파이썬)이 함께 맞는지."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.path = os.path.join(self.dir, L.NAME)
+        with open(os.path.join(VEC, "v3_word.mia"), "rb") as f:
+            self.orig = f.read()
+
+    def test_binary_letter_is_never_read_as_text(self):
+        """머리말 앞에 BOM 이 붙은 편지를 「옛날 일반 텍스트 편지」로 보고 깨진 글자를 보여 주지 않는다."""
+        with open(self.path, "wb") as f:
+            f.write(b"\xef\xbb\xbf" + self.orig)
+        with self.assertRaises(L.MiaFormatError):
+            L.read_text(self.path)
+        with open(self.path, "w", encoding="utf-8") as f:
+            f.write("언니에게.\n옛날 일반 텍스트 편지\n")
+        self.assertIn("옛날", L.read_text(self.path))
+
+    @unittest.skipUnless(__import__("shutil").which("go"), "Go 가 있어야 한다")
+    def test_go_repairman_output_reads_in_game(self):
+        """Go 수리기사가 고친 편지를 게임(파이썬)이 그대로 연다 — 원래 바이트와 같다."""
+        import subprocess
+        exe = os.path.join(self.dir, "memo")
+        r = subprocess.run(["go", "build", "-o", exe, "."], cwd=os.path.join(ROOT, "tools", "mia_memo_go"),
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        wounded = b"\xef\xbb\xbf" + self.orig.replace(b"\n", b"\r\n") + b"\r\n"
+        with open(self.path + ".txt", "wb") as f:          # 이름까지 바뀐 채
+            f.write(wounded)
+        r = subprocess.run([exe, "repair", self.path, "--word", "계란말이"], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("수리기사", r.stdout)
+        with open(self.path, "rb") as f:
+            self.assertEqual(f.read(), self.orig)
+        L._DECODE_CACHE.clear()
+        text, info = L.read_sealed(self.path, "계란말이")
+        self.assertTrue(info["sealed"])
+        kept = [n for n in os.listdir(self.dir) if ".고장-" in n]
+        self.assertEqual(len(kept), 1, "상한 원본을 옆에 둔다")
+
+
 if __name__ == "__main__":
     unittest.main()

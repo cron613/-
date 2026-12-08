@@ -472,6 +472,20 @@ class DataCorruptionTests(unittest.TestCase):
         self.assertTrue(s.alive, s.verdict())
 
 
+class SelfRepairTests(unittest.TestCase):
+
+    def test_interrupted_save_is_kept_for_the_repairman(self):
+        """게임이 켤 때 끊긴 저장(.tmp)을 지우지 않고 옆으로 치운다 — 원래 편지가 상했으면 MIA 수리기사가 쓴다."""
+        s = Stage()
+        tmp = Path(s.tmp.name) / '언니에게.mia.tmp'
+        tmp.write_bytes(b'MIA\x1a partial')
+        s.start()
+        self.assertFalse(tmp.exists())
+        kept = list(Path(s.tmp.name).glob('언니에게.mia.끊긴저장-*'))
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0].read_bytes(), b'MIA\x1a partial')
+
+
 class FallbackParityTests(unittest.TestCase):
     """대체물 안의 글자·기본값이 진짜 모듈과 같은지 — 한쪽만 고치면 깨진다."""
 

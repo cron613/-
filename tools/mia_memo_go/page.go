@@ -135,7 +135,7 @@ window.onresize=grow;
 // 조합이 끝난 뒤 오는 keyup 의 Enter 에서 연다. 답을 기다리는 동안은 다시 보내지 않는다(busy).
 var busy=false,composing=false,sentOnDown=false,wordBox=$("word");
 function tryWord(){var w=wordBox.value;if(!w||busy)return;busy=true;
- req("POST","/api/word",w,function(st,j){busy=false;if(j&&j.ok){cls($("lock"),"on",false);loadLetter()}
+ req("POST","/api/word",w,function(st,j){busy=false;if(j&&j.ok){if(j.repair){try{alert(j.repair)}catch(e){}}cls($("lock"),"on",false);loadLetter()}
   else{$("lockmsg").innerHTML="";$("lockmsg").appendChild(document.createTextNode((j&&j.error)||"%%WRONG_WORD_TEXT%%"));wordBox.select()}})}
 $("open").onclick=tryWord;
 if(wordBox.addEventListener){

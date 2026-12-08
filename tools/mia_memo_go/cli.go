@@ -7,6 +7,7 @@ import "os"
 //	decode 파일.mia          글을 출력
 //	encode 입력.txt 출력.mia
 //	reply  파일.mia 답장      답장 칸에 써서 저장
+//	repair 파일.mia [--dry-run]  MIA 수리기사: 진단하고 고친다 (말은 --word 나 MIA_WORD)
 func runCLI(args []string) bool {
 	// --word "말" (또는 환경 변수 MIA_WORD): 둘만 아는 말로 잠긴 편지용
 	word := os.Getenv("MIA_WORD")
@@ -16,6 +17,23 @@ func runCLI(args []string) bool {
 			args = append(append([]string(nil), args[:i]...), args[i+2:]...)
 			break
 		}
+	}
+	if len(args) >= 3 && args[1] == "repair" {
+		dry := false
+		rest := args[:0:0]
+		for _, a := range args {
+			if a == "--dry-run" {
+				dry = true
+			} else {
+				rest = append(rest, a)
+			}
+		}
+		r := Repair(rest[2], word, dry)
+		os.Stdout.WriteString("[" + repairTitle + "]\n" + r.Report() + "\n")
+		if !r.OK {
+			os.Exit(1)
+		}
+		return true
 	}
 	if len(args) < 3 {
 		return false

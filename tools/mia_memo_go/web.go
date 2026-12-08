@@ -159,13 +159,23 @@ func (s *server) handle(c net.Conn) {
 			`{"name":`+jsonStr(s.name)+`,"body":`+jsonStr(s.body)+`,"reply":`+jsonStr(s.reply)+`,"seal":"`+seal+`","rsig":"`+rs+`"}`)
 	case method == "POST" && path == "/api/word":
 		text, info, err := ReadLetter(s.path, string(body))
+		repairNote := ""
 		if err != nil {
-			respond(c, "200 OK", "application/json", `{"ok":false,"error":`+jsonStr(err.Error())+`}`)
-			return
+			// 안 열리면 MIA 수리기사가 같은 말로 살펴보고, 확인되면 고쳐서 연다
+			r := Repair(s.path, string(body), false)
+			if !r.OK {
+				msg := wrongWordText
+				if !r.WrongWord {
+					msg = r.Report()
+				}
+				respond(c, "200 OK", "application/json", `{"ok":false,"error":`+jsonStr(msg)+`}`)
+				return
+			}
+			text, info, s.path, s.name, repairNote = r.Text, r.Info, r.Path, filepath.Base(r.Path), r.Report()
 		}
 		s.info = info
 		s.body, s.reply = splitLetter(text)
-		respond(c, "200 OK", "application/json", `{"ok":true}`)
+		respond(c, "200 OK", "application/json", `{"ok":true,"repair":`+jsonStr(repairNote)+`}`)
 	case method == "POST" && path == "/api/save":
 		if s.locked && s.info == nil {
 			respond(c, "403 Forbidden", "text/plain", "locked")
@@ -232,6 +242,11 @@ func runWeb(path, text string) error {
 	}
 	s := &server{path: path, name: filepath.Base(path), token: newToken(), host: ln.Addr().String()}
 	s.locked = isWordLocked(path)
+	if !s.locked && text == "" {
+		if _, err := ReadText(path); err != nil {
+			s.locked = true // 머리말이 상한 잠긴 편지 — 말을 받으면 수리기사가 살펴본다(/api/word)
+		}
+	}
 	if !s.locked {
 		s.body, s.reply = splitLetter(text)
 	}
