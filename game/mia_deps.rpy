@@ -14,6 +14,7 @@ init -990 python:
     ## 종류: 모듈 · 데이터 · 글꼴 · 소리 · 프로그램
     ## 이름 · 종류 · 대상 · 쓰는 기능 · 없으면(플레이어에게 어떻게 되나)
     MIA_DEPS = [
+        dict(name="mia_errors", kind="모듈", target="mia_errors", feature="SQL 오류 기록", without="기존 텍스트 기록만 남음"),
         dict(name="mia_guard", kind="모듈", target="mia_guard", feature="퓨즈", without="아주 작은 대체 퓨즈로(끊기·다시 시도 없이 실패만 삼킴)"),
         dict(name="mia_cue", kind="모듈", target="mia_cue", feature="소리", without="소리 없이 진행"),
         dict(name="mia_cue.spaces", kind="모듈", target="mia_cue.spaces", feature="소리", without="소리 없이 진행"),
@@ -50,6 +51,7 @@ init -990 python:
 
     def _mia_dep_check(d):
         """돌려줌: (있나, 자세히)"""
+        import builtins as _db
         import sys as _ds
         kind, target = d["kind"], d["target"]
         if kind == "모듈":
@@ -76,7 +78,7 @@ init -990 python:
                 import json as _dj
                 with renpy.file(target) as f:
                     doc = _dj.loads(f.read().decode("utf-8-sig"))
-                if not isinstance(doc, dict):
+                if not isinstance(doc, _db.dict):
                     return False, target + " 의 모양이 틀림"
             except Exception as exc:
                 return False, "%s 을(를) 읽지 못함: %s" % (target, type(exc).__name__)
@@ -84,6 +86,7 @@ init -990 python:
 
     def _mia_dep_audio():
         """cues.json 이 부르는 소리 파일: 파일도 대체 파일도 없는 소리를 센다."""
+        import builtins as _db
         try:
             import json as _dj
             with renpy.file("audio/cues.json") as f:
@@ -91,7 +94,7 @@ init -990 python:
         except Exception:
             return False, "audio/cues.json 을 읽지 못해 소리 파일을 확인하지 못함"
         missing = [k for k, c in sorted(cues.items())
-                   if isinstance(c, dict) and (c.get("files") or c.get("fallback"))
+                   if isinstance(c, _db.dict) and (c.get("files") or c.get("fallback"))
                    and not any(renpy.loadable(p) for p in list(c.get("files") or []) + list(c.get("fallback") or []))]
         if missing:
             return False, "%d개 중 %d개 없음 (예: %s)" % (len(cues), len(missing), ", ".join(missing[:3]))

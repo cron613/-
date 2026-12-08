@@ -452,6 +452,13 @@ init python:
     def mia_exception_handler(te, *more):
         import time as _et
         try:
+            frames = _ml_errors.safe_frames(te) if _ml_errors is not None else []
+            fn, ln = renpy.get_filename_line()
+            mia_record_error(frames[-1]["function"] if frames else "renpy.script", te,
+                             source="renpy", filename=fn, line_number=ln)
+        except Exception:
+            pass
+        try:
             text = "".join(str(x) for x in te.format())
         except Exception:
             text = "\n".join(str(x) for x in (te,) + more)

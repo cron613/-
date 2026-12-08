@@ -251,8 +251,9 @@ func updateDirty() {
 }
 
 func setSaved(reply string) {
-	setSaved(reply)
+	m.saved = reply
 	savedU16 = utf16.Encode([]rune(reply))
+	isDirty = false
 }
 
 func dirty() bool { return isDirty }

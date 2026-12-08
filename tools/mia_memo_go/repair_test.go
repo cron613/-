@@ -233,15 +233,20 @@ func TestRepairRenamedLetter(t *testing.T) {
 	for _, name := range []string{letterName + ".txt", "언니에게 (1).mia", "언니에게.MIA"} {
 		t.Run(name, func(t *testing.T) {
 			dir, path := place(t, nil)
-			os.WriteFile(filepath.Join(dir, name), orig, 0o644)
+			if err := os.WriteFile(filepath.Join(dir, name), orig, 0o644); err != nil {
+				t.Fatal(err)
+			}
+			// Some filesystems resolve the case-only spelling to the same file.
+			// A valid letter found at the requested path needs no repair there.
+			_, alreadyAtTarget := os.Stat(path)
 			r := Repair(path, vecWord, false)
-			if !r.OK || !hasLine(r, "renamed") {
+			if !r.OK || hasLine(r, "renamed") != os.IsNotExist(alreadyAtTarget) {
 				t.Fatalf("이름이 바뀐 편지: %s", r.Report())
 			}
 			if got, _ := os.ReadFile(path); !bytes.Equal(got, orig) {
 				t.Fatal("제 이름으로 돌아오지 않음")
 			}
-			if _, err := os.Stat(filepath.Join(dir, name)); err == nil {
+			if _, err := os.Stat(filepath.Join(dir, name)); os.IsNotExist(alreadyAtTarget) && !os.IsNotExist(err) {
 				t.Fatal("바뀐 이름의 파일이 남음(고장 사본은 따로 있어야)")
 			}
 		})
@@ -344,14 +349,25 @@ func TestBinaryIsNeverShownAsText(t *testing.T) {
 }
 
 func TestRepairIsQuick(t *testing.T) {
-	// 말마다 PBKDF2 를 한 번만 하므로, 상처 여러 겹도 금방 끝난다
-	_, path := place(t, wounds["BOM+CRLF+빈 줄"](vector(t, "v3_word.mia")))
+	// 복합 손상을 제한 시간 안에 되돌리고 손상본을 보존한다.
+	original := vector(t, "v3_word.mia")
+	damaged := wounds["BOM+CRLF+빈 줄"](original)
+	_, path := place(t, damaged)
 	start := time.Now()
-	if r := Repair(path, vecWord, false); !r.OK {
+	r := Repair(path, vecWord, false)
+	if !r.OK {
 		t.Fatalf("%s", r.Report())
 	}
-	if d := time.Since(start); d > 10*time.Second {
+	d := time.Since(start)
+	t.Logf("복합 손상 편지 복구: %v", d)
+	if d > 10*time.Second {
 		t.Fatalf("너무 오래 걸림: %v", d)
+	}
+	if restored, err := os.ReadFile(path); err != nil || !bytes.Equal(restored, original) {
+		t.Fatalf("복구본이 원본과 다름: %v", err)
+	}
+	if kept, err := os.ReadFile(r.KeptAs); err != nil || !bytes.Equal(kept, damaged) {
+		t.Fatalf("손상본이 그대로 보존되지 않음: %v", err)
 	}
 }
 

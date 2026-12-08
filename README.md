@@ -31,6 +31,7 @@ tools\release.bat
 | `START_HERE.md` | 무엇이 어디에 있는지, 자주 쓰는 명령 |
 | `docs/유지보수.md` | 원칙, 고치면 돌릴 검사, 시스템별 유지보수 비용 |
 | `docs/편지.md` | 편지(언니에게.mia) 형식과 관리 |
+| `docs/테스트와오류기록.md` | Go 실제 게임 인수 테스트 · 함수별 SQL 오류 조회 |
 | `CHANGELOG.md` | 바뀐 기록 |
 
 ## 만든 사람

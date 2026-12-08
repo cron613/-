@@ -15,3 +15,6 @@ tmp/
 MIA_배포/
 docs/대본.md
 MIA_무결성.json
+mia_errors.sqlite3*
+mia_errors.jsonl*
+test-results/

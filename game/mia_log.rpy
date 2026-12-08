@@ -17,6 +17,19 @@
 init -40 python:
     import os as _ml_os, time as _ml_t
     _ml_pf = mia_import("platform", MiaMissingModule("platform"))
+    _ml_errors = mia_import("mia_errors")
+    _mia_error_recorder = (_ml_errors.ErrorRecorder(lambda: config.savedir)
+                           if _ml_errors is not None else None)
+
+    def mia_record_error(name, exc=None, source="exception", filename="", line_number=0, exception_type=None):
+        try:
+            if _mia_error_recorder is not None:
+                return _mia_error_recorder.record(name, exc, source,
+                    mong=getattr(store, "mia_mong_no", 0), filename=filename,
+                    line_number=line_number, exception_type=exception_type)
+        except Exception:
+            pass
+        return False
 
     MIA_LOG_NAME = "관찰 오류.txt"
     MIA_LOG_MAX = 512 * 1024
@@ -48,6 +61,16 @@ init -40 python:
     def mia_log(level, what, details=(), did=None, check=None):
         """level: 알림·주의·오류·수리. what: 한 줄 요약. details: 덧붙일 사실들.
         did: 게임이 어떻게 대처했는지. check: 사람이 확인해 볼 것."""
+        if level in ("주의", "오류"):
+            try:
+                import sys as _ml_sys
+                caller = _ml_sys._getframe(1)
+                # Guard and global exception handler already record the actual exception.
+                if caller.f_code.co_name not in ("_mia_guard_log", "mia_exception_handler"):
+                    mia_record_error(caller.f_code.co_name, source="log", filename=caller.f_code.co_filename,
+                                     line_number=caller.f_lineno, exception_type="LoggedWarning" if level == "주의" else "LoggedError")
+            except Exception:
+                pass
         if isinstance(details, str):
             details = [details]
         t = _ml_t.strftime("%H:%M:%S")

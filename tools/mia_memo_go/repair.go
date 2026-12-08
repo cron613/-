@@ -15,7 +15,9 @@ package main
 
 import (
 	"bytes"
-	"crypto/subtle"
+	"crypto/hmac"
+	"crypto/sha256"
+	"hash"
 	"os"
 	"path/filepath"
 	"sort"
@@ -74,8 +76,7 @@ func crlfPositions(b []byte) []int {
 	return pos
 }
 
-func crlfBuild(b []byte, pos []int, keepA, keepB int) []byte {
-	out := make([]byte, 0, len(b))
+func crlfBuild(out, b []byte, pos []int, keepA, keepB int) []byte {
 	last := 0
 	for _, p := range pos {
 		out = append(out, b[last:p]...)
@@ -95,11 +96,13 @@ func crlfUndos(b []byte, visit func([]byte) bool) bool {
 	if len(pos) == 0 {
 		return true
 	}
-	if !visit(crlfBuild(b, pos, -1, -1)) {
+	// The visitor consumes each candidate synchronously and copies a match.
+	buf := make([]byte, 0, len(b))
+	if !visit(crlfBuild(buf[:0], b, pos, -1, -1)) {
 		return false
 	}
 	for _, p := range pos {
-		if !visit(crlfBuild(b, pos, p, -1)) {
+		if !visit(crlfBuild(buf[:0], b, pos, p, -1)) {
 			return false
 		}
 	}
@@ -109,9 +112,13 @@ func crlfUndos(b []byte, visit func([]byte) bool) bool {
 // crlfUndos2 는 두 자리를 CR LF 로 남긴 모양들(위치가 k 개면 k(k-1)/2 가지 — 그래서 맨 나중에 한다).
 func crlfUndos2(b []byte, visit func([]byte) bool) bool {
 	pos := crlfPositions(b)
+	if len(pos) < 2 {
+		return true
+	}
+	buf := make([]byte, 0, len(b))
 	for i := range pos {
 		for j := i + 1; j < len(pos); j++ {
-			if !visit(crlfBuild(b, pos, pos[i], pos[j])) {
+			if !visit(crlfBuild(buf[:0], b, pos, pos[i], pos[j])) {
 				return false
 			}
 		}
@@ -214,15 +221,21 @@ var repairOps = []struct {
 	}},
 }
 
-// search 는 한 파일에서 나올 수 있는 되돌린 모양을, 고친 것이 적은 순서로 하나씩 visit 에 넘긴다.
+// search 는 후보를 하나씩 넘긴다. CRLF 두 자리 복구 안에서는 원래 머리말을 먼저 확인한다.
 // 만들어 두지 않고 바로 넘기므로(큰 편지·많은 CR LF 에도) 메모리를 거의 쓰지 않는다. visit 이 false 면 멈춘다.
 func search(data []byte, visit func(b []byte, steps []string) bool) {
 	n := len(repairOps)
 	crlf, crlf2 := opIndex("crlf"), opIndex("crlf2")
-	for phase := 0; phase < 2; phase++ { // 0: 두 자리 CR LF 없이, 1: 두 자리 CR LF 를 쓰는 것만
+	header := opIndex("header")
+	for phase := 0; phase < 3; phase++ {
 		for size := 0; size <= n; size++ {
 			for mask := 0; mask < 1<<n; mask++ {
-				if bitsSet(mask) != size || mask&(1<<crlf) != 0 && mask&(1<<crlf2) != 0 || (mask&(1<<crlf2) != 0) != (phase == 1) {
+				twoCRLF := mask&(1<<crlf2) != 0
+				fixHeader := mask&(1<<header) != 0
+				if bitsSet(mask) != size || mask&(1<<crlf) != 0 && twoCRLF || twoCRLF != (phase > 0) {
+					continue
+				}
+				if twoCRLF && fixHeader != (phase == 2) {
 					continue
 				}
 				var steps []string
@@ -237,6 +250,11 @@ func search(data []byte, visit func(b []byte, steps []string) bool) {
 				rec = func(b []byte, i int) bool {
 					if i == len(ops) {
 						return visit(b, steps)
+					}
+					// Only earlier operations or header repair can restore the
+					// magic bytes. Skip line-ending permutations with no chance.
+					if (ops[i] == crlf || ops[i] == crlf2) && !fixHeader && !bytes.HasPrefix(b, miaMagic) {
+						return true
 					}
 					return repairOps[ops[i]].each(b, func(c []byte) bool { return rec(c, i+1) })
 				}
@@ -278,26 +296,38 @@ const (
 	vYes                     // 확인됨
 )
 
+type repairMasterKey struct {
+	salt   [16]byte
+	pkSeed [16]byte
+	iters  uint32
+}
+
+// A verifier belongs to one Repair call, so all cached results use the same word.
+type repairVerifier struct {
+	word string
+	macs map[repairMasterKey]hash.Hash
+}
+
 // verify 는 c 가 온전한 MIA 편지인지 확인한다. data 를 건드리지 않는다.
-func verify(c candidate, word string) (verdict, string, *sealInfo) {
+func (v *repairVerifier) verify(c candidate) (verdict, string, *sealInfo) {
 	b := c.data
 	if len(b) < headerSize || !bytes.Equal(b[:4], miaMagic) {
 		return vNo, "", nil
 	}
 	switch b[4] {
 	case 3:
-		if strings.TrimSpace(word) == "" {
+		if strings.TrimSpace(v.word) == "" {
 			if len(b) >= head3Size+48 {
 				return vNeedWord, "", nil
 			}
 			return vNo, "", nil
 		}
 		// 머리말만 보고 어느 말이 맞는지 → 그 말로 꼬리표 하나만 맞춰 본다 → 맞을 때만 끝까지 연다(AES-GCM·인장)
-		master, ok := v3Master(b, word)
-		if !ok || !v3TagOK(b, master) {
+		mac := v.v3MAC(b)
+		if mac == nil || !v3TagOK(b, mac) {
 			return vNo, "", nil
 		}
-		t, info, err := DecodeWord(append([]byte(nil), b...), word)
+		t, info, err := DecodeWord(append([]byte(nil), b...), v.word)
 		if err != nil {
 			return vNo, "", nil
 		}
@@ -312,39 +342,54 @@ func verify(c candidate, word string) (verdict, string, *sealInfo) {
 	return vNo, "", nil
 }
 
-// v3Master: v3 머리말의 공개키 앞 16바이트(pk.seed)는 말에서 바로 나온다(HMAC(master, "MIA seal pk.seed")).
+// v3MAC: v3 머리말의 공개키 앞 16바이트(pk.seed)는 말에서 바로 나온다(HMAC(master, "MIA seal pk.seed")).
 // 그래서 본문을 보기 전에 어느 말 후보가 맞는지 안다. 맞는 것이 없으면 이 머리말에는 그 말이 아니다.
-func v3Master(b []byte, word string) ([]byte, bool) {
+func (v *repairVerifier) v3MAC(b []byte) hash.Hash {
 	if !v3HeaderLooksIntact(b) {
-		return nil, false
+		return nil
 	}
-	salt, iters, pk := b[16:32], int(le32(b[48:52])), b[52:84]
-	if iters < 1000 || iters > 5000000 {
-		return nil, false
+	key := repairMasterKey{iters: le32(b[48:52])}
+	if key.iters < 1000 || key.iters > 5000000 {
+		return nil
 	}
-	for _, cand := range wordCandidates(word) {
-		m := wordMaster(cand, salt, iters)
-		if _, pkSeed := sealKeys(m); bytes.Equal(pkSeed, pk[:16]) {
-			return m, true
+	copy(key.salt[:], b[16:32])
+	copy(key.pkSeed[:], b[52:68])
+	if mac, cached := v.macs[key]; cached {
+		return mac
+	}
+	var mac hash.Hash
+	for _, cand := range wordCandidates(v.word) {
+		m := wordMaster(cand, key.salt[:], int(key.iters))
+		if _, pkSeed := sealKeys(m); bytes.Equal(pkSeed, key.pkSeed[:]) {
+			_, kMac := subkeys(m, key.salt[:])
+			mac = hmac.New(sha256.New, kMac[:])
+			break
 		}
 	}
-	return nil, false
+	// Most candidates change only the body. Cache even mismatches, but bound
+	// the cache for damaged inputs that produce many distinct headers.
+	if len(v.macs) < 128 {
+		v.macs[key] = mac
+	}
+	return mac
 }
 
 func v3HeaderLooksIntact(b []byte) bool {
 	return len(b) >= head3Size+48 && bytes.Equal(b[:4], miaMagic) && b[4] == 3 && b[6] == miaSubject && b[7] == 0
 }
 
-// v3TagOK: 그 master 로 바깥 꼬리표(HMAC-SHA256(K_mac, 머리말‖암호문))만 맞춰 본다.
-func v3TagOK(b, master []byte) bool {
-	_, kMac := subkeys(master, b[16:32])
-	want := hmacSHA256(kMac[:], b[:head3Size], b[head3Size:len(b)-32])
-	return subtle.ConstantTimeCompare(want[:], b[len(b)-32:]) == 1
+// v3TagOK verifies the complete candidate with the MAC keyed for its header.
+func v3TagOK(b []byte, mac hash.Hash) bool {
+	tagAt := len(b) - sha256.Size
+	mac.Reset()
+	mac.Write(b[:tagAt])
+	var want [sha256.Size]byte
+	return hmac.Equal(mac.Sum(want[:0]), b[tagAt:])
 }
 
 // wordFits: 편지 앞쪽만 보고 말이 맞는지. 머리말이 긁히지 않았다면(앞에 BOM·문자표가 바뀐 정도까지) 바로 안다.
 // 돌려줌: known(판단할 수 있었나), fits(맞나)
-func wordFits(data []byte, word string) (known, fits bool) {
+func (v *repairVerifier) wordFits(data []byte) (known, fits bool) {
 	head := data
 	if len(head) > 4096 {
 		head = head[:4096]
@@ -368,7 +413,7 @@ func wordFits(data []byte, word string) (known, fits bool) {
 			continue
 		}
 		known = true
-		if _, ok := v3Master(h, word); ok {
+		if v.v3MAC(h) != nil {
 			return true, true
 		}
 	}
@@ -466,6 +511,7 @@ func Repair(path, word string, dryRun bool) *RepairResult {
 	// 1) 원래 편지 그대로 확인
 	needWord := false
 	deadline := time.Now().Add(repairBudget)
+	verifier := repairVerifier{word: word, macs: make(map[repairMasterKey]hash.Hash)}
 	try := func(data []byte, source, p string) (candidate, string, *sealInfo, bool) {
 		var got candidate
 		var text string
@@ -479,7 +525,7 @@ func Repair(path, word string, dryRun bool) *RepairResult {
 				return true
 			}
 			c := candidate{data: b, steps: steps, source: source, path: p}
-			switch v, t, i := verify(c, word); v {
+			switch v, t, i := verifier.verify(c); v {
 			case vYes:
 				c.data = append([]byte(nil), b...)
 				c.steps = append([]string(nil), steps...)
@@ -504,7 +550,7 @@ func Repair(path, word string, dryRun bool) *RepairResult {
 			if d == nil {
 				continue
 			}
-			k, f := wordFits(d, word)
+			k, f := verifier.wordFits(d)
 			anyKnown, anyFits = anyKnown || k, anyFits || f
 		}
 		if anyKnown && !anyFits {

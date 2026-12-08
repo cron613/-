@@ -14,7 +14,7 @@ class SuspenseTests(unittest.TestCase):
         self.clock, self.backend = Clock(), Backend()
         self.doc = json.loads((ROOT/'game/audio/cues.json').read_text())
         self.bank = json.loads((ROOT/'game/audio/events.json').read_text())
-        self.backend.files = {str(p.relative_to(ROOT/'game')) for p in (ROOT/'game/audio').rglob('*') if p.is_file()}
+        self.backend.files = {p.relative_to(ROOT/'game').as_posix() for p in (ROOT/'game/audio').rglob('*') if p.is_file()}
         self.engine = CueEngine(self.backend, self.clock)
         self.engine.load(self.doc)
         self.rack = EventRack(self.engine)

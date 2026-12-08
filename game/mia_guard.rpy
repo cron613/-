@@ -23,6 +23,11 @@ init -900 python:
                         "trip": ("오류", "계속 실패해서 잠시 꺼 두었어요."),
                         "recover": ("수리", "다시 시도해 보니 돌아왔어요.")}
 
+    def _mia_guard_error(name, exc):
+        record = globals().get("mia_record_error")
+        if record is not None:
+            record(name, exc, source="guard")
+
     def _mia_guard_log(kind, name, exc, fuse):
         level, what = _MIA_GUARD_WORDS.get(kind, ("알림", kind))
         log = globals().get("mia_log")
@@ -34,7 +39,7 @@ init -900 python:
         log(level, "%s — %s" % (name, what), ["무엇이: %r" % (exc,)] if exc is not None else (), did=did,
             check="tests/test_chaos.py 로 같은 고장을 재현해 보기" if kind == "trip" else None)
 
-    mia_guard = _MiaGuard(log=_mia_guard_log, limit=3, cooldown=30.0)
+    mia_guard = _MiaGuard(log=_mia_guard_log, limit=3, cooldown=30.0, on_error=_mia_guard_error)
 
 
 init 999 python:
