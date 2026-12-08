@@ -14,6 +14,7 @@
 | 게임 자체 메모장 · 메모장 띄우기 | `game/mia_memo.rpy` |
 | 소리 엔진 | `game/mia_cue.rpy`, `game/python-packages/mia_cue/` |
 | 기록(관찰 오류.txt) | `game/mia_log.rpy` |
+| 퓨즈(고장 나도 이야기는 끝까지) | `game/mia_guard.rpy`, `game/python-packages/mia_guard.py` |
 | 켤 때 자체 수리 | `game/mia_repair.rpy` |
 | 파일 검사(게임 안) | `game/mia_integrity.rpy` |
 | MIA 메모장(Go) | `tools/mia_memo_go/` |
@@ -27,6 +28,7 @@
 | 무결성 기준 만들기·검사 | `tools\integrity.bat make|check <폴더>` | 없음 |
 | 처음 상태로 되돌리기 | `tools\clean.bat` | 없음 |
 | 편지 검사 | `python tools/check_letter.py` | 파이썬 (+ Go 있으면 교차 검사) |
+| 전체 시험 (명세 · 장애 주입 · C 장애 주입) | `python -m unittest discover -s tests` | 파이썬 (+ Linux·C 컴파일러면 C 시험도) |
 | 대사 점검·대본·통계·찾기 | `python tools/mia_dialogue.py check|script|stats|find` | 파이썬 |
 | 시험 전체 | `python -m unittest discover -s tests` | 파이썬 |
 | 미아 목소리 다시 뽑기 | `python tools/mia_rule_voice.py "대사" 출력.wav` | 파이썬 + numpy |

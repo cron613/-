@@ -59,7 +59,8 @@ init python:
     _JOLT_HUSH_BUSES = ("music", "ambience", "foley", "bell", "voice")
 
     def mia_jolt_seen(key):
-        return (persistent.mia_jolts or {}).get(key, 0)
+        ## 저장값이 깨져 있어도(문자열·목록·None) 처음 겪는 것으로 친다
+        return mia_as_dict(persistent.mia_jolts).get(key, 0)
 
     def mia_jolt_wait(key, lo, hi):
         """처음에는 lo~hi초. 이미 겪어 본 사람에게는 박자를 일부러 어긋나게 준다."""
@@ -93,19 +94,23 @@ init python:
             renpy.show_screen("mia_flash", color=spec["flash"])
         if kind == "alert" and title:
             renpy.show_screen("mia_alert", title=title, body=body)
-        if persistent.mia_jolts is None:
-            persistent.mia_jolts = {}
-        persistent.mia_jolts[key] = persistent.mia_jolts.get(key, 0) + 1
+        seen = mia_as_dict(persistent.mia_jolts)
+        try:
+            seen[key] = int(seen.get(key, 0)) + 1
+        except (TypeError, ValueError):
+            seen[key] = 1
+        persistent.mia_jolts = seen
 
     def mia_jolt_line(who, what, key, lo=0.5, hi=1.6):
         """앞 대사를 읽는 도중에 끊고 들어오게 한다: 무작위 시간 뒤 자동으로 넘어간다."""
-        who(what + "{w=%.2f}{nw}" % mia_jolt_wait(key, lo, hi))
+        who(what + "{w=%.2f}{nw}" % mia_wait_seconds(mia_jolt_wait(key, lo, hi), 0.0, 6.0, 1.0))
 
 label mia_jolt(kind="phone", lo=1.0, hi=3.2, key=None, silence=True, title="", body=""):
     $ _jolt_key = key or kind
     if silence:
         window hide
-        $ renpy.pause(mia_jolt_hush(_jolt_key, lo, hi), hard=True)
+        ## 못 건너뛰는 pause — 값이 깨져도(NaN·무한대·None) 0~6초 안에서만 기다린다
+        $ renpy.pause(mia_wait_seconds(mia_jolt_hush(_jolt_key, lo, hi), 0.0, 6.0, 1.0), hard=True)
     $ mia_jolt_fire(kind, _jolt_key, title, body)
     $ mia_shake(MIA_JOLT[kind]["shake"])
     $ renpy.pause(0.3, hard=True)

@@ -1,7 +1,7 @@
 ## MIA SCREEN DIRECTOR / F10 — player presentation and local authoring.
 init -8 python:
     import copy as _screen_copy
-    from mia_cue.director import DirectorDocument, SCENES as SCREEN_SCENES, RANGES as SCREEN_RANGES
+    from mia_cue.director import DirectorDocument, SCENES as SCREEN_SCENES, RANGES as SCREEN_RANGES, DEFAULTS as _SCREEN_DEFAULTS
 
     class MiaScreenDirector:
         def __init__(self):
@@ -20,7 +20,15 @@ init -8 python:
 
         @property
         def current(self):
-            return self.model.document["scenes"][self.scene_name]
+            ## 선택지·대사창·시계가 모두 이 값을 읽는다. 설정이 깨져 키가 빠져 있어도
+            ## 화면이 안 그려져 선택지 앞에서 멈추지 않게, 언제나 기본값 위에 덮어 쓴 것을 돌려준다.
+            try:
+                scene = self.model.document["scenes"][self.scene_name]
+                if all(k in scene for k in _SCREEN_DEFAULTS):
+                    return scene
+                return dict(_SCREEN_DEFAULTS, **scene)
+            except Exception:
+                return dict(_SCREEN_DEFAULTS)
 
         @property
         def settings(self):
