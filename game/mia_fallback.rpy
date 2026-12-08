@@ -151,10 +151,13 @@ init -995 python:
     class MiaFallbackGuard(object):
         def __init__(self, *args, **kwargs):
             self.fuses = {}
+            self.passthrough = kwargs.get("passthrough", ())
         def wrap(self, name, fn, fallback=None, **kwargs):
             def guarded(*args, **kw):
                 try:
                     return fn(*args, **kw)
+                except self.passthrough:
+                    raise
                 except Exception:
                     return fallback(*args, **kw) if callable(fallback) else fallback
             guarded.__name__ = getattr(fn, "__name__", name)

@@ -9,6 +9,7 @@ package main
 import (
 	"bufio"
 	"crypto/subtle"
+	"errors"
 	"io"
 	"net"
 	"os"
@@ -20,6 +21,46 @@ import (
 	"sync"
 	"time"
 )
+
+// maxLineBytes: 요청 줄·머리글 한 줄의 한도. 몸통(Content-Length)은 이미 1MB 로 막아 두는데,
+// 그 검사 이전 단계(줄바꿈을 찾는 readLine)는 한도가 없어서 토큰 확인 전에 줄바꿈 없는
+// 데이터를 한없이 먹여 메모리를 불릴 수 있었다(하루카가 64MB 를 캡 없이 그대로 먹인 것으로 확인).
+const maxLineBytes = 8192
+
+var errLineTooLong = errors.New("line too long")
+
+// safeHandle 은 h 를 부르다 패닉이 나도 그 자리에서 거두고 goroutine 밖으로 내보내지 않는다.
+// Go 는 goroutine 에서 못 잡은 패닉이면 프로그램 전체를 끝내 버린다(main() 의 defer guard() 는
+// 이 연결 처리 goroutine까지는 지키지 않는다) — 한 연결의 이상한 입력 때문에 다른 연결·이 세션
+// 전체가 죽으면 안 된다.
+func safeHandle(h func()) {
+	defer func() {
+		if r := recover(); r != nil {
+			os.Stderr.WriteString("MIA 메모장(브라우저): 한 연결에서 문제가 생겨 그 연결만 끝냈습니다.\n")
+		}
+	}()
+	h()
+}
+
+// readLine 은 delim(\n) 까지 한 줄을, 길어도 maxLineBytes 를 넘기 전에 포기한다.
+// bufio.Reader.ReadString 은 전체 길이에 한도가 없어 그대로 쓰면 안 된다.
+func readLine(r *bufio.Reader, max int) (string, error) {
+	var buf []byte
+	for {
+		chunk, err := r.ReadSlice('\n')
+		buf = append(buf, chunk...)
+		if len(buf) > max {
+			return "", errLineTooLong
+		}
+		if err == nil {
+			return string(buf), nil
+		}
+		if err == bufio.ErrBufferFull {
+			continue // 줄 끝을 아직 못 찾음 — 위의 길이 검사가 전체 한도를 지킨다
+		}
+		return "", err
+	}
+}
 
 type server struct {
 	mu       sync.Mutex
@@ -77,7 +118,7 @@ func (s *server) handle(c net.Conn) {
 	defer c.Close()
 	c.SetDeadline(time.Now().Add(10 * time.Second))
 	r := bufio.NewReaderSize(c, 4096)
-	line, err := r.ReadString('\n')
+	line, err := readLine(r, maxLineBytes)
 	if err != nil {
 		return
 	}
@@ -89,7 +130,7 @@ func (s *server) handle(c net.Conn) {
 	var token, host string
 	length := 0
 	for n := 0; n < 64; n++ {
-		h, err := r.ReadString('\n')
+		h, err := readLine(r, maxLineBytes)
 		if err != nil {
 			return
 		}
@@ -253,7 +294,7 @@ func runWeb(path, text string) error {
 
 	releaseMemory()                 // 불러오기에 쓴 임시 버퍼를 돌려준다
 	slots := make(chan struct{}, 8) // 동시에 받는 연결은 8개까지
-	go func() {
+	go safeHandle(func() {
 		for {
 			c, err := ln.Accept()
 			if err != nil {
@@ -262,10 +303,10 @@ func runWeb(path, text string) error {
 			slots <- struct{}{}
 			go func() {
 				defer func() { <-slots }()
-				s.handle(c)
+				safeHandle(func() { s.handle(c) })
 			}()
 		}
-	}()
+	})
 
 	url := "http://" + s.host + "/?t=" + s.token
 	if os.Getenv("MIA_MEMO_NO_BROWSER") != "" || openBrowser(url) != nil {

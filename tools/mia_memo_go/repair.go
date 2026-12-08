@@ -641,11 +641,15 @@ func Repair(path, word string, dryRun bool) *RepairResult {
 		return r
 	}
 
-	// 고친 편지를 제자리에. 상한 원본은 옆에 둔다.
+	// 고친 편지를 제자리에. 상한 원본은 옆에 둔다 — 그 보존 자체가 실패하면(디스크·권한)
+	// 유일한 사본을 지우는 셈이니 제자리를 덮지 않고 그대로 멈춘다.
 	if main != nil {
 		r.KeptAs = target + ".고장-" + time.Now().Format("20060102-150405")
 		if err := copyFile(mainPath, r.KeptAs); err != nil {
 			r.KeptAs = ""
+			r.OK, r.Text, r.Info = false, "", nil
+			r.say("write_fail", err.Error())
+			return r
 		}
 	}
 	err := atomicWrite(target, best.data)

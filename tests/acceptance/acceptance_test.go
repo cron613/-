@@ -121,9 +121,17 @@ func command(t *testing.T, dir string, timeout time.Duration, executable string,
 
 func launch(t *testing.T, scenario string) string {
 	t.Helper()
+	return launchPrepared(t, scenario, nil)
+}
+
+func launchPrepared(t *testing.T, scenario string, prepare func(string)) string {
+	t.Helper()
 	root := projectRoot(t)
 	python, launcher := sdkCommand(t)
 	dir := sandbox(t, root)
+	if prepare != nil {
+		prepare(dir)
+	}
 	script, err := os.ReadFile(filepath.Join(root, "tests", "acceptance", scenario+".rpy"))
 	if err != nil {
 		t.Fatal(err)
@@ -189,6 +197,39 @@ func readResult(t *testing.T, dir string) map[string]interface{} {
 		t.Fatal(err)
 	}
 	return result
+}
+
+func TestGlitchStormContinuesThroughTimedChoice(t *testing.T) {
+	root := projectRoot(t)
+	original, err := os.ReadFile(filepath.Join(root, "tests", "letter_vectors", "v3_word.mia"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	broken := []byte("MIA\x1a\x03 interrupted write")
+	const name = "언니에게.mia"
+	dir := launchPrepared(t, "glitch_storm", func(dir string) {
+		saves := filepath.Join(dir, "saves")
+		if err := os.Mkdir(saves, 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(saves, name), broken, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(saves, name+".bak"), original, 0600); err != nil {
+			t.Fatal(err)
+		}
+	})
+	result := readResult(t, dir)
+	if result["mong"] != float64(8) {
+		t.Fatalf("The game did not reach dream 8: %v", result)
+	}
+	for file, expected := range map[string][]byte{name: original, name + ".broken": broken} {
+		actual, err := os.ReadFile(filepath.Join(dir, "saves", file))
+		if err != nil || !bytes.Equal(actual, expected) {
+			t.Fatalf("Startup repair did not preserve the expected bytes in %s: %v", file, err)
+		}
+	}
+	t.Logf("Reached dream 8 after bad delays %v; letter restored from backup", result["bad_delays"])
 }
 
 func TestAudioAndErrorStorageFailTogether(t *testing.T) {

@@ -32,11 +32,12 @@ class Fuse:
     tripped : 연달아 limit 번 실패. 부르지 않고 fallback 을 돌려준다(cooldown 초마다 한 번만 다시 시도).
     """
 
-    def __init__(self, name, fn, fallback=None, limit=3, cooldown=30.0, clock=time.monotonic, log=None, strict=False, on_error=None):
+    def __init__(self, name, fn, fallback=None, limit=3, cooldown=30.0, clock=time.monotonic, log=None, strict=False, on_error=None, passthrough=()):
         self.name, self.fn, self.fallback = name, fn, fallback
         self.limit, self.cooldown, self.clock = max(1, int(limit)), float(cooldown), clock
         self.log, self.strict = log, strict
         self.on_error = on_error
+        self.passthrough = passthrough
         self.failures = 0          # 연달아 실패한 수
         self.total_failures = 0
         self.calls = 0
@@ -70,6 +71,8 @@ class Fuse:
         self.calls += 1
         try:
             result = self.fn(*args, **kwargs)
+        except self.passthrough:
+            raise
         except Exception as exc:
             if self.on_error is not None:
                 try:
@@ -103,9 +106,10 @@ class Fuse:
 class Guard:
     """퓨즈 모음. log(kind, name, exc, fuse) — kind: fail(처음 실패) · trip(끊김) · recover(돌아옴)."""
 
-    def __init__(self, log=None, limit=3, cooldown=30.0, clock=time.monotonic, strict=False, on_error=None):
+    def __init__(self, log=None, limit=3, cooldown=30.0, clock=time.monotonic, strict=False, on_error=None, passthrough=()):
         self.log, self.limit, self.cooldown, self.clock, self.strict = log, limit, cooldown, clock, strict
         self.on_error = on_error
+        self.passthrough = passthrough
         self.fuses = {}
 
     def wrap(self, name, fn, fallback=None, limit=None, cooldown=None):
@@ -115,7 +119,8 @@ class Guard:
         fuse = Fuse(name, fn, fallback=fallback,
                     limit=self.limit if limit is None else limit,
                     cooldown=self.cooldown if cooldown is None else cooldown,
-                    clock=self.clock, log=self.log, strict=self.strict, on_error=self.on_error)
+                    clock=self.clock, log=self.log, strict=self.strict,
+                    on_error=self.on_error, passthrough=self.passthrough)
         self.fuses[name] = fuse
         return fuse
 

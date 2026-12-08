@@ -28,6 +28,9 @@ func runCLI(args []string) bool {
 				rest = append(rest, a)
 			}
 		}
+		if len(rest) < 3 {
+			return false   // "repair --dry-run" 처럼 --dry-run 을 떼고 보니 경로가 없음
+		}
 		r := Repair(rest[2], word, dry)
 		os.Stdout.WriteString("[" + repairTitle + "]\n" + r.Report() + "\n")
 		if !r.OK {

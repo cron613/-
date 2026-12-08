@@ -506,6 +506,40 @@ class SaveSafetyTests(unittest.TestCase):
         self.assertEqual(self.changed_unsaveable(s), [])
 
 
+class TitleScreenBeforeRepairTests(unittest.TestCase):
+    """타이틀 화면의 「설정」(ShowMenu("preferences"))은 mia_self_repair(start_callback)보다 먼저 열릴 수 있다 —
+    즉 세션을 시작하기 전(자체 수리 전)에도 깨진 persistent 값을 직접 맞닥뜰 수 있는 함수들."""
+
+    def test_bus_values_survive_corrupt_type_before_self_repair(self):
+        s = Stage()   # .start() 를 부르지 않음 — 자체 수리가 아직 돌지 않은 상태
+        s.ns['persistent'].mia_bus = 'garbage'
+        s.ns['persistent'].mia_bus_mute = 123
+        self.assertEqual(s.ns['mia_bus_values'](), s.ns['MIA_BUS_DEFAULT'])
+        self.assertEqual(s.ns['mia_bus_muted'](), {})
+
+    def test_letter_store_survives_corrupt_type_before_self_repair(self):
+        s = Stage()
+        s.ns['persistent'].mia_letter_extra = 'garbage'
+        self.assertEqual(s.ns['_mia_letter_store'](), [])
+
+
+class EndingWithDamagedLetterTests(unittest.TestCase):
+    """우선순위: 손상된 편지가 있어도 엔딩은 끝까지 간다 — mia_leave_letter() 자체(퓨즈를 걷어낸 맨 함수)가 살아남는지."""
+
+    def test_leave_letter_survives_a_truncated_v3_file_on_disk(self):
+        """예전 엔딩이 남긴 편지가 디스크에서(또는 악의적으로) 짤려 있어도, 다음 엔딩에서 또 터지지 않는다.
+        mia_letter.header() 가 짧은 v2·v3 머리말에 struct.error 를 던지던 버그의 회귀 시험."""
+        s = Stage(install_guard=False)   # 퓨즈가 가리지 않게 — 맨 함수 자체를 본다
+        s.start()
+        letter = Path(s.tmp.name) / '언니에게.mia'
+        letter.write_bytes(b"MIA\x1a" + bytes([3]) + b"\x00" * 30)   # >=20바이트, 84바이트 v3 머리말엔 못 미침
+        s.ns['persistent'].mia_letter_written = True
+        s.ns['persistent'].mia_letter_digest = None   # 예전 판 저장(digest 필드가 생기기 전)을 흉내
+        path = s.ns['mia_leave_letter'](open_it=False, word='계란말이')
+        self.assertIsNotNone(path, '손상된 편지 때문에 새 편지를 남기지 못했다')
+        self.assertTrue(Path(path).exists())
+
+
 class SelfRepairTests(unittest.TestCase):
 
     def test_interrupted_save_is_kept_for_the_repairman(self):

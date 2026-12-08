@@ -39,7 +39,12 @@ init -900 python:
         log(level, "%s — %s" % (name, what), ["무엇이: %r" % (exc,)] if exc is not None else (), did=did,
             check="tests/test_chaos.py 로 같은 고장을 재현해 보기" if kind == "trip" else None)
 
-    mia_guard = _MiaGuard(log=_mia_guard_log, limit=3, cooldown=30.0, on_error=_mia_guard_error)
+    # Ren'Py uses EndInteraction to return from an active screen, including
+    # when the choice timer expires. Let the engine handle its signal.
+    _mia_end_interaction = getattr(getattr(renpy.display, "core", None), "EndInteraction", None)
+    _mia_control_signals = (_mia_end_interaction,) if isinstance(_mia_end_interaction, type) else ()
+    mia_guard = _MiaGuard(log=_mia_guard_log, limit=3, cooldown=30.0,
+                         on_error=_mia_guard_error, passthrough=_mia_control_signals)
 
 
 init 999 python:

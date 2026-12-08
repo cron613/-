@@ -6,8 +6,10 @@ if not "%~1"=="" goto select
 echo [1] All game acceptance tests
 echo [2] Virtual mouse: title screen to ending
 echo [3] Extreme cases: audio, logging, and letter repair
-choice /c 123 /n /m "Select [1-3]: "
+echo [4] Glitch storm: damaged saves, audio failure, and bad time values
+choice /c 1234 /n /m "Select [1-4]: "
 if errorlevel 255 goto invalid
+if errorlevel 4 goto chaos
 if errorlevel 3 goto extreme
 if errorlevel 2 goto mouse
 if errorlevel 1 goto all
@@ -17,6 +19,7 @@ goto invalid
 if /i "%~1"=="all" goto all
 if /i "%~1"=="mouse" goto mouse
 if /i "%~1"=="extreme" goto extreme
+if /i "%~1"=="chaos" goto chaos
 goto invalid
 
 :all
@@ -28,7 +31,11 @@ set "MIA_TEST_PATTERN=^TestJourneyFromStartToLetter$"
 goto run
 
 :extreme
-set "MIA_TEST_PATTERN=^Test(AudioAndErrorStorageFailTogether|RepairRefusesWrongWordWithoutChangingDamagedLetter)$"
+set "MIA_TEST_PATTERN=^Test(AudioAndErrorStorageFailTogether|RepairRefusesWrongWordWithoutChangingDamagedLetter|LockedLetterSurvivesGameSaveFailure)$"
+goto run
+
+:chaos
+set "MIA_TEST_PATTERN=^TestGlitchStormContinuesThroughTimedChoice$"
 
 :run
 if not exist test-results mkdir test-results
@@ -43,6 +50,6 @@ popd
 exit /b %MIA_TEST_EXIT%
 
 :invalid
-echo Usage: mia-test.bat [all^|mouse^|extreme]
+echo Usage: mia-test.bat [all^|mouse^|extreme^|chaos]
 popd
 exit /b 2

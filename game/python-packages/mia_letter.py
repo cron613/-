@@ -997,9 +997,13 @@ def header(data):
     if len(data) < _HEAD.size or data[:4] != MAGIC:
         raise MiaFormatError("MIA 파일이 아닙니다.")
     if data[4] == 3:
+        if len(data) < _HEAD3.size:   # 머리말 자체가 긁히거나 끊긴 저장 — unpack_from 대신 늘 MiaFormatError로
+            raise MiaFormatError(BROKEN_TEXT)
         _, ver, flags, subject, size, stamp, _, _, iters, pk = _HEAD3.unpack_from(data)
         return dict(version=ver, subject=subject, size=size, crc=0, written=stamp, locked=True, word=True, pk=pk, iters=iters)
     if data[4] == 2:
+        if len(data) < _HEAD2.size:
+            raise MiaFormatError(BROKEN_TEXT)
         _, ver, flags, subject, size, stamp, _, _ = _HEAD2.unpack_from(data)
         return dict(version=ver, subject=subject, size=size, crc=0, written=stamp, locked=True, word=False)
     _, ver, _, subject, size, crc, stamp = _HEAD.unpack_from(data)

@@ -82,6 +82,17 @@ class RoundTrip(unittest.TestCase):
         with self.assertRaises(L.MiaFormatError):
             L.decode_word(bytes(data), "귤")
 
+    def test_truncated_header_is_refused(self):
+        """머리말 뒤가 끊긴 v2·v3 편지(20바이트는 넘지만 48·84바이트에는 못 미침) —
+        struct.error 가 아니라 늘 MiaFormatError. (끊긴 저장·악의적 파일 모두 같은 모양)"""
+        for ver, size in ((2, 35), (3, 35)):
+            data = L.MAGIC + bytes([ver]) + b"\x00" * (size - 5)
+            self.assertGreaterEqual(len(data), L._HEAD.size)
+            with self.assertRaises(L.MiaFormatError):
+                L.header(data)
+            with self.assertRaises(L.MiaFormatError):
+                L.decode(data, key=b"\x00" * 32, word="x")
+
     def test_looks_valid(self):
         L.write_text(self.path, self.text, word="귤")
         self.assertTrue(L.looks_valid(self.path))

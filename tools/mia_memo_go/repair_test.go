@@ -284,6 +284,30 @@ func TestRepairFromBackupWhenTruncated(t *testing.T) {
 	}
 }
 
+func TestRepairAbortsIfItCannotKeepTheDamagedOriginal(t *testing.T) {
+	// 「상한 원본은 버리지 않는다」 약속: 그 보존(.고장-날짜로 복사) 자체가 실패하면(디스크·권한),
+	// 유일한 사본을 지우는 셈이니 제자리를 덮지 않고 그대로 멈춰야 한다.
+	// 실패를 흉내 내려고 그 자리를 디렉터리로 미리 막아 둔다(copyFile 의 os.Rename 이 실패).
+	damaged := append([]byte{0xEF, 0xBB, 0xBF}, vector(t, "v3_word.mia")...) // BOM 상처 — 고칠 거리가 있어야 이 경로를 탄다
+	_, path := place(t, damaged)
+	// Repair() 가 쓸 타임스탬프는 초 단위라 시각을 그대로 예측하면 초가 넘어가는 순간 놓친다(깜박이는 시험).
+	// 지금 초의 앞뒤 1초까지 막아 두면, 호출이 그 안에서 끝나는 한 어느 초가 걸리든 반드시 걸린다.
+	now := time.Now()
+	for d := -1; d <= 1; d++ {
+		blocked := path + ".고장-" + now.Add(time.Duration(d)*time.Second).Format("20060102-150405")
+		if err := os.Mkdir(blocked, 0o755); err != nil && !os.IsExist(err) {
+			t.Fatal(err)
+		}
+	}
+	r := Repair(path, vecWord, false)
+	if r.OK || r.Changed || !hasLine(r, "write_fail") {
+		t.Fatalf("백업 실패를 write_fail 로 다루지 않음: %s", r.Report())
+	}
+	if got, err := os.ReadFile(path); err != nil || !bytes.Equal(got, damaged) {
+		t.Fatal("백업에 실패했는데 제자리를 덮었다 — 유일한 사본을 지운 것과 같다")
+	}
+}
+
 func TestRepairTruncatedWithoutBackupIsLeftAsIs(t *testing.T) {
 	half := vector(t, "v3_word.mia")
 	half = half[:len(half)/2]

@@ -57,14 +57,16 @@ init python:
     }
 
     def mia_bus_values():
-        if persistent.mia_bus is None:
+        # is None 이 아니라 isinstance 로: 타이틀 화면의 "설정"은 mia_self_repair(start_callback)보다
+        # 먼저 열릴 수 있어, 깨진 값이 dict 가 아닌 것(글자 등)으로 와도 여기서 바로 고친다.
+        if not isinstance(persistent.mia_bus, dict):
             persistent.mia_bus = dict(MIA_BUS_DEFAULT)
         for k, v in MIA_BUS_DEFAULT.items():
             persistent.mia_bus.setdefault(k, v)
         return persistent.mia_bus
 
     def mia_bus_muted():
-        if persistent.mia_bus_mute is None:
+        if not isinstance(persistent.mia_bus_mute, dict):
             persistent.mia_bus_mute = {}
         return persistent.mia_bus_mute
 

@@ -16,7 +16,7 @@ testcase director_integration:
     $ screen_director.user_path = lambda: config.basedir + "/test-output/director.json"
     run Start()
     run Function(screen_director.model.preset, "default")
-    pause .2
+    advance until screen "mia_director_backdrop" timeout 20
     assert eval (screen_director.scene_name == "prologue")
     assert eval (renpy.get_screen("mia_director_backdrop"))
     keysym "K_F10"

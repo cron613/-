@@ -134,7 +134,9 @@ init python:
                 pass
 
     def _mia_letter_store():
-        if persistent.mia_letter_extra is None:
+        # is None 이 아니라 isinstance: mia_self_repair 가 고치기 전에 이 함수가 먼저 불리는 경우에도
+        # .append() 가 깨진 값(글자 등) 위에서 터지지 않게.
+        if not isinstance(persistent.mia_letter_extra, list):
             persistent.mia_letter_extra = []
         return persistent.mia_letter_extra
 
