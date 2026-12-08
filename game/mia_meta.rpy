@@ -445,7 +445,8 @@ screen mia_leave():
 ## 「기록 일부가 손상되었습니다.」만 띄운 뒤 다음 줄로 넘어간다. 짧은 시간에 여러 번 나면(같은 곳에서 반복)
 ## 무한히 넘기지 않도록 Ren'Py 기본 오류 화면으로 보낸다.
 init python:
-    _mia_err_times = []
+    from mia_guard import ErrorBudget as _MiaErrorBudget
+    _mia_err_budget = _MiaErrorBudget(window=10.0, same_limit=4, total_limit=40)
 
     def mia_exception_handler(te, *more):
         import time as _et
@@ -458,12 +459,16 @@ init python:
             mia_log("오류", "예상하지 못한 문제가 생겼어요. (개발 모드라 Ren'Py 오류 화면을 띄웠어요)",
                     mia_log_where() + ["무엇이: " + last[0].strip(), "자세한 내용:\n" + text.strip()])
             return False
-        now = _et.time()
-        _mia_err_times[:] = [t for t in _mia_err_times if now - t < 10.0] + [now]
-        many = len(_mia_err_times) > 4
+        ## 같은 줄이 10초에 다섯 번째로 터지면(진짜 무한 반복) 또는 10초에 40번이 넘으면(전체가 무너짐) 멈춘다.
+        ## 이야기가 앞으로 가며 서로 다른 줄이 하나씩 터지는 것은 건너뛰고 계속 간다.
+        try:
+            where = "%s:%s" % renpy.get_filename_line()
+        except Exception:
+            where = last[0].strip()
+        many = not _mia_err_budget.allow(where)
         mia_log("오류", "예상하지 못한 문제가 생겼어요.",
                 mia_log_where() + ["무엇이: " + last[0].strip(), "자세한 내용:\n" + text.strip()],
-                did=("10초 안에 같은 문제가 계속되어, 무한히 건너뛰지 않도록 Ren'Py 오류 화면을 띄웠어요."
+                did=("10초 안에 같은 줄이 계속(또는 너무 많은 곳이) 터져, 무한히 건너뛰지 않도록 Ren'Py 오류 화면을 띄웠어요."
                      if many else
                      "그 줄을 건너뛰고 이야기를 이어 갔어요. 화면에는 「기록 일부가 손상되었습니다.」만 보였어요."),
                 check="위 「어디서」의 줄을 열어 보기. 같은 줄이 여러 번 나오면 그 줄이 원인이에요")

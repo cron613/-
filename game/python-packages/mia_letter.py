@@ -43,6 +43,7 @@ mia_letter.py — 게임과 이 도구가 함께 쓰는 단 하나의 .mia 모�
 """
 import hashlib
 import hmac
+import errno
 import os
 import struct
 import subprocess
@@ -89,10 +90,7 @@ def save_key(folder, key):
     """열쇠를 저장 폴더에 쓴다(가볍게 가린 형태 + 확인값)."""
     body = bytes(a ^ b for a, b in zip(key, _KEY_MASK))
     data = _KEY_MAGIC + body + hashlib.sha256(_KEY_MAGIC + key).digest()[:8]
-    tmp = key_path(folder) + ".tmp"
-    with open(tmp, "wb") as f:
-        f.write(data)
-    os.replace(tmp, key_path(folder))
+    _atomic_write(key_path(folder), data)
 
 
 def load_key(folder):
@@ -867,6 +865,29 @@ def stamp17():
     return time.mktime((lt.tm_year, lt.tm_mon, 17, 17, 7, 0, 0, 0, -1))
 
 
+def _atomic_write(path, data):
+    """임시 파일에 다 쓰고 디스크에 내려쓴(fsync) 뒤에만 바꿔치기한다.
+    디스크가 꽉 차거나 쓰는 도중 꺼져도 원래 편지는 그대로 남고, 반쯤 쓴 .tmp 도 남기지 않는다.
+    (시험: tests/test_native_faults.py — C 로 만든 장애 주입으로 write·fsync·rename 을 실패시킨다)"""
+    tmp = path + ".tmp"
+    try:
+        with open(tmp, "wb") as f:
+            f.write(data)
+            f.flush()
+            try:
+                os.fsync(f.fileno())
+            except OSError as e:
+                if e.errno not in (errno.EINVAL, errno.ENOTSUP, errno.EROFS):
+                    raise   # 디스크 오류 → 바꿔치기하지 않는다
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def write_text(path, text, mtime=None, key=None, word=None):
     """말(word)을 주면 v3(둘만 아는 말 + 미아의 인장), 열쇠가 있으면 v2, 아니면 v1."""
     if word:
@@ -875,10 +896,7 @@ def write_text(path, text, mtime=None, key=None, word=None):
         if key is None:
             key = load_key(os.path.dirname(os.path.abspath(path)))
         data = encode_locked(text, key) if key else encode(text)
-    tmp = path + ".tmp"
-    with open(tmp, "wb") as f:
-        f.write(data)
-    os.replace(tmp, path)
+    _atomic_write(path, data)
     t = stamp17() if mtime is None else mtime
     try:
         os.utime(path, (t, t))

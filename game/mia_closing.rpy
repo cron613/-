@@ -312,9 +312,18 @@ label mia_letter_word:
         $ mia_log("알림", "말을 세 번 다 틀렸어요.", did="새 말을 정하게 하고, 편지를 남긴 뒤 쿠키 이야기(제???몽)를 보여 줘요.")
         $ persistent.mia_letter_forgot = True
     $ _mia_w = ""
-    while not _mia_w:
+    ## 정상이라면 빈 말은 낼 수 없다(「적었다」가 꺼져 있음). 그래도 입력이 고장 나 계속 빈 말만 오면
+    ## 영원히 같은 질문에 갇히므로, 다섯 번까지만 묻고 잠그지 않은 편지로 넘어간다.
+    $ _mia_ask = 0
+    while not _mia_w and _mia_ask < 5:
+        $ _mia_ask += 1
         call screen mia_word_input("언니, 나한테만 알려 줘.\n우리 둘만 아는 말.", "이 말이 있어야 편지를 열 수 있어. 어디에도 적어 두지 않을게.\n잊어버리면, 나도 못 열어.")
         $ _mia_w = (mia_word_finish(_return) or "").strip()
+    if not _mia_w:
+        $ mia_log("주의", "둘만 아는 말을 다섯 번 물어도 받지 못했어요.", did="잠그지 않은 편지를 남기고 이야기를 이어 갔어요.", check="입력 칸(mia_word_input)과 mia_word_finish")
+        $ mia_whisper_show("…괜찮아. 그냥 둘게.")
+        pause 2.2
+        return ""
     $ mia_whisper_show("…기억할게.")
     pause 2.2
     return _mia_w

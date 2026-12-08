@@ -28,9 +28,7 @@ init python:
         return now - store.part_start
 
     def start_story():
-        cue.reset()
-        mia_apply_bus()
-        screen_director.begin()
+        ## 이야기의 상태부터 — 아래 어느 단계가 고장 나도 시계와 기록은 맞게 시작한다
         store.part_start = time.time()
         store.clock_offset = 0
         store.firedoor = False
@@ -38,9 +36,15 @@ init python:
         store.mia_choices = 0
         store.mia_hes_total = 0.0
         store.mia_skipped = 0
-        preferences.afm_enable = False
-        renpy.show_screen("mia_clock")
-        renpy.show_screen("mia_watch")
+        ## 나머지는 한 단계씩 따로: 하나가 실패해도 다음 단계는 한다
+        steps = [("cue.reset", lambda: cue.reset()),
+                 ("mia_apply_bus", lambda: mia_apply_bus()),
+                 ("screen_director.begin", lambda: screen_director.begin()),
+                 ("자동 넘김 끄기", lambda: setattr(preferences, "afm_enable", False)),
+                 ("시계 화면", lambda: renpy.show_screen("mia_clock")),
+                 ("건너뛰기 감시 화면", lambda: renpy.show_screen("mia_watch"))]
+        for name, step in steps:
+            mia_guard.call("start_story:" + name, step)
 
     def bell(times=1, kind="normal", spacing=None):
         cue_id = "bell." + kind
