@@ -19,6 +19,7 @@
 | 켤 때 자체 수리 | `game/mia_repair.rpy` |
 | 파일 검사(게임 안) | `game/mia_integrity.rpy` |
 | MIA 메모장(Go) | `tools/mia_memo_go/` |
+| MIA 수리기사 (.mia 진단·수리) | `tools/mia_memo_go/repair.go`, 말투 `repair_text.go`, `MIA 수리기사.bat` |
 
 ## 자주 쓰는 명령 (Windows)
 

@@ -35,11 +35,8 @@ func joinLetter(body, reply string) string {
 	return body + reply + "\r\n"
 }
 
-// findLetter: 명령줄 인자 → 게임 저장 폴더(%APPDATA%\RenPy\MIA-gamong) → 게임 폴더\game\saves
-func findLetter(args []string) string {
-	if len(args) > 1 && args[1] != "" {
-		return args[1]
-	}
+// letterPlaces: 게임 저장 폴더(%APPDATA%\RenPy\MIA-gamong) → 게임 폴더\game\saves → ~/.renpy/MIA-gamong
+func letterPlaces() []string {
 	var places []string
 	if ad := os.Getenv("APPDATA"); ad != "" {
 		places = append(places, filepath.Join(ad, "RenPy", "MIA-gamong"))
@@ -50,9 +47,32 @@ func findLetter(args []string) string {
 	if home, err := os.UserHomeDir(); err == nil {
 		places = append(places, filepath.Join(home, ".renpy", "MIA-gamong"))
 	}
-	for _, p := range places {
+	return places
+}
+
+// findLetter: 명령줄 인자 → 저장 폴더들
+func findLetter(args []string) string {
+	if len(args) > 1 && args[1] != "" {
+		return args[1]
+	}
+	for _, p := range letterPlaces() {
 		f := filepath.Join(p, letterName)
 		if _, err := os.Stat(f); err == nil {
+			return f
+		}
+	}
+	return ""
+}
+
+// findLetterForRepair: 편지가 없으면 이름이 바뀐 편지·끊긴 저장본·예비본이 있는 저장 폴더의 「언니에게.mia」 자리를 준다
+// (수리기사가 그 자리로 되돌린다). 아무것도 없으면 "".
+func findLetterForRepair(args []string) string {
+	if p := findLetter(args); p != "" {
+		return p
+	}
+	for _, dir := range letterPlaces() {
+		f := filepath.Join(dir, letterName)
+		if len(letterVariants(dir)) > 0 || readSmall(f+".tmp") != nil || readSmall(f+".bak") != nil {
 			return f
 		}
 	}
