@@ -232,14 +232,57 @@ func TestSignMatchesPython(t *testing.T) {
 
 func TestWordCandidates(t *testing.T) {
 	got := wordCandidates("  계란말이 ")
-	if len(got) != 2 || got[0] != "계란말이" || got[1] != "계란말" {
+	if len(got) < 2 || got[0] != "계란말이" || got[1] != "계란말" {
 		t.Fatalf("candidates: %q", got)
-	}
-	if c := wordCandidates("귤"); len(c) != 1 {
-		t.Fatalf("one letter word: %q", c)
 	}
 	if c := wordCandidates("   "); len(c) != 0 {
 		t.Fatalf("empty: %q", c)
+	}
+	for in, want := range map[string]string{"rPfksakfdl": "계란말이", "RpFKSAKFDL": "계란말이", "메ㅔㅣㄷ": "apple",
+		"ekfrqhRdmaxkd": "닭볶음탕", "qnpfr": "뷁", "rkqt": "값"} {
+		found := false
+		for _, c := range wordCandidates(in) {
+			found = found || c == want
+		}
+		if !found {
+			t.Errorf("%q 의 후보에 %q 가 없음: %q", in, want, wordCandidates(in))
+		}
+	}
+}
+
+// TestWordRuleSameAsPython: 파이썬(mia_letter.py)이 만든 말 규칙 견본과 Go 결과가 글자 하나까지 같은지.
+func TestWordRuleSameAsPython(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("..", "..", "tests", "letter_vectors", "word_rule.json"))
+	if err != nil {
+		t.Skip("견본 없음:", err)
+	}
+	var cases []struct {
+		Word       string   `json:"word"`
+		Key        string   `json:"key"`
+		Candidates []string `json:"candidates"`
+		Dubeol     string   `json:"dubeol"`
+		Keys       string   `json:"keys"`
+	}
+	if err := json.Unmarshal(raw, &cases); err != nil {
+		t.Fatal(err)
+	}
+	if len(cases) < 50 {
+		t.Fatalf("견본이 너무 적음: %d", len(cases))
+	}
+	for _, c := range cases {
+		if g := wordKey(c.Word); g != c.Key {
+			t.Errorf("wordKey(%q): Go %q / 파이썬 %q", c.Word, g, c.Key)
+		}
+		if g := dubeolToHangul(c.Word); g != c.Dubeol {
+			t.Errorf("dubeolToHangul(%q): Go %q / 파이썬 %q", c.Word, g, c.Dubeol)
+		}
+		if g := hangulToKeys(c.Word); g != c.Keys {
+			t.Errorf("hangulToKeys(%q): Go %q / 파이썬 %q", c.Word, g, c.Keys)
+		}
+		g := wordCandidates(c.Word)
+		if strings.Join(g, "\x00") != strings.Join(c.Candidates, "\x00") {
+			t.Errorf("wordCandidates(%q):\n Go     %q\n 파이썬 %q", c.Word, g, c.Candidates)
+		}
 	}
 }
 
@@ -284,6 +327,7 @@ func TestPythonVectors(t *testing.T) {
 		Word       *string  `json:"word"`
 		Text       string   `json:"text"`
 		WrongWords []string `json:"wrong_words"`
+		AlsoWords  []string `json:"also_words"`
 	}
 	if err := json.Unmarshal(raw, &exp); err != nil {
 		t.Fatal(err)
@@ -297,6 +341,11 @@ func TestPythonVectors(t *testing.T) {
 		text, _, err := ReadLetter(path, word)
 		if err != nil || text != e.Text {
 			t.Errorf("%s: 열기 실패 %v", name, err)
+		}
+		for _, w := range e.AlsoWords { // 말 규칙: 띄어쓰기·한영 전환·NFD·Caps Lock 이 달라도 열린다
+			if t2, _, err := ReadLetter(path, w); err != nil || t2 != e.Text {
+				t.Errorf("%s: %q 로 열리지 않음 (%v)", name, w, err)
+			}
 		}
 		for _, w := range e.WrongWords {
 			if _, _, err := ReadLetter(path, w); err != errWrongWord {

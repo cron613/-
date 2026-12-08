@@ -130,11 +130,22 @@ window.onbeforeunload=function(e){if(dirty()&&!closed){(e||window.event).returnV
 if("onpagehide" in window)window.addEventListener("pagehide",function(){if(!closed)sendQuit()});
 else window.onunload=function(){if(!closed)sendQuit()};
 window.onresize=grow;
-function tryWord(){var w=$("word").value;if(!w)return;
- req("POST","/api/word",w,function(st,j){if(j&&j.ok){cls($("lock"),"on",false);loadLetter()}
-  else{$("lockmsg").innerHTML="";$("lockmsg").appendChild(document.createTextNode((j&&j.error)||"%%WRONG_WORD_TEXT%%"));$("word").select()}})}
+// 둘만 아는 말: 한글을 조합하는 중에 Enter 를 누르면 브라우저에 따라 keydown 이 229(조합 중)로 오거나 두 번 오고,
+// 그때 읽은 칸에는 마지막 글자가 빠져 있다. → 조합 중이 아닌 keydown 의 Enter 에서 열고, 조합 중이었으면
+// 조합이 끝난 뒤 오는 keyup 의 Enter 에서 연다. 답을 기다리는 동안은 다시 보내지 않는다(busy).
+var busy=false,composing=false,sentOnDown=false,wordBox=$("word");
+function tryWord(){var w=wordBox.value;if(!w||busy)return;busy=true;
+ req("POST","/api/word",w,function(st,j){busy=false;if(j&&j.ok){cls($("lock"),"on",false);loadLetter()}
+  else{$("lockmsg").innerHTML="";$("lockmsg").appendChild(document.createTextNode((j&&j.error)||"%%WRONG_WORD_TEXT%%"));wordBox.select()}})}
 $("open").onclick=tryWord;
-$("word").onkeydown=function(e){e=e||window.event;if((e.keyCode||0)===13)tryWord()};
+if(wordBox.addEventListener){
+ wordBox.addEventListener("compositionstart",function(){composing=true});
+ wordBox.addEventListener("compositionend",function(){composing=false})}
+wordBox.onkeydown=function(e){e=e||window.event;var k=e.keyCode||0;
+ if(k===229||e.isComposing||composing)return;
+ if(k===13){sentOnDown=true;tryWord()}};
+wordBox.onkeyup=function(e){e=e||window.event;if((e.keyCode||0)!==13)return;
+ if(!sentOnDown&&!composing)tryWord();sentOnDown=false};
 function loadLetter(){
 req("GET","/api/letter",null,function(st,d){if(st!==200||!d){note("편지를 불러오지 못했습니다.",true);return}
  name=d.name;title();

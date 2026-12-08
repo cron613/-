@@ -370,6 +370,16 @@ class FileTests(unittest.TestCase):
                         missing.append('%s:%d %s' % (path.name, no, ref))
         self.assertEqual(missing, [], 'MIA 가 부르는 파일이 없다')
 
+    def test_batch_files_are_ascii(self):
+        """.bat 안에 한글을 쓰면 한국어가 아닌 Windows(코드 페이지)에서 경로가 깨져 실행이 안 된다."""
+        bad = []
+        for path in sorted(list(ROOT.glob('*.bat')) + list((ROOT / 'tools').glob('*.bat'))):
+            try:
+                path.read_bytes().decode('ascii')
+            except UnicodeDecodeError:
+                bad.append(path.name)
+        self.assertEqual(bad, [], 'ASCII 가 아닌 .bat')
+
     def test_last_voice_line_file_exists(self):
         self.assertTrue((GAME / 'audio' / 'voice' / 'mia_last.ogg').exists() or
                         (GAME / 'audio' / 'voice' / 'mia_last.wav').exists(),

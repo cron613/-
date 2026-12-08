@@ -658,17 +658,185 @@ def _reply_keys(master):
     return slh_keygen(d(b"MIA reply sk.seed"), d(b"MIA reply sk.prf"), d(b"MIA reply pk.seed"))
 
 
+# ---------- 말 규칙 ----------
+# 같은 말을 기억하고 있는데 입력 방식 때문에 글자(바이트)가 달라 편지가 안 열리는 일을 막는다.
+# 편지 형식은 그대로다: 열쇠는 여전히 PBKDF2(말의 UTF-8) — 다만 잠그기 전에 말을 아래 규칙으로 고르게 한다.
+# Go 메모장(tools/mia_memo_go/word.go)과 글자 하나까지 같아야 한다.
+#   시험: tests/letter_vectors/word_rule.json 을 파이썬(test_letter.py)과 Go(codec_test.go)가 둘 다 맞춰 본다.
+#
+# word_key(말) — 잠글 때 쓰는 말
+#   1. 보이지 않는 글자를 뺀다 (복사·붙여넣기로 딸려 오는 U+200B·U+FEFF 등)
+#   2. 전각 영문·숫자·기호(Ａｐｐｌｅ)를 반각으로
+#   3. 풀어 쓴 한글 자모(NFD — 맥·일부 입력기·붙여넣기)를 한 글자로 합친다
+#   4. 띄어쓰기를 모두 뺀다 (「계란 말이」 = 「계란말이」)
+#   5. 영문은 소문자로 (Caps Lock)
+# word_candidates(말) — 열 때 맞춰 보는 말들 (앞에서부터)
+#   word_key(말) → 적은 말 그대로(이 규칙 전에 잠근 편지) → 마지막 한 글자를 뺀 말(v3.19 까지의 입력 칸 버그)
+#   → 한/영 전환 실수: 영문 자판으로 친 한글(rPfksakfdl → 계란말이), Caps Lock 까지 켜진 것, 한글 자판으로 친 영문(메ㅔㅣㄷ → apple)
+
+WORD_RULE_VERSION = 1
+
+_INVISIBLE = frozenset(
+    [0x00AD, 0x034F, 0x061C, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x3164, 0xFEFF, 0xFFA0]
+    + list(range(0x180B, 0x180F)) + list(range(0x200B, 0x2010)) + list(range(0x202A, 0x202F))
+    + list(range(0x2060, 0x2065)) + list(range(0x2066, 0x2070)) + list(range(0xFE00, 0xFE10)))
+_SPACE = frozenset(
+    [0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000]
+    + list(range(0x2000, 0x200B)))
+
+# 두벌식 자판: 키 → 호환 자모
+_DUBEOL = dict(zip("qwertyuiopasdfghjklzxcvbnm", "ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡ"))
+_DUBEOL.update(zip("QWERTOP", "ㅃㅉㄸㄲㅆㅒㅖ"))
+_KEY_OF = {}
+for _k, _j in _DUBEOL.items():
+    _KEY_OF.setdefault(_j, _k)
+_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+_JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"
+_JONG = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ",
+         "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"]
+_VOWEL_PAIR = {("ㅗ", "ㅏ"): "ㅘ", ("ㅗ", "ㅐ"): "ㅙ", ("ㅗ", "ㅣ"): "ㅚ", ("ㅜ", "ㅓ"): "ㅝ",
+               ("ㅜ", "ㅔ"): "ㅞ", ("ㅜ", "ㅣ"): "ㅟ", ("ㅡ", "ㅣ"): "ㅢ"}
+_FINAL_PAIR = {("ㄱ", "ㅅ"): "ㄳ", ("ㄴ", "ㅈ"): "ㄵ", ("ㄴ", "ㅎ"): "ㄶ", ("ㄹ", "ㄱ"): "ㄺ", ("ㄹ", "ㅁ"): "ㄻ",
+               ("ㄹ", "ㅂ"): "ㄼ", ("ㄹ", "ㅅ"): "ㄽ", ("ㄹ", "ㅌ"): "ㄾ", ("ㄹ", "ㅍ"): "ㄿ", ("ㄹ", "ㅎ"): "ㅀ",
+               ("ㅂ", "ㅅ"): "ㅄ"}
+_SPLIT = {}
+for _pair, _one in list(_VOWEL_PAIR.items()) + list(_FINAL_PAIR.items()):
+    _SPLIT[_one] = _pair
+
+
+def _compose_hangul(s):
+    """풀어 쓴 한글 자모(U+1100 첫소리 + U+1161 가운뎃소리 [+ U+11A8 끝소리])를 한 글자로 (유니코드 §3.12)."""
+    out = []
+    for ch in s:
+        c = ord(ch)
+        if out:
+            p = ord(out[-1])
+            if 0x1100 <= p <= 0x1112 and 0x1161 <= c <= 0x1175:
+                out[-1] = chr(0xAC00 + ((p - 0x1100) * 21 + (c - 0x1161)) * 28)
+                continue
+            if 0xAC00 <= p <= 0xD7A3 and (p - 0xAC00) % 28 == 0 and 0x11A8 <= c <= 0x11C2:
+                out[-1] = chr(p + (c - 0x11A7))
+                continue
+        out.append(ch)
+    return "".join(out)
+
+
+def _tidy(word):
+    """1~3단계: 보이지 않는 글자 빼기, 전각 → 반각, 한글 자모 합치기."""
+    s = []
+    for ch in word or "":
+        c = ord(ch)
+        if c in _INVISIBLE:
+            continue
+        if 0xFF01 <= c <= 0xFF5E:
+            ch = chr(c - 0xFEE0)
+        s.append(ch)
+    return _compose_hangul("".join(s))
+
+
+def word_key(word):
+    """잠글 때 쓰는 말. 규칙을 거치고 남는 것이 없으면 적은 말을 앞뒤 공백만 떼어 그대로 쓴다."""
+    s = "".join(ch.lower() if "A" <= ch <= "Z" else ch for ch in _tidy(word) if ord(ch) not in _SPACE)
+    return s or (word or "").strip()
+
+
+def dubeol_to_hangul(word):
+    """영문 자판 상태로 친 한글을 되살린다: rPfksakfdl → 계란말이 (한글 입력기의 두벌식 조합 규칙)."""
+    out = []
+    cho = jung = jong = None
+
+    def flush():
+        nonlocal cho, jung, jong
+        if cho and jung:
+            out.append(chr(0xAC00 + (_CHO.index(cho) * 21 + _JUNG.index(jung)) * 28 + _JONG.index(jong or "")))
+        elif cho:
+            out.append(cho)
+        elif jung:
+            out.append(jung)
+        cho = jung = jong = None
+
+    for ch in word or "":
+        j = _DUBEOL.get(ch) or _DUBEOL.get(ch.lower()) if "A" <= ch <= "Z" or "a" <= ch <= "z" else None
+        if j is None:
+            flush()
+            out.append(ch)
+        elif j in _CHO:                       # 자음
+            if cho and jung:
+                if jong is None and j in _JONG:
+                    jong = j
+                elif jong is not None and (jong, j) in _FINAL_PAIR:
+                    jong = _FINAL_PAIR[(jong, j)]
+                else:
+                    flush()
+                    cho = j
+            else:
+                flush()
+                cho = j
+        else:                                 # 모음
+            if cho and jung and jong:
+                if jong in _SPLIT:
+                    jong, nxt = _SPLIT[jong]
+                else:
+                    jong, nxt = None, jong
+                flush()
+                cho, jung = nxt, j
+            elif jung and (jung, j) in _VOWEL_PAIR:
+                jung = _VOWEL_PAIR[(jung, j)]
+            elif cho and not jung:
+                jung = j
+            else:
+                flush()
+                jung = j
+    flush()
+    return "".join(out)
+
+
+def hangul_to_keys(word):
+    """한글 자판 상태로 친 영문을 되살린다: 메ㅔㅣㄷ → apple (각 자모를 두벌식 키로)."""
+    out = []
+    for ch in _tidy(word):
+        c = ord(ch)
+        if 0xAC00 <= c <= 0xD7A3:
+            n = c - 0xAC00
+            parts = [_CHO[n // 588], _JUNG[(n % 588) // 28], _JONG[n % 28]]
+        elif ch in _KEY_OF or ch in _SPLIT:
+            parts = [ch]
+        else:
+            out.append(ch)
+            continue
+        for p in parts:
+            for q in (_SPLIT.get(p) or (p,)):
+                if q:
+                    out.append(_KEY_OF[q])
+    return "".join(out)
+
+
+def _swap_ascii(s):
+    """영문 대소문자만 바꾼다(다른 글자는 그대로 — Go 와 같게)."""
+    return "".join(ch.lower() if "A" <= ch <= "Z" else ch.upper() if "a" <= ch <= "z" else ch for ch in s)
+
+
 def word_candidates(word):
-    """편지를 열 때 맞춰 볼 말: 적은 말 그대로, 그다음 마지막 한 글자를 뺀 말.
-    v3.19 까지 게임의 입력 칸은 한글을 조합하는 중에 「적었다」를 누르면 마지막 글자가 빠진 채로 편지를 잠갔다.
-    (예: 「계란말이」를 적었는데 「계란말」로 잠김) 그런 편지도 플레이어가 기억하는 말 그대로 열리게 한다.
-    Go 메모장(sealed.go wordCandidates)과 같은 규칙."""
-    w = (word or "").strip()
-    out = [w] if w else []
-    if len(w) >= 2:
-        c = w[:-1].strip()
-        if c and c not in out:
-            out.append(c)
+    """편지를 열 때 맞춰 볼 말들(앞에서부터, 겹치지 않게). 위 「말 규칙」 참고.
+    Go 메모장(word.go wordCandidates)과 같은 규칙."""
+    raw = (word or "").strip()
+    if not raw:
+        return []
+    out = []
+
+    def add(w):
+        if w and w not in out:
+            out.append(w)
+
+    add(word_key(raw))
+    add(raw)                                     # 이 규칙 전에 잠근 편지
+    if len(raw) >= 2:
+        add(raw[:-1].strip())                    # v3.19 까지: 마지막 글자가 빠진 채 잠긴 편지
+    if any("A" <= ch <= "Z" or "a" <= ch <= "z" for ch in raw):
+        add(word_key(dubeol_to_hangul(raw)))     # 한/영 전환을 잊고 친 한글
+        add(word_key(dubeol_to_hangul(_swap_ascii(raw))))   # Caps Lock 까지 켜진 채
+    if any(0xAC00 <= ord(ch) <= 0xD7A3 or 0x3131 <= ord(ch) <= 0x318E or 0x1100 <= ord(ch) <= 0x11FF for ch in raw):
+        add(word_key(hangul_to_keys(raw)))       # 한글 자판 상태로 친 영문
     return out
 
 
@@ -698,7 +866,7 @@ def encode_word(text, word, salt=None, iters=WORD_ITER, stamp=None):
     salt = salt or os.urandom(16)
     nonce = os.urandom(16)
     stamp = int(time.time()) & 0xFFFFFFFF if stamp is None else int(stamp)
-    master = _word_master(word, salt, iters)
+    master = _word_master(word_key(word), salt, iters)   # 말 규칙을 거친 말로 잠근다
     sk, pk = _seal_keys(master)
     sig = slh_sign(letter_body(text).encode("utf-8"), sk, SEAL_CTX)
     # 언니의 서명: 답장이 있으면 자동으로 서명한다(답장 열쇠도 말에서 만든다)
