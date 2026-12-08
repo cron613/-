@@ -45,6 +45,13 @@ init python:
 
     def mia_integrity_show():
         msg, ok = mia_integrity_check()
+        try:   ## 의존성 관리자(mia_deps.rpy)의 점검도 함께
+            deps = mia_deps_summary()
+            msg += "\n\n" + deps
+            if ok and any(not r["ok"] for r in MIA_DEPS_STATUS):
+                ok = None
+        except Exception:
+            pass
         renpy.show_screen("mia_integrity_result", msg=msg, ok=ok)
         renpy.restart_interaction()
 

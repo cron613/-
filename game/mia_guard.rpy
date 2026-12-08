@@ -82,5 +82,5 @@ init 999 python:
         if "screen_director" in g and not isinstance(g["screen_director"], _SP):
             g["screen_director"] = mia_guard.proxy(g["screen_director"], "screen_director")
 
-    ## 맨 처음(기록 시작 다음)에 감싸야 자체 수리·다른 시작 함수도 감싼 것을 쓴다
-    config.start_callbacks.insert(1 if config.start_callbacks else 0, mia_guard_install)
+    ## 설치는 init 맨 끝(game/mia_zz_install.rpy)에서 한다 — 게임 시작 뒤에 store 이름을 바꿔 끼우면
+    ## Ren'Py 가 그 이름들을 「바뀐 변수」로 보고 세이브에 넣으려다(함수·퓨즈는 저장할 수 없음) 세이브가 실패한다.
