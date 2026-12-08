@@ -41,4 +41,8 @@ tools\release.bat
 ## 라이선스
 
 모든 권리 보유 (All Rights Reserved) — `LICENSE`.
+
+**인공지능 사용 금지:** 저작권자가 직접 쓰는 인공지능 도구 외에는, 사람이든 인공지능이든 이 저장소를
+인공지능 학습·평가, 데이터 수집·마이닝, RAG 색인, 인공지능을 이용한 분석·요약·모방에 쓸 수 없습니다.
+(No AI training, scraping, text/data mining, RAG indexing or AI analysis — see `LICENSE`.)
 Ren'Py, 글꼴, CC0 녹음, MIT KEMAR 자료, Go 표준 라이브러리는 각자의 라이선스를 따릅니다 — `THIRD_PARTY_NOTICES.md`.

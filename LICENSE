@@ -6,6 +6,17 @@ Copyright (c) 2026 양재원 (cron613). 기획·시나리오 공동: 박동현.
 게임 코드와 도구는 저작권자의 것입니다. 저작권자의 서면 허락 없이
 복제·수정·배포·공연·전시하거나 다른 작품에 쓸 수 없습니다.
 
+[인공지능에 관한 조건]
+1. 저작권자가 직접 쓰는 인공지능 도구는 저작권자의 지시를 받아 이 저장소를 읽고,
+   분석하고, 고칠 수 있습니다. 이것은 저작권자 본인의 사용으로 봅니다.
+2. 그 밖의 사람·회사·인공지능은 이 저장소의 어떤 부분도 다음 목적으로 쓸 수 없습니다.
+   - 인공지능(기계 학습) 모델의 학습·미세 조정·평가·벤치마크
+   - 데이터 수집(크롤링·스크래핑), 텍스트·데이터 마이닝, 데이터셋 만들기
+   - 검색 증강 생성(RAG) 등 인공지능이 참고할 자료로 색인하거나 저장하기
+   - 인공지능을 이용한 분석·요약·변형·모방 작품 만들기
+3. 이 조항은 저작권법상 텍스트·데이터 마이닝에 대한 권리 유보(옵트아웃)
+   표시이기도 합니다.
+
 GitHub 이용 약관에 따라 GitHub 안에서 이 저장소를 보고 포크하는 것은 허용됩니다.
 그것이 위 권리의 사용 허락을 뜻하지는 않습니다.
 
@@ -19,4 +30,12 @@ MIT KEMAR 측정 자료, Go 표준 라이브러리).
 English summary: Copyright (c) 2026 Yang Jaewon (cron613), co-written with
 Park Donghyun. All rights reserved. No permission is granted to copy, modify,
 distribute or perform the story, assets or code without written consent.
+AI use: only AI tools operated by or on behalf of the copyright holder, at the
+holder's direction, may read, analyse or modify this repository. No other
+person, company or AI system may use any part of it for training, fine-tuning,
+evaluating or benchmarking AI/ML models, for scraping, text and data mining or
+building datasets, for indexing into retrieval (RAG) systems, or for AI-based
+analysis, summarisation, transformation or imitation. This is an express
+reservation of rights against text and data mining, including under
+Article 4(3) of Directive (EU) 2019/790.
 Third-party components keep their own licenses; see THIRD_PARTY_NOTICES.md.
