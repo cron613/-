@@ -1,0 +1,414 @@
+{
+  "title": "MIA Screen Director action request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "mia.screen-actions"
+    },
+    "version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "base_revision": {
+      "type": "string",
+      "description": "inspect의 revision. 없으면 현재 상태에 적용."
+    },
+    "dry_run": {
+      "type": "boolean",
+      "default": false
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "set"
+              },
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "prologue",
+                  "lab",
+                  "memory",
+                  "phone",
+                  "corridor",
+                  "eden",
+                  "tail",
+                  "프롤로그",
+                  "연구실",
+                  "과거 · 부엌",
+                  "통화",
+                  "복도",
+                  "에덴",
+                  "여백",
+                  "과거",
+                  "부엌"
+                ]
+              },
+              "values": {
+                "type": "object",
+                "properties": {
+                  "dialogue_x": {
+                    "type": "number",
+                    "default": 0.13,
+                    "minimum": 0,
+                    "maximum": 0.9
+                  },
+                  "dialogue_y": {
+                    "type": "number",
+                    "default": 0.75,
+                    "minimum": 0,
+                    "maximum": 0.95
+                  },
+                  "dialogue_w": {
+                    "type": "number",
+                    "default": 0.74,
+                    "minimum": 0.2,
+                    "maximum": 1
+                  },
+                  "dialogue_h": {
+                    "type": "number",
+                    "default": 0.22,
+                    "minimum": 0.12,
+                    "maximum": 0.7
+                  },
+                  "padding": {
+                    "type": "integer",
+                    "default": 24,
+                    "minimum": 0,
+                    "maximum": 72
+                  },
+                  "text_size": {
+                    "type": "integer",
+                    "default": 26,
+                    "minimum": 16,
+                    "maximum": 56
+                  },
+                  "name_size": {
+                    "type": "integer",
+                    "default": 28,
+                    "minimum": 16,
+                    "maximum": 56
+                  },
+                  "line_spacing": {
+                    "type": "integer",
+                    "default": 8,
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "box_opacity": {
+                    "type": "number",
+                    "default": 0.72,
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "text_color": {
+                    "type": "string",
+                    "default": "#EEEEEE",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "name_color": {
+                    "type": "string",
+                    "default": "#FFFFFF",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "box_color": {
+                    "type": "string",
+                    "default": "#101010",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "show_name": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "show_clock": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "clock_x": {
+                    "type": "number",
+                    "default": 0.98,
+                    "minimum": 0.02,
+                    "maximum": 0.98
+                  },
+                  "clock_y": {
+                    "type": "number",
+                    "default": 0.035,
+                    "minimum": 0.02,
+                    "maximum": 0.95
+                  },
+                  "clock_size": {
+                    "type": "integer",
+                    "default": 22,
+                    "minimum": 14,
+                    "maximum": 42
+                  },
+                  "clock_color": {
+                    "type": "string",
+                    "default": "#999999",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "choice_x": {
+                    "type": "number",
+                    "default": 0.5,
+                    "minimum": 0.1,
+                    "maximum": 0.9
+                  },
+                  "choice_y": {
+                    "type": "number",
+                    "default": 0.45,
+                    "minimum": 0.1,
+                    "maximum": 0.85
+                  },
+                  "choice_size": {
+                    "type": "integer",
+                    "default": 26,
+                    "minimum": 16,
+                    "maximum": 46
+                  },
+                  "choice_spacing": {
+                    "type": "integer",
+                    "default": 18,
+                    "minimum": 0,
+                    "maximum": 48
+                  },
+                  "background": {
+                    "type": "string",
+                    "default": "",
+                    "description": "game 폴더 안의 PNG/JPG/WEBP 상대 경로. 빈 문자열로 해제."
+                  },
+                  "overlay": {
+                    "type": "string",
+                    "default": "",
+                    "description": "game 폴더 안의 PNG/JPG/WEBP 상대 경로. 빈 문자열로 해제."
+                  },
+                  "overlay_opacity": {
+                    "type": "number",
+                    "default": 0.3,
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "dim": {
+                    "type": "number",
+                    "default": 0.0,
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "fit": {
+                    "type": "string",
+                    "default": "cover",
+                    "enum": [
+                      "cover",
+                      "contain"
+                    ]
+                  },
+                  "quick_menu": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false,
+                "minProperties": 1
+              }
+            },
+            "required": [
+              "op",
+              "scene",
+              "values"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "preset"
+              },
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "prologue",
+                  "lab",
+                  "memory",
+                  "phone",
+                  "corridor",
+                  "eden",
+                  "tail",
+                  "프롤로그",
+                  "연구실",
+                  "과거 · 부엌",
+                  "통화",
+                  "복도",
+                  "에덴",
+                  "여백",
+                  "과거",
+                  "부엌"
+                ]
+              },
+              "name": {
+                "enum": [
+                  "quiet",
+                  "readable",
+                  "system",
+                  "default"
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "scene",
+              "name"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "reset"
+              },
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "prologue",
+                  "lab",
+                  "memory",
+                  "phone",
+                  "corridor",
+                  "eden",
+                  "tail",
+                  "프롤로그",
+                  "연구실",
+                  "과거 · 부엌",
+                  "통화",
+                  "복도",
+                  "에덴",
+                  "여백",
+                  "과거",
+                  "부엌"
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "scene"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "copy"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "prologue",
+                  "lab",
+                  "memory",
+                  "phone",
+                  "corridor",
+                  "eden",
+                  "tail",
+                  "프롤로그",
+                  "연구실",
+                  "과거 · 부엌",
+                  "통화",
+                  "복도",
+                  "에덴",
+                  "여백",
+                  "과거",
+                  "부엌"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "prologue",
+                    "lab",
+                    "memory",
+                    "phone",
+                    "corridor",
+                    "eden",
+                    "tail",
+                    "프롤로그",
+                    "연구실",
+                    "과거 · 부엌",
+                    "통화",
+                    "복도",
+                    "에덴",
+                    "여백",
+                    "과거",
+                    "부엌"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 7
+              },
+              "preserve_images": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "required": [
+              "op",
+              "source",
+              "targets"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "version",
+    "commands"
+  ],
+  "x-mia": {
+    "scenes": {
+      "prologue": "프롤로그",
+      "lab": "연구실",
+      "memory": "과거 · 부엌",
+      "phone": "통화",
+      "corridor": "복도",
+      "eden": "에덴",
+      "tail": "여백"
+    },
+    "aliases": {
+      "프롤로그": "prologue",
+      "연구실": "lab",
+      "과거 · 부엌": "memory",
+      "통화": "phone",
+      "복도": "corridor",
+      "에덴": "eden",
+      "여백": "tail",
+      "과거": "memory",
+      "부엌": "memory"
+    },
+    "reference_resolution": [
+      1280,
+      720
+    ],
+    "geometry": [
+      "dialogue_x + dialogue_w <= 1",
+      "dialogue_y + dialogue_h <= 1"
+    ],
+    "coordinates": "위치는 0~1의 화면 비율. 크기와 여백은 기준 해상도 px.",
+    "operations": "한 요청 전체를 검증한 뒤 한 번에 반영. 실패하면 변경 없음."
+  }
+}

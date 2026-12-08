@@ -1,0 +1,20 @@
+MIT KEMAR compact HRIR data
+Copyright 1994 by the MIT Media Laboratory.
+Authors: Bill Gardner and Keith Martin, MIT Media Lab.
+
+The authors provide these measurements free for use, including research and
+commercial applications, with attribution to the authors. This distribution
+credits both authors here and in the sound documentation.
+
+Official dataset and permission:
+https://sound.media.mit.edu/resources/KEMAR.html
+https://sound.media.mit.edu/resources/KEMAR/README
+Technical report: MIT Media Lab Perceptual Computing, Technical Report 280,
+HRTF Measurements of a KEMAR Dummy-Head Microphone (May 1994).
+https://sound.media.mit.edu/resources/KEMAR/hrtfdoc.txt
+
+The included 128-frame stereo WAV measurements are selected from compact.zip.
+They retain their original 44.1 kHz rate. Development tooling resamples a pair
+jointly to 32 kHz before convolution. Rendered OGG assets include these filters.
+The original measurement distance is 1.4 metres. Other distances in this
+project use a separate authored attenuation/filter/reflection model.

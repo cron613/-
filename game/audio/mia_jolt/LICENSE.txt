@@ -1,0 +1,6 @@
+MIA jolt sounds (phone.ogg / buzz.ogg / alert.ogg / ringback.ogg)
+
+These three hits were synthesized procedurally for this project (no samples,
+no third-party recordings). Loudness: about -15 LUFS, true peak below -2 dBTP.
+They may be used, edited and distributed with this project under the same
+conditions as audio/mia_original/LICENSE.txt.

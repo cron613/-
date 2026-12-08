@@ -1,0 +1,86 @@
+"""편지(mia_letter.py) 시험. Ren'Py 없이 돈다.
+
+    python -m unittest tests.test_letter -v
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "game", "python-packages"))
+import mia_letter as L  # noqa: E402
+
+VEC = os.path.join(ROOT, "tests", "letter_vectors")
+
+
+class Vectors(unittest.TestCase):
+    """견본 편지(tests/letter_vectors) — Go 시험도 같은 견본을 연다."""
+
+    def setUp(self):
+        with open(os.path.join(VEC, "expected.json"), encoding="utf-8") as f:
+            self.expected = json.load(f)
+
+    def test_open(self):
+        for name, e in self.expected.items():
+            with self.subTest(name):
+                text = L.read_text(os.path.join(VEC, name + ".mia"), word=e["word"])
+                self.assertEqual(text, e["text"])
+
+    def test_wrong_words(self):
+        for name, e in self.expected.items():
+            for w in e["wrong_words"]:
+                with self.subTest(name, word=w):
+                    with self.assertRaises(L.MiaWordError):
+                        L.read_text(os.path.join(VEC, name + ".mia"), word=w)
+
+    def test_seal_and_reply_signature(self):
+        _, info = L.read_sealed(os.path.join(VEC, "v3_word.mia"), "계란말이")
+        self.assertTrue(info["sealed"])
+        self.assertTrue(info["reply_signed"])
+
+
+class RoundTrip(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.path = os.path.join(self.dir, L.NAME)
+        self.text = "MIA 보존 기록\r\n[48] 언니.\r\n" + L.MARK + "\r\n\r\n"
+
+    def test_reply_keeps_seal(self):
+        L.write_text(self.path, self.text, word="귤")
+        letter = L.load(self.path, word="귤")
+        letter.reply = "곧 갈게"
+        letter.save()
+        text, info = L.read_sealed(self.path, "귤")
+        self.assertIn("곧 갈게", text)
+        self.assertTrue(info["sealed"])
+        self.assertTrue(info["reply_signed"])
+
+    def test_tampered_file_is_refused(self):
+        L.write_text(self.path, self.text, word="귤")
+        data = bytearray(open(self.path, "rb").read())
+        data[150] ^= 1
+        with self.assertRaises(L.MiaFormatError):
+            L.decode_word(bytes(data), "귤")
+
+    def test_looks_valid(self):
+        L.write_text(self.path, self.text, word="귤")
+        self.assertTrue(L.looks_valid(self.path))
+        for name in ("v1_plain", "v3_word"):
+            self.assertTrue(L.looks_valid(os.path.join(VEC, name + ".mia")))
+        data = open(self.path, "rb").read()
+        for broken in (b"", b"hello", data[:60], b"XXXX" + data[4:]):
+            with open(self.path, "wb") as f:
+                f.write(broken)
+            self.assertFalse(L.looks_valid(self.path))
+        self.assertFalse(L.looks_valid(os.path.join(self.dir, "없는 파일.mia")))
+
+    def test_word_candidates(self):
+        self.assertEqual(L.word_candidates("  계란말이 "), ["계란말이", "계란말"])
+        self.assertEqual(L.word_candidates("귤"), ["귤"])
+        self.assertEqual(L.word_candidates("  "), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

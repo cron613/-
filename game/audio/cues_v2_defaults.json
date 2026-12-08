@@ -1,0 +1,1091 @@
+{
+  "schema": 1,
+  "cues": {
+    "bell.normal": {
+      "title": "학교 종",
+      "files": [
+        "audio/bell_normal.ogg"
+      ],
+      "fallback": [
+        "audio/bell.ogg",
+        "audio/mia_original/bell_normal.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "normal"
+      ]
+    },
+    "bell.low": {
+      "title": "낮은 종",
+      "files": [
+        "audio/bell_low.ogg"
+      ],
+      "fallback": [
+        "audio/bell.ogg",
+        "audio/mia_original/bell_low.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "low"
+      ]
+    },
+    "bell.cut": {
+      "title": "절단 종",
+      "files": [
+        "audio/bell_cut.ogg"
+      ],
+      "fallback": [
+        "audio/bell.ogg",
+        "audio/mia_original/bell_cut.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 90,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "cut"
+      ]
+    },
+    "bell.far": {
+      "title": "멀리서 들리는 종",
+      "files": [
+        "audio/bell_far.ogg"
+      ],
+      "fallback": [
+        "audio/bell.ogg",
+        "audio/mia_original/bell_far.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.3,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "far"
+      ]
+    },
+    "bell.loop1": {
+      "title": "반복 구간 종 1",
+      "files": [
+        "audio/bell_low1.ogg"
+      ],
+      "fallback": [
+        "audio/bell_loop.ogg",
+        "audio/bell_low.ogg",
+        "audio/bell.ogg",
+        "audio/mia_original/bell_low1.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "loop"
+      ]
+    },
+    "bell.loop2": {
+      "title": "반복 구간 종 2",
+      "files": [
+        "audio/bell_low2.ogg"
+      ],
+      "fallback": [
+        "audio/bell_loop.ogg",
+        "audio/bell_low.ogg",
+        "audio/bell.ogg",
+        "audio/mia_original/bell_low2.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "loop"
+      ]
+    },
+    "bell.loop3": {
+      "title": "반복 구간 종 3",
+      "files": [
+        "audio/bell_low3.ogg"
+      ],
+      "fallback": [
+        "audio/bell_loop.ogg",
+        "audio/bell_low.ogg",
+        "audio/bell.ogg",
+        "audio/mia_original/bell_low3.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "loop"
+      ]
+    },
+    "bell.loop4": {
+      "title": "반복 구간 종 4",
+      "files": [
+        "audio/bell_low4.ogg"
+      ],
+      "fallback": [
+        "audio/bell_loop.ogg",
+        "audio/bell_low.ogg",
+        "audio/bell.ogg",
+        "audio/mia_original/bell_low4.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "loop"
+      ]
+    },
+    "bell.loop5": {
+      "title": "반복 구간 종 5",
+      "files": [
+        "audio/bell_low5.ogg"
+      ],
+      "fallback": [
+        "audio/bell_loop.ogg",
+        "audio/bell_low.ogg",
+        "audio/bell.ogg",
+        "audio/mia_original/bell_low5.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "priority": 50,
+      "max_instances": 2,
+      "tags": [
+        "bell",
+        "loop"
+      ]
+    },
+    "sfx.phone_ring": {
+      "title": "전화벨",
+      "files": [
+        "audio/phone_ring.ogg"
+      ],
+      "fallback": [
+        "audio/phone_ring.wav",
+        "audio/phone_ring.mp3",
+        "audio/mia_original/phone_ring.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.55,
+      "max_instances": 2,
+      "cooldown": 0.08,
+      "tags": [
+        "phone"
+      ]
+    },
+    "sfx.reject": {
+      "title": "거절음",
+      "files": [
+        "audio/reject.ogg"
+      ],
+      "fallback": [
+        "audio/reject.wav",
+        "audio/reject.mp3",
+        "audio/mia_original/reject.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.55,
+      "max_instances": 2,
+      "cooldown": 0.08,
+      "tags": [
+        "phone"
+      ]
+    },
+    "sfx.vibrate": {
+      "title": "휴대전화 진동",
+      "files": [
+        "audio/vibrate.ogg"
+      ],
+      "fallback": [
+        "audio/vibrate.wav",
+        "audio/vibrate.mp3",
+        "audio/mia_original/vibrate.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.55,
+      "max_instances": 2,
+      "cooldown": 0.08,
+      "tags": [
+        "phone"
+      ]
+    },
+    "music.main": {
+      "title": "메인 테마 · 직접 음원 등록",
+      "files": [
+        "audio/bgm/main.ogg"
+      ],
+      "bus": "music",
+      "gain": 0.45,
+      "loop": true,
+      "fadein": 1.5,
+      "fadeout": 1.5,
+      "max_instances": 1,
+      "tags": [
+        "bgm"
+      ],
+      "notes": "실제 작곡 음원은 포함되어 있지 않습니다.",
+      "fallback": [
+        "audio/mia_original/memory.ogg"
+      ]
+    },
+    "music.tension": {
+      "title": "긴장 테마 · 직접 음원 등록",
+      "files": [
+        "audio/bgm/tension.ogg"
+      ],
+      "bus": "music",
+      "gain": 0.4,
+      "loop": true,
+      "fadein": 1,
+      "fadeout": 1,
+      "max_instances": 1,
+      "tags": [
+        "bgm",
+        "tension"
+      ],
+      "fallback": [
+        "audio/mia_original/pressure.ogg"
+      ]
+    },
+    "ambience.lab": {
+      "title": "연구실 환경음 · 직접 음원 등록",
+      "files": [
+        "audio/ambience/lab.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.3,
+      "loop": true,
+      "fadein": 1,
+      "fadeout": 1,
+      "tags": [
+        "ambience"
+      ],
+      "fallback": [
+        "audio/mia_spaces/lab_air.ogg"
+      ]
+    },
+    "test.tone": {
+      "title": "동작 확인 · 낮은 테스트 톤",
+      "files": [
+        "audio/cue_test/tone.wav"
+      ],
+      "bus": "ui",
+      "gain": 0.35,
+      "tags": [
+        "test"
+      ]
+    },
+    "test.bell": {
+      "title": "동작 확인 · 합성 종",
+      "files": [
+        "audio/cue_test/bell.wav"
+      ],
+      "bus": "bell",
+      "gain": 0.4,
+      "tags": [
+        "test"
+      ]
+    },
+    "test.bed_a": {
+      "title": "동작 확인 · 교차 전환 A",
+      "files": [
+        "audio/cue_test/bed_a.wav"
+      ],
+      "bus": "music",
+      "gain": 0.3,
+      "loop": true,
+      "fadein": 0.2,
+      "tags": [
+        "test",
+        "bgm"
+      ]
+    },
+    "test.bed_b": {
+      "title": "동작 확인 · 교차 전환 B",
+      "files": [
+        "audio/cue_test/bed_b.wav"
+      ],
+      "bus": "music",
+      "gain": 0.3,
+      "loop": true,
+      "fadein": 0.2,
+      "tags": [
+        "test",
+        "bgm"
+      ]
+    },
+    "test.voice": {
+      "title": "동작 확인 · 덕킹 신호",
+      "files": [
+        "audio/cue_test/voice.wav"
+      ],
+      "bus": "voice",
+      "gain": 0.35,
+      "tags": [
+        "test"
+      ]
+    },
+    "amb.mia": {
+      "title": "MIA · 숨이 남은 방",
+      "files": [
+        "audio/mia_spaces/sealed_air.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.65,
+      "loop": true,
+      "fadein": 1.2,
+      "fadeout": 1.0,
+      "max_instances": 1,
+      "tags": [
+        "space",
+        "field",
+        "ambience"
+      ],
+      "notes": "실제 환기 녹음을 공간에 맞춰 편집한 배경음"
+    },
+    "amb.lab": {
+      "title": "연구실 · 형광등과 기계",
+      "files": [
+        "audio/mia_spaces/lab_air.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.65,
+      "loop": true,
+      "fadein": 1.2,
+      "fadeout": 1.0,
+      "max_instances": 1,
+      "tags": [
+        "space",
+        "field",
+        "ambience"
+      ],
+      "notes": "실제 환기 녹음을 공간에 맞춰 편집한 배경음"
+    },
+    "amb.hall": {
+      "title": "복도 · 멀어진 발걸음",
+      "files": [
+        "audio/mia_spaces/hall_air.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.65,
+      "loop": true,
+      "fadein": 1.2,
+      "fadeout": 1.0,
+      "max_instances": 1,
+      "tags": [
+        "space",
+        "field",
+        "ambience"
+      ],
+      "notes": "실제 환기 녹음을 공간에 맞춰 편집한 배경음"
+    },
+    "amb.eden": {
+      "title": "에덴 · 박자가 맞지 않는 공간",
+      "files": [
+        "audio/mia_spaces/eden_duct.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.65,
+      "loop": true,
+      "fadein": 1.2,
+      "fadeout": 1.0,
+      "max_instances": 1,
+      "tags": [
+        "space",
+        "field",
+        "ambience"
+      ],
+      "notes": "실제 환기 녹음을 공간에 맞춰 편집한 배경음"
+    },
+    "amb.tail": {
+      "title": "여백 · 문 뒤의 공기",
+      "files": [
+        "audio/mia_spaces/sealed_air.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.65,
+      "loop": true,
+      "fadein": 1.2,
+      "fadeout": 1.0,
+      "max_instances": 1,
+      "tags": [
+        "space",
+        "field",
+        "ambience"
+      ],
+      "notes": "실제 환기 녹음을 공간에 맞춰 편집한 배경음"
+    },
+    "music.memory": {
+      "title": "기억 · 다섯 개의 음",
+      "files": [
+        "audio/mia_original/memory.ogg"
+      ],
+      "bus": "music",
+      "gain": 0.7,
+      "loop": true,
+      "fadein": 1.5,
+      "fadeout": 1.0,
+      "tags": [
+        "original",
+        "memory"
+      ]
+    },
+    "music.pressure": {
+      "title": "현재 · 지워지지 않는 저음",
+      "files": [
+        "audio/mia_original/pressure.ogg"
+      ],
+      "bus": "music",
+      "gain": 0.55,
+      "loop": true,
+      "fadein": 2.0,
+      "fadeout": 0.5,
+      "tags": [
+        "original",
+        "tension"
+      ]
+    },
+    "detail.breath": {
+      "title": "장면 디테일 · breath",
+      "files": [
+        "audio/mia_original/breath.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.7,
+      "cooldown": 0.12,
+      "max_instances": 3,
+      "tags": [
+        "original",
+        "detail"
+      ]
+    },
+    "detail.relay": {
+      "title": "장면 디테일 · relay",
+      "files": [
+        "audio/mia_original/relay.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.5,
+      "cooldown": 0.12,
+      "max_instances": 3,
+      "tags": [
+        "original",
+        "detail"
+      ]
+    },
+    "detail.drop": {
+      "title": "장면 디테일 · drop",
+      "files": [
+        "audio/mia_original/drop.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.5,
+      "cooldown": 0.12,
+      "max_instances": 3,
+      "tags": [
+        "original",
+        "detail"
+      ]
+    },
+    "detail.lock": {
+      "title": "장면 디테일 · lock",
+      "files": [
+        "audio/mia_original/lock.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.5,
+      "cooldown": 0.12,
+      "max_instances": 3,
+      "tags": [
+        "original",
+        "detail"
+      ]
+    },
+    "detail.step": {
+      "title": "장면 디테일 · step",
+      "files": [
+        "audio/mia_original/step.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.5,
+      "cooldown": 0.12,
+      "max_instances": 3,
+      "tags": [
+        "original",
+        "detail"
+      ]
+    },
+    "detail.tick": {
+      "title": "장면 디테일 · tick",
+      "files": [
+        "audio/mia_original/tick.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.5,
+      "cooldown": 0.12,
+      "max_instances": 3,
+      "tags": [
+        "original",
+        "detail"
+      ]
+    },
+    "amb.kitchen": {
+      "title": "부엌 · 창밖과 실내 공기",
+      "files": [
+        "audio/mia_spaces/home_window.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.7,
+      "loop": true,
+      "fadein": 1.2,
+      "fadeout": 1.0,
+      "tags": [
+        "space",
+        "kitchen"
+      ]
+    },
+    "amb.phone": {
+      "title": "전화 녹음 · 대역이 좁은 방",
+      "files": [
+        "audio/mia_spaces/phone_room.ogg"
+      ],
+      "bus": "ambience",
+      "gain": 0.5,
+      "loop": true,
+      "tags": [
+        "space",
+        "phone"
+      ]
+    },
+    "space.kitchen_pan": {
+      "title": "왼쪽 앞 · 팬과 조리 도구",
+      "files": [
+        "audio/mia_spaces/kitchen_pan.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.68,
+      "pan": -0.2,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.fridge": {
+      "title": "오른쪽 뒤 · 냉장고",
+      "files": [
+        "audio/mia_spaces/kitchen_fridge.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.52,
+      "pan": 0.18,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.equipment": {
+      "title": "작업대 너머 · 전자기기",
+      "files": [
+        "audio/mia_spaces/lab_equipment.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.55,
+      "pan": 0.2,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.pulse": {
+      "title": "에덴 · 느린 기계 맥동",
+      "files": [
+        "audio/mia_spaces/eden_pulse.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.6,
+      "pan": 0,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.metal": {
+      "title": "에덴 · 금속의 울림",
+      "files": [
+        "audio/mia_spaces/eden_metal.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.45,
+      "pan": 0,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.line": {
+      "title": "전화 · 회선 잡음",
+      "files": [
+        "audio/mia_spaces/phone_line.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.6,
+      "pan": 0,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.afterimage": {
+      "title": "기억 · 뒤집힌 선율의 잔상",
+      "files": [
+        "audio/mia_spaces/memory_afterimage.ogg"
+      ],
+      "bus": "foley",
+      "gain": 0.35,
+      "pan": 0,
+      "loop": true,
+      "fadein": 1.0,
+      "fadeout": 1.2,
+      "max_instances": 1,
+      "priority": 40,
+      "tags": [
+        "space",
+        "layer"
+      ]
+    },
+    "space.glass": {
+      "title": "유리 · 가까운 작업대",
+      "files": [
+        "audio/mia_spaces/glass_near.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.5,
+      "cooldown": 0.4,
+      "max_instances": 2,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.steps_near": {
+      "title": "타일 · 가까운 발걸음",
+      "files": [
+        "audio/mia_spaces/steps_near.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.4,
+      "cooldown": 0.4,
+      "max_instances": 1,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.steps_far": {
+      "title": "타일 · 복도 너머 발걸음",
+      "files": [
+        "audio/mia_spaces/steps_far.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.4,
+      "cooldown": 0.4,
+      "max_instances": 1,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.step": {
+      "title": "타일 · 한 걸음",
+      "files": [
+        "audio/mia_spaces/step_single.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.35,
+      "cooldown": 0.4,
+      "max_instances": 2,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.door": {
+      "title": "철문 · 가까이",
+      "files": [
+        "audio/mia_spaces/door_near.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.35,
+      "cooldown": 0.4,
+      "max_instances": 2,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.door_far": {
+      "title": "철문 · 복도 끝",
+      "files": [
+        "audio/mia_spaces/door_far.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.4,
+      "cooldown": 0.4,
+      "max_instances": 2,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.shutter": {
+      "title": "방화문 · 천천히 내려오는 장치",
+      "files": [
+        "audio/mia_spaces/shutter_move.ogg"
+      ],
+      "bus": "sfx",
+      "gain": 0.48,
+      "cooldown": 1.5,
+      "max_instances": 1,
+      "priority": 50,
+      "fadeout": 0.2,
+      "tags": [
+        "space",
+        "foley"
+      ]
+    },
+    "space.bell_small_room": {
+      "title": "같은 종 · small_room",
+      "files": [
+        "audio/mia_spaces/bell_small_room.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "tags": [
+        "space",
+        "comparison"
+      ]
+    },
+    "space.bell_lab": {
+      "title": "같은 종 · lab",
+      "files": [
+        "audio/mia_spaces/bell_lab.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "tags": [
+        "space",
+        "comparison"
+      ]
+    },
+    "space.bell_corridor": {
+      "title": "같은 종 · corridor",
+      "files": [
+        "audio/mia_spaces/bell_corridor.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "tags": [
+        "space",
+        "comparison"
+      ]
+    },
+    "space.bell_chamber": {
+      "title": "같은 종 · chamber",
+      "files": [
+        "audio/mia_spaces/bell_chamber.ogg"
+      ],
+      "bus": "bell",
+      "gain": 0.5,
+      "tags": [
+        "space",
+        "comparison"
+      ]
+    }
+  },
+  "scenes": {
+    "prologue": {
+      "beds": [
+        {
+          "cue": "amb.mia",
+          "gain": 0.5
+        }
+      ],
+      "layers": [],
+      "bell_effect": "small_room",
+      "tension": 0.08,
+      "spots": [
+        {
+          "at": 0.3,
+          "cue": "detail.breath"
+        },
+        {
+          "at": 7,
+          "cue": "detail.drop",
+          "gain": 0.25
+        }
+      ]
+    },
+    "lab": {
+      "beds": [
+        {
+          "cue": "amb.lab",
+          "gain": 0.7
+        },
+        {
+          "cue": "music.pressure",
+          "gain": 0.1
+        }
+      ],
+      "layers": [
+        {
+          "cue": "space.equipment",
+          "gain": 0.55,
+          "floor": 1,
+          "pan": 0.2
+        }
+      ],
+      "bell_effect": "lab",
+      "tension": 0.18,
+      "spots": [],
+      "emitters": [
+        {
+          "cues": [
+            "space.glass"
+          ],
+          "first": [
+            1.5,
+            2
+          ],
+          "interval": [
+            16,
+            23
+          ],
+          "gain": 0.45,
+          "pan": -0.18,
+          "distance": 0.7
+        }
+      ]
+    },
+    "memory": {
+      "beds": [
+        {
+          "cue": "amb.kitchen",
+          "gain": 0.7
+        },
+        {
+          "cue": "music.memory",
+          "gain": 0.27
+        }
+      ],
+      "layers": [
+        {
+          "cue": "space.kitchen_pan",
+          "gain": 0.68,
+          "floor": 1,
+          "pan": -0.2
+        },
+        {
+          "cue": "space.fridge",
+          "gain": 0.52,
+          "floor": 1,
+          "pan": 0.18
+        }
+      ],
+      "bell_effect": "small_room",
+      "tension": 0,
+      "spots": []
+    },
+    "phone": {
+      "beds": [
+        {
+          "cue": "amb.phone",
+          "gain": 0.55
+        }
+      ],
+      "layers": [
+        {
+          "cue": "space.line",
+          "gain": 0.6,
+          "floor": 1
+        }
+      ],
+      "bell_effect": "small_room",
+      "tension": 0.24,
+      "spots": []
+    },
+    "corridor": {
+      "beds": [
+        {
+          "cue": "amb.hall",
+          "gain": 0.65
+        },
+        {
+          "cue": "music.pressure",
+          "gain": 0.12
+        }
+      ],
+      "layers": [
+        {
+          "cue": "space.afterimage",
+          "gain": 0.28,
+          "floor": 0.08
+        }
+      ],
+      "bell_effect": "corridor",
+      "tension": 0.3,
+      "spots": [],
+      "emitters": [
+        {
+          "cues": [
+            "space.steps_far"
+          ],
+          "first": [
+            1,
+            2
+          ],
+          "interval": [
+            17,
+            26
+          ],
+          "gain": 0.5,
+          "pan": 0.18,
+          "distance": 3
+        }
+      ]
+    },
+    "eden": {
+      "beds": [
+        {
+          "cue": "amb.eden",
+          "gain": 0.72
+        },
+        {
+          "cue": "music.pressure",
+          "gain": 0.12
+        }
+      ],
+      "layers": [
+        {
+          "cue": "space.pulse",
+          "gain": 0.6,
+          "floor": 0.08
+        },
+        {
+          "cue": "space.metal",
+          "gain": 0.45,
+          "floor": 0.12
+        },
+        {
+          "cue": "space.afterimage",
+          "gain": 0.35,
+          "floor": 0
+        }
+      ],
+      "bell_effect": "chamber",
+      "tension": 0.4,
+      "spots": [],
+      "emitters": [
+        {
+          "cues": [
+            "space.door_far"
+          ],
+          "first": [
+            3,
+            5
+          ],
+          "interval": [
+            30,
+            45
+          ],
+          "gain": 0.36,
+          "pan": -0.18,
+          "distance": 5
+        }
+      ]
+    },
+    "tail": {
+      "beds": [
+        {
+          "cue": "amb.tail",
+          "gain": 0.5
+        }
+      ],
+      "layers": [
+        {
+          "cue": "space.pulse",
+          "gain": 0.35,
+          "floor": 0.2
+        },
+        {
+          "cue": "space.afterimage",
+          "gain": 0.35,
+          "floor": 0.25
+        }
+      ],
+      "bell_effect": "chamber",
+      "tension": 0.62,
+      "spots": []
+    }
+  },
+  "revision": 2
+}

@@ -1,21 +1,22 @@
-MIT License
+MIA — 嘉夢(가몽)
+Copyright (c) 2026 양재원 (cron613). 기획·시나리오 공동: 박동현.
+모든 권리 보유 (All Rights Reserved).
 
-Copyright (c) 2026 cron613
+이 저장소의 이야기(대본·대사·설정), 연출, 그림, 직접 만든 소리와 목소리,
+게임 코드와 도구는 저작권자의 것입니다. 저작권자의 서면 허락 없이
+복제·수정·배포·공연·전시하거나 다른 작품에 쓸 수 없습니다.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+GitHub 이용 약관에 따라 GitHub 안에서 이 저장소를 보고 포크하는 것은 허용됩니다.
+그것이 위 권리의 사용 허락을 뜻하지는 않습니다.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+예외: 다른 사람이 만든 구성 요소는 각자의 라이선스를 따릅니다.
+목록과 조건은 THIRD_PARTY_NOTICES.md 를 보세요 (Ren'Py, 글꼴, CC0 녹음,
+MIT KEMAR 측정 자료, Go 표준 라이브러리).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+문의·사용 허락: https://github.com/cron613
+
+----------------------------------------------------------------------
+English summary: Copyright (c) 2026 Yang Jaewon (cron613), co-written with
+Park Donghyun. All rights reserved. No permission is granted to copy, modify,
+distribute or perform the story, assets or code without written consent.
+Third-party components keep their own licenses; see THIRD_PARTY_NOTICES.md.
