@@ -5,7 +5,7 @@
 .DESCRIPTION
   1. (파이썬이 있으면) 편지 검사          tools/check_letter.py
   2. (파이썬이 있으면) 대사 점검          tools/mia_dialogue.py check
-  3. MIA 메모장 준비: -BuildMemo 이거나 실행 파일이 없으면 빌드(Go), Go 가 없으면 GitHub Releases 에서 받기(tools\\mia_memo_get.ps1)
+  3. (-BuildMemo 일 때) MIA 메모장 다시 빌드   Go 필요. -Go 로 go.exe 경로를 주면 그것을 쓴다(Windows 7·8 이면 Go 1.20)
   4. Ren'Py 스크립트 오류 검사(lint)       -SkipLint 로 건너뜀
   5. Ren'Py 배포판 빌드 (PC: Windows and Linux)
   6. 배포판 압축을 풀고, 그 폴더에 무결성 기준(MIA_무결성.json)을 만든 뒤 바로 검사
@@ -75,20 +75,6 @@ if ($python) {
 }
 
 # ---------- 3. 메모장 빌드 ----------
-# 실행 파일은 git 에 없다(v3.51~). -BuildMemo 이거나, 없는데 Go 가 있으면 빌드 · Go 가 없으면 GitHub Releases 에서 받는다.
-$memoExe = Join-Path $Project 'MIA 메모장.exe'
-$haveGo = [bool](Get-Command $Go -ErrorAction SilentlyContinue)
-if (-not $BuildMemo -and -not (Test-Path -LiteralPath $memoExe)) {
-    if ($haveGo) { $BuildMemo = $true }
-    else {
-        Step 'MIA 메모장 받기 (Go 가 없어 GitHub Releases 에서)'
-        & (Join-Path $PSScriptRoot 'mia_memo_get.ps1')
-        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $memoExe)) {
-            Write-Host '  메모장을 받지 못했습니다. 배포판에는 메모장 없이 들어가고, 게임이 게임 화면 메모장으로 대신합니다.' -ForegroundColor Yellow
-            Write-Host '  (인터넷을 확인하거나 tools\memo_build.bat 으로 직접 빌드하세요)' -ForegroundColor Yellow
-        }
-    }
-}
 if ($BuildMemo) {
     Step 'MIA 메모장 빌드'
     & (Join-Path $PSScriptRoot 'mia_memo_build.ps1') -Go $Go
