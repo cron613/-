@@ -2,6 +2,12 @@
 
 > 예전 START_HERE.md 의 내용을 그대로 옮긴 것. 새 기록은 맨 위에 덧붙인다.
 
+## v3.45 — 라이선스 정리 · GitHub 저장소
+- LICENSE: MIT → 모든 권리 보유(All Rights Reserved), 저작권 양재원·공동 시나리오 박동현
+- THIRD_PARTY_NOTICES.md: Ren'Py · 글꼴(OFL 1.1) · DejaVu · CC0 녹음 · MIT KEMAR · Go 표준 라이브러리(BSD) 와 직접 만든 것 구분
+- README.md: GitHub 첫 화면 안내. 배포판에서는 README.md · .gitignore 제외 (LICENSE · THIRD_PARTY_NOTICES.md 는 포함)
+- 저장소: https://github.com/cron613/-
+
 ## v3.44 — 배포판 빌드 경로 고침
 - config.version 을 3.19 → 3.44 로 (배포판 이름이 MIA-3.44-pc 가 되게. 예전 MIA-3.25~3.32-pc 와 헷갈리지 않게)
 - 「Base directory 'C:\\Windows\\System32\\launcher' does not exist」: renpy.py 가 'launcher' 를 지금 폴더 기준으로 찾음 → SDK 폴더에서, launcher 전체 경로로 실행

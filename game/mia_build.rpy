@@ -9,7 +9,7 @@ init python:
     build.classify("licenses/**", "all")
 
     ## 게임 폴더 맨 위의 개발용 자료(음향 데모, 문서, 브라우저 도구, 시험, 기록)
-    for _pat in ("*.mp3", "*.wav", "START_HERE.md", "CHANGELOG.md", "README.txt", "errors.txt", "log.txt", "traceback.txt",
+    for _pat in ("*.mp3", "*.wav", "START_HERE.md", "CHANGELOG.md", "README.txt", "README.md", ".gitignore", "errors.txt", "log.txt", "traceback.txt",
                  "ai/**", "docs/**", "studio/**", "screen-studio/**", "tests/**", "tools/**"):
         build.classify(_pat, None)
 
