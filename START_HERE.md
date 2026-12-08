@@ -22,12 +22,15 @@
 | MIA 메모장(Go) | `tools/mia_memo_go/` |
 | MIA 수리기사 (.mia 진단·수리) | `tools/mia_memo_go/repair.go`, 말투 `repair_text.go`, `MIA 수리기사.bat` |
 
+플레이어가 보는 안내는 `읽어주세요.txt`(배포판에 들어감). 예전 음향 개발실 메모는 `docs/음향_개발실.md`.
+
 ## 자주 쓰는 명령 (Windows)
 
 | 할 일 | 명령 | 필요한 것 |
 |---|---|---|
 | 축제용 배포판 만들기 | `tools\release.bat` | Ren'Py SDK (경로: 환경 변수 `MIA_RENPY` 또는 `-RenPy`) |
 | 메모장 다시 빌드 | `tools\memo_build.bat` | Go |
+| 메모장 받기 (Go 없이) | `tools\memo_get.bat` — GitHub Releases 에서, SHA-256 확인 | 인터넷 |
 | 무결성 기준 만들기·검사 | `tools\integrity.bat make|check <폴더>` | 없음 |
 | 처음 상태로 되돌리기 | `tools\clean.bat` | 없음 |
 | 편지 검사 | `python tools/check_letter.py` | 파이썬 (+ Go 있으면 교차 검사) |

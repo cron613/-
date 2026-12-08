@@ -15,3 +15,9 @@ tmp/
 MIA_배포/
 docs/대본.md
 MIA_무결성.json
+
+# MIA 메모장 실행 파일 — git 에 넣지 않는다(빌드할 때마다 저장소가 커져서).
+# 받기: tools\memo_get.bat (GitHub Releases, SHA-256 확인) · 만들기: tools\memo_build.bat (Go)
+/MIA 메모장.exe
+/MIA 메모장
+tools/memo_builds/

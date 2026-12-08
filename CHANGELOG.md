@@ -2,6 +2,14 @@
 
 > 예전 START_HERE.md 의 내용을 그대로 옮긴 것. 새 기록은 맨 위에 덧붙인다.
 
+## v3.51 — 정리: 실행 파일은 Releases 로 · 안내문 · 브랜치
+- MIA 메모장 실행 파일 7개를 git 에서 뺌(.gitignore). GitHub Releases `memo-v3.51` 에 올리고 판 이름·SHA-256 만 저장소에
+- `tools\memo_get.bat`(= mia_memo_get.ps1): Go 없이 받기, SHA-256 확인. `release.bat` 은 없으면 빌드하거나 받는다
+- 빌드에 `-buildvcs=false`: git 커밋 번호·시각이 실행 파일에 들어가 커밋할 때마다 바이트가 바뀌던 것 → 같은 소스면 같은 바이트
+- 루트 `README.txt`(v1.2 음향 개발실 메모)를 `docs/음향_개발실.md` 로. 플레이어 안내 `읽어주세요.txt` 에 「편지가 안 열릴 때」(말 규칙·수리기사)
+- 브랜치: v3.47~v3.50(#5~#8 로 겹쳐 있던 것)을 main 위 하나로
+- 시험 187 → 192 (`tests/test_memo_release.py`)
+
 ## v3.50 — 의존성 관리자 · 세이브 고침
 - `game/mia_deps.rpy`: 게임이 기대는 것 25개(모듈 15 · 데이터 5 · 글꼴 2 · 소리 2 · 프로그램 1)를 한 표(MIA_DEPS)에.
   켤 때 점검 → 빠진 것은 기능 이름으로 「관찰 오류.txt」에, 설정 › 기록 › 「파일 검사」에도 요약

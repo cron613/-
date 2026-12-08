@@ -69,7 +69,11 @@ class HealthyTests(unittest.TestCase):
         s = Stage()
         status = s.ns['MIA_DEPS_STATUS']
         self.assertEqual(len(status), len(s.ns['MIA_DEPS']))
-        self.assertEqual([r['name'] for r in status if not r['ok']], [])
+        missing = [r['name'] for r in status if not r['ok']]
+        if not (GAME.parent / 'MIA 메모장').exists() and not (GAME.parent / 'MIA 메모장.exe').exists():
+            missing = [m for m in missing if m != 'MIA 메모장']   # 실행 파일은 git 에 없다 — 받거나 빌드하기 전
+            return
+        self.assertEqual(missing, [])
         self.assertEqual(s.ns['mia_deps_summary'](), '의존성: %d개 모두 있음' % len(status))
         self.assertEqual(s.ns['MIA_DEPS_FIXES'], [])
         self.assertIn('의존성 점검', s.log_text())

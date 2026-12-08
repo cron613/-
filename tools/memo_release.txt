@@ -1,0 +1,4 @@
+# 받을 GitHub Releases 판 (mia_memo_get.ps1). 메모장을 다시 빌드해 올리면 바꾼다.
+memo-v3.51
+# 이 판을 빌드한 Go — tools/memo_sha256.txt 는 이 Go 로 빌드한 값 (tests/test_memo_release.py 가 맞춰 본다)
+# go: go1.24.7

@@ -1,0 +1,8 @@
+# MIA 메모장 실행 파일의 SHA-256 — tools/mia_memo_build.ps1 이 빌드할 때 다시 쓴다. 받기(mia_memo_get.ps1)가 맞춰 본다.
+c84bbdf077bcbf9d44863fac48afd16961736066c562be67a0162d3beecfa982  mia-memo-windows-amd64.exe
+743fbd86f8fbcbcf5da02de16fdb4ddfe0f38afaa20fc7c66bb369fb718475ec  mia-memo-linux-amd64
+e47229831d61272a0d1059cb95f37ecdbd3531f67331162925a7782e69e1f2e2  mia-memo-windows-386.exe
+d6a8dc4a99034b2c94fcf585e7243a9bda7220afaadd74ad55a6eef0f0402989  mia-memo-windows-arm64.exe
+e8f8837f4b0876fa4654206f28077d42b5c30085fd3e1d375a3e15102119b252  mia-memo-linux-386
+d62ada1d15130518624748de802afe9cd01c75e86de2973d4ba07d68841436dc  mia-memo-linux-armv6
+05bc8f887fba09b130b44dfa2482adf11d85f83ade62abe1dee5928b6bc57f82  mia-memo-linux-arm64
