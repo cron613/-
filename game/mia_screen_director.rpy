@@ -1,7 +1,12 @@
 ## MIA SCREEN DIRECTOR / F10 — player presentation and local authoring.
 init -8 python:
     import copy as _screen_copy
-    from mia_cue.director import DirectorDocument, SCENES as SCREEN_SCENES, RANGES as SCREEN_RANGES, DEFAULTS as _SCREEN_DEFAULTS
+    _dir_mod = mia_import("mia_cue.director")
+    if _dir_mod is not None:
+        from mia_cue.director import DirectorDocument, SCENES as SCREEN_SCENES, RANGES as SCREEN_RANGES, DEFAULTS as _SCREEN_DEFAULTS
+    else:   ## 화면 감독 모듈이 없으면 모든 장면을 기본 화면으로 (game/mia_fallback.rpy)
+        DirectorDocument, SCREEN_SCENES, SCREEN_RANGES = MiaFallbackDirectorDocument, MIA_DIRECTOR_SCENES, {}
+        _SCREEN_DEFAULTS = MIA_DIRECTOR_DEFAULTS
 
     class MiaScreenDirector:
         def __init__(self):

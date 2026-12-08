@@ -1,6 +1,10 @@
 ## External automation: screen_director.ai.inspect() / .apply(request).
 init -7 python:
-    from mia_cue.director_ai import DirectorAI, action_schema as mia_screen_action_schema
+    _dai = mia_import("mia_cue.director_ai")
+    if _dai is not None:
+        DirectorAI, mia_screen_action_schema = _dai.DirectorAI, _dai.action_schema
+    else:   ## 외부 AI 조작 기능만 빠진다
+        DirectorAI, mia_screen_action_schema = MiaNull, MiaNull()
     screen_director.ai = DirectorAI(screen_director.model, screen_director.scan)
     screen_director.ai_result = None
 

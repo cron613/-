@@ -46,11 +46,10 @@ import hmac
 import errno
 import os
 import struct
-import subprocess
 import sys
-import tempfile
 import time
 import zlib
+# subprocess·tempfile·getpass 는 명령줄 도구에서만 — 쓰는 자리에서 불러온다(게임 쪽 편지는 이것들이 없어도 돈다)
 
 MAGIC = b"MIA\x1a"
 VERSION = 1
@@ -643,9 +642,39 @@ class MiaWordError(MiaFormatError):
     """말이 틀렸거나 없음."""
 
 
+def _pbkdf2_sha256(password, salt, iters, dklen=32):
+    """hashlib.pbkdf2_hmac 이 없는 파이썬(OpenSSL 없이 만든 빌드 — 3.12 부터는 순수 파이썬 대체가 빠졌다)을 위한 같은 계산.
+    느리지만(20만 번에 1~2초) 결과는 같다. 시험: test_letter.py."""
+    inner, outer = hashlib.sha256(), hashlib.sha256()
+    key = password if len(password) <= 64 else hashlib.sha256(password).digest()
+    key = key.ljust(64, b"\0")
+    inner.update(bytes(k ^ 0x36 for k in key))
+    outer.update(bytes(k ^ 0x5C for k in key))
+
+    def prf(msg):
+        i, o = inner.copy(), outer.copy()
+        i.update(msg)
+        o.update(i.digest())
+        return o.digest()
+
+    out = b""
+    block = 1
+    while len(out) < dklen:
+        u = prf(salt + struct.pack(">I", block))
+        acc = int.from_bytes(u, "big")
+        for _ in range(iters - 1):
+            u = prf(u)
+            acc ^= int.from_bytes(u, "big")
+        out += acc.to_bytes(32, "big")
+        block += 1
+    return out[:dklen]
+
+
 def _word_master(word, salt, iters):
     w = (word or "").strip().encode("utf-8")
-    return hashlib.pbkdf2_hmac("sha256", w, b"MIA/S-07/" + salt, iters, 32)
+    if hasattr(hashlib, "pbkdf2_hmac"):
+        return hashlib.pbkdf2_hmac("sha256", w, b"MIA/S-07/" + salt, iters, 32)
+    return _pbkdf2_sha256(w, b"MIA/S-07/" + salt, iters, 32)
 
 
 def _seal_keys(master):
@@ -1168,6 +1197,8 @@ def main(argv):
                 print("작성 시각", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(h["written"])))
             else:
                 text = read_text(path, word=ask(path))
+                import subprocess
+                import tempfile
                 fd, tmp = tempfile.mkstemp(suffix=".txt", prefix="mia_")
                 with os.fdopen(fd, "w", encoding="utf-8-sig", newline="") as f:
                     f.write(text)

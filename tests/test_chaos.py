@@ -19,7 +19,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chaos_harness import Stage, GAME  # noqa: E402
+from chaos_harness import Stage, GAME, BrokenImports  # noqa: E402
 from mia_guard import Guard, ErrorBudget, wait_seconds, as_dict  # noqa: E402
 
 
@@ -362,6 +362,148 @@ class SurviveWithFuseTests(unittest.TestCase):
         s.ns['cue'].play('bell.normal')
         self.assertNotIn('cue.play', s.ns['mia_guard'].tripped())
         self.assertIn('[수리]', s.log_text())
+
+
+# ------------------------------------------------------------------ 불러오기·데이터 고장
+GAME_MODULES = ['mia_guard', 'mia_cue', 'mia_cue.engine', 'mia_cue.spaces', 'mia_cue.events', 'mia_cue.director',
+                'mia_cue.director_ai', 'mia_letter']
+# 운영체제·빌드에 따라 빠질 수 있는 표준 모듈(웹·모바일 판, OpenSSL 없는 빌드 등)
+OPTIONAL_STDLIB = ['csv', 'io', 'ctypes', 'subprocess', 'shutil', 'tempfile', 'platform', 'getpass', 'hashlib', 'hmac',
+                   'zlib', 'struct', 'errno', 'heapq', 'pygame_sdl2']
+# 시험하지 않는 것: json·copy·os·sys·time·random·re·math·collections — Ren'Py 자체가 이것 없이는 켜지지 않는다
+
+
+def boot(broken=None, corrupt=None):
+    """고장을 넣은 채 켜고(init) 끝까지 걷는다. Ren'Py 에서 init 블록의 예외 = 게임이 켜지지 않음."""
+    with BrokenImports(broken or {}):
+        s = Stage(corrupt=corrupt)
+        s.start()
+        s.walk(read_seconds=0.3)
+    return s
+
+
+class ImportFailureTests(unittest.TestCase):
+    """모듈을 못 불러와도(파일 없음·파일 깨짐·없는 모듈) 게임은 켜지고 이야기는 끝까지 간다."""
+
+    def assertBootsAndFinishes(self, s, what):
+        self.assertEqual(s.load_errors, [], '%s → 켤 때 오류(게임이 안 켜짐)' % what)
+        self.assertTrue(s.alive, '%s → %s' % (what, s.verdict()))
+        self.assertIsNotNone(s.ns['part_start'])
+
+    def test_each_game_module_missing_or_corrupt(self):
+        for name in GAME_MODULES:
+            for exc in (ImportError, SyntaxError):
+                with self.subTest(name, error=exc.__name__):
+                    s = boot({name: exc})
+                    self.assertBootsAndFinishes(s, '%s %s' % (name, exc.__name__))
+                    failed = [n for n, _ in s.ns['mia_import_failures']]
+                    self.assertTrue(failed, '실패가 기록되지 않음')
+                    self.assertIn('불러오지 못했어요', s.log_text(), '관찰 오류.txt 에 남는다')
+
+    def test_each_optional_stdlib_module_missing(self):
+        for name in OPTIONAL_STDLIB:
+            with self.subTest(name):
+                self.assertBootsAndFinishes(boot({name: ImportError}), name)
+
+    def test_whole_python_packages_folder_gone(self):
+        """압축을 반만 풀었거나 백신이 python-packages 를 통째로 치운 경우."""
+        s = boot({m: ImportError for m in ('mia_guard', 'mia_cue', 'mia_letter')})
+        self.assertBootsAndFinishes(s, 'python-packages 전체')
+        self.assertEqual(sorted({n.split('.')[0] for n, _ in s.ns['mia_import_failures']}), ['mia_cue', 'mia_guard', 'mia_letter'])
+
+    def test_everything_optional_gone_at_once(self):
+        broken = {m: ImportError for m in OPTIONAL_STDLIB}
+        broken.update({m: SyntaxError for m in ('mia_guard', 'mia_cue', 'mia_letter')})
+        self.assertBootsAndFinishes(boot(broken), '전부')
+
+    def test_letter_module_missing_skips_letter_only(self):
+        s = boot({'mia_letter': ImportError})
+        self.assertBootsAndFinishes(s, 'mia_letter')
+        self.assertEqual(s.ns['MIA_LETTER_NAME'], '언니에게.mia')
+        self.assertFalse(list(Path(s.tmp.name).glob('*.mia')), '편지 모듈이 없으면 편지는 남기지 않는다')
+
+    def test_missing_subprocess_does_not_pretend_to_succeed(self):
+        """없는 subprocess 는 「성공한 척」하지 않고 쓰는 순간 실패한다 → 메모장 띄우기가 게임 화면 메모장으로 넘어간다."""
+        s = boot({'subprocess': ImportError})
+        with self.assertRaises(ImportError):
+            s.ns['_memo_sp'].Popen(['x'])
+
+    def test_init_blocks_import_game_and_optional_modules_only_through_mia_import(self):
+        """init 블록에서 게임 모듈·선택 모듈을 그냥 import 하면, 그 모듈이 없을 때 게임이 안 켜진다."""
+        risky = set(OPTIONAL_STDLIB) | {'mia_guard', 'mia_cue', 'mia_letter'}
+        bad = []
+        for path in sorted(GAME.glob('*.rpy')):
+            top = ''
+            for no, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
+                if line and not line[0].isspace():
+                    top = line
+                if not re.match(r'^init\b.*python', top) or not line.startswith('    ') or line.startswith('     '):
+                    continue    # init 블록의 맨 바깥(켤 때 바로 실행되는) 줄만 — 함수 안 import 는 쓸 때 실패
+                m = re.match(r'^    (?:from\s+([\w\.]+)\s+import|import\s+(.+))', line)
+                if not m:
+                    continue
+                names = [m.group(1)] if m.group(1) else [x.split(' as ')[0].strip() for x in m.group(2).split(',')]
+                for n in names:
+                    if n.split('.')[0] in risky and 'mia_import' not in line:
+                        # mia_import 로 먼저 확인한 뒤 if 블록 안에서 from-import 하는 것은 괜찮다(그 줄은 들여쓰기가 더 깊다)
+                        bad.append('%s:%d %s' % (path.name, no, line.strip()))
+        self.assertEqual(bad, [], 'mia_import 없이 불러오는 곳')
+
+
+class DataCorruptionTests(unittest.TestCase):
+    """게임이 읽는 데이터 파일이 깨져도(빈 파일·반쯤 잘림·쓰레기·엉뚱한 모양) 켜지고 끝까지 간다."""
+
+    FILES = ['audio/cues.json', 'audio/events.json', 'audio/cues_v1_defaults.json',
+             'mia_director/director.json', 'mia_director/actions.json']
+    KINDS = {'빈 파일': b'', '반쯤 잘림': b'{"schema": 1, "cues": {"bell.normal": {"files": [',
+             '쓰레기': b'\xff\xfe\x00garbage', '엉뚱한 모양': b'[1, 2, 3]'}
+
+    def test_every_data_file_corrupted(self):
+        for path in self.FILES:
+            for kind, data in self.KINDS.items():
+                with self.subTest(path, kind=kind):
+                    s = boot(corrupt={path: data})
+                    self.assertEqual(s.load_errors, [], '켤 때 오류(게임이 안 켜짐)')
+                    self.assertTrue(s.alive, s.verdict())
+
+    def test_all_data_files_corrupted_at_once(self):
+        s = boot(corrupt={p: b'' for p in self.FILES})
+        self.assertEqual(s.load_errors, [])
+        self.assertTrue(s.alive, s.verdict())
+
+
+class FallbackParityTests(unittest.TestCase):
+    """대체물 안의 글자·기본값이 진짜 모듈과 같은지 — 한쪽만 고치면 깨진다."""
+
+    def setUp(self):
+        self.s = Stage()
+
+    def test_director_fallback_matches_director_py(self):
+        from mia_cue import director
+        self.assertEqual(self.s.ns['MIA_DIRECTOR_SCENES'], director.SCENES)
+        self.assertEqual(self.s.ns['MIA_DIRECTOR_DEFAULTS'], director.DEFAULTS)
+
+    def test_letter_fallback_texts_match_mia_letter_py(self):
+        import mia_letter
+        fb = self.s.ns['MiaLetterUnavailable']
+        for k in ('NAME', 'MARK', 'KEY_NAME', 'BACKUP_SUFFIX', 'BROKEN_TEXT', 'NOT_FOUND_TEXT', 'WORD_TEXT',
+                  'WRONG_WORD_TEXT', 'WRONG_WORD_RETRY'):
+            self.assertEqual(getattr(fb, k), getattr(mia_letter, k), k)
+
+    def test_letter_fallback_refuses_politely(self):
+        fb = self.s.ns['MiaLetterUnavailable']()
+        self.assertFalse(fb.is_word_locked('x'))
+        with self.assertRaises(self.s.ns['MiaFallbackError']):
+            fb.write_text('x', 'y')
+
+    def test_null_is_quiet(self):
+        n = self.s.ns['MiaNull']()
+        self.assertFalse(n)
+        self.assertEqual(list(n.active.values()), [])
+        self.assertNotIn('a', n.cues)
+        self.assertFalse(n.play('bell.normal', gain=1)(1, 2).anything)
+        with n.whatever() as m:
+            self.assertEqual(len(m), 0)
 
 
 class NoEndlessLoopTests(unittest.TestCase):

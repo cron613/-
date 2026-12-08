@@ -100,5 +100,41 @@ class RoundTrip(unittest.TestCase):
         self.assertEqual(L.word_candidates("  "), [])
 
 
+
+class MissingPieces(unittest.TestCase):
+    """축제 컴퓨터의 파이썬에 무엇이 빠져 있어도 편지는 쓰고 열린다."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.path = os.path.join(self.dir, L.NAME)
+        self.text = "MIA 보존 기록\r\n" + L.MARK + "\r\n곧 갈게\r\n"
+
+    def test_without_pbkdf2_hmac_same_key(self):
+        """hashlib.pbkdf2_hmac 이 없는 빌드(OpenSSL 없음): 순수 파이썬으로 같은 열쇠."""
+        L.write_text(self.path, self.text, word="귤")
+        real = L.hashlib.pbkdf2_hmac
+        del L.hashlib.pbkdf2_hmac
+        try:
+            L._DECODE_CACHE.clear()
+            text, info = L.read_sealed(self.path, "귤")
+            self.assertEqual(text, self.text)
+            self.assertTrue(info["sealed"])
+            L.write_text(self.path, self.text, word="계란말이")
+        finally:
+            L.hashlib.pbkdf2_hmac = real
+        L._DECODE_CACHE.clear()
+        self.assertEqual(L.read_sealed(self.path, "계란말이")[0], self.text, "대체 계산으로 잠근 편지를 보통 계산으로 연다")
+
+    def test_letter_module_needs_no_cli_modules(self):
+        """subprocess·tempfile·getpass 는 명령줄 도구에서만 — 없어도 편지 모듈은 불러와지고 쓰고 열린다."""
+        sys.path.insert(0, os.path.join(ROOT, "tests"))
+        from chaos_harness import BrokenImports
+        with BrokenImports({"subprocess": ImportError, "tempfile": ImportError, "getpass": ImportError}):
+            import importlib
+            fresh = importlib.import_module("mia_letter")
+            fresh.write_text(self.path, self.text, word="귤")
+            self.assertEqual(fresh.read_sealed(self.path, "귤")[0], self.text)
+
+
 if __name__ == "__main__":
     unittest.main()

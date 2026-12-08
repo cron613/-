@@ -3,13 +3,20 @@
 init -20 python:
     import os as _cue_os
     import json as _cue_json
-    import csv as _cue_csv
-    import io as _cue_io
+    _cue_csv = mia_import("csv", MiaMissingModule("csv"))   # 소리 도구의 기록 내보내기에만
+    _cue_io = mia_import("io", MiaMissingModule("io"))
     import time as _cue_time
     import copy as _cue_copy
-    from mia_cue import CueEngine, CueError, BUS_LAYOUT, EFFECTS
-    from mia_cue.engine import normalize as _cue_normalize
-    from mia_cue.spaces import merge_overrides as _cue_merge
+    _cue_pkg = mia_import("mia_cue")
+    _cue_spaces = mia_import("mia_cue.spaces") if _cue_pkg is not None else None
+    if _cue_pkg is not None and _cue_spaces is not None:
+        from mia_cue import CueEngine, CueError, BUS_LAYOUT, EFFECTS
+        from mia_cue.engine import normalize as _cue_normalize
+        from mia_cue.spaces import merge_overrides as _cue_merge
+    else:   ## 소리 엔진이 없으면 소리 없이 (game/mia_fallback.rpy)
+        CueEngine, CueError, BUS_LAYOUT, EFFECTS = MiaNull, MiaFallbackError, [], []
+        _cue_normalize = lambda key, value: value
+        _cue_merge = lambda doc, saved, previous=None, normalize=None: doc
 
     class MiaRenpyAudio:
         def __init__(self):
