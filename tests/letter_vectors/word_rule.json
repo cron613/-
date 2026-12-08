@@ -1,0 +1,4464 @@
+[
+{
+"word": "계란말이",
+"key": "계란말이",
+"candidates": [
+"계란말이",
+"계란말",
+"rpfksakfdl"
+],
+"dubeol": "계란말이",
+"keys": "rPfksakfdl"
+},
+{
+"word": " 계란말이 ",
+"key": "계란말이",
+"candidates": [
+"계란말이",
+"계란말",
+"rpfksakfdl"
+],
+"dubeol": " 계란말이 ",
+"keys": " rPfksakfdl "
+},
+{
+"word": "계란 말이",
+"key": "계란말이",
+"candidates": [
+"계란말이",
+"계란 말이",
+"계란 말",
+"rpfksakfdl"
+],
+"dubeol": "계란 말이",
+"keys": "rPfks akfdl"
+},
+{
+"word": "rPfksakfdl",
+"key": "rpfksakfdl",
+"candidates": [
+"rpfksakfdl",
+"rPfksakfdl",
+"rPfksakfd",
+"계란말이",
+"께란말이"
+],
+"dubeol": "계란말이",
+"keys": "rPfksakfdl"
+},
+{
+"word": "RpFKSAKFDL",
+"key": "rpfksakfdl",
+"candidates": [
+"rpfksakfdl",
+"RpFKSAKFDL",
+"RpFKSAKFD",
+"께란말이",
+"계란말이"
+],
+"dubeol": "께란말이",
+"keys": "RpFKSAKFDL"
+},
+{
+"word": "rPfks akfdl",
+"key": "rpfksakfdl",
+"candidates": [
+"rpfksakfdl",
+"rPfks akfdl",
+"rPfks akfd",
+"계란말이",
+"께란말이"
+],
+"dubeol": "계란 말이",
+"keys": "rPfks akfdl"
+},
+{
+"word": "메ㅔㅣㄷ",
+"key": "메ㅔㅣㄷ",
+"candidates": [
+"메ㅔㅣㄷ",
+"메ㅔㅣ",
+"apple"
+],
+"dubeol": "메ㅔㅣㄷ",
+"keys": "apple"
+},
+{
+"word": "Apple",
+"key": "apple",
+"candidates": [
+"apple",
+"Apple",
+"Appl",
+"메ㅔㅣㄷ",
+"몌ㅖㅣㄸ"
+],
+"dubeol": "메ㅔㅣㄷ",
+"keys": "Apple"
+},
+{
+"word": "aPPLE",
+"key": "apple",
+"candidates": [
+"apple",
+"aPPLE",
+"aPPL",
+"몌ㅖㅣㄸ",
+"메ㅔㅣㄷ"
+],
+"dubeol": "몌ㅖㅣㄸ",
+"keys": "aPPLE"
+},
+{
+"word": "Ａｐｐｌｅ",
+"key": "apple",
+"candidates": [
+"apple",
+"Ａｐｐｌｅ",
+"Ａｐｐｌ"
+],
+"dubeol": "Ａｐｐｌｅ",
+"keys": "Apple"
+},
+{
+"word": "﻿계란말이",
+"key": "계란말이",
+"candidates": [
+"계란말이",
+"﻿계란말이",
+"﻿계란말",
+"rpfksakfdl"
+],
+"dubeol": "﻿계란말이",
+"keys": "rPfksakfdl"
+},
+{
+"word": "계란말이​",
+"key": "계란말이",
+"candidates": [
+"계란말이",
+"계란말이​",
+"rpfksakfdl"
+],
+"dubeol": "계란말이​",
+"keys": "rPfksakfdl"
+},
+{
+"word": "계란말이",
+"key": "계란말이",
+"candidates": [
+"계란말이",
+"계란말이",
+"계란말ᄋ",
+"rpfksakfdl"
+],
+"dubeol": "계란말이",
+"keys": "rPfksakfdl"
+},
+{
+"word": "닭볶음탕",
+"key": "닭볶음탕",
+"candidates": [
+"닭볶음탕",
+"닭볶음탕",
+"닭볶음타",
+"ekfrqhrdmaxkd"
+],
+"dubeol": "닭볶음탕",
+"keys": "ekfrqhRdmaxkd"
+},
+{
+"word": "닭볶음탕",
+"key": "닭볶음탕",
+"candidates": [
+"닭볶음탕",
+"닭볶음",
+"ekfrqhrdmaxkd"
+],
+"dubeol": "닭볶음탕",
+"keys": "ekfrqhRdmaxkd"
+},
+{
+"word": "ekfrqhRdmaxkd",
+"key": "ekfrqhrdmaxkd",
+"candidates": [
+"ekfrqhrdmaxkd",
+"ekfrqhRdmaxkd",
+"ekfrqhRdmaxk",
+"닭볶음탕",
+"딸ㄲ뽁음탕"
+],
+"dubeol": "닭볶음탕",
+"keys": "ekfrqhRdmaxkd"
+},
+{
+"word": "뷁",
+"key": "뷁",
+"candidates": [
+"뷁",
+"qnpfr"
+],
+"dubeol": "뷁",
+"keys": "qnpfr"
+},
+{
+"word": "qnpfr",
+"key": "qnpfr",
+"candidates": [
+"qnpfr",
+"qnpf",
+"뷁",
+"뿌ㅖㄹㄲ"
+],
+"dubeol": "뷁",
+"keys": "qnpfr"
+},
+{
+"word": "값",
+"key": "값",
+"candidates": [
+"값",
+"rkqt"
+],
+"dubeol": "값",
+"keys": "rkqt"
+},
+{
+"word": "rkqt",
+"key": "rkqt",
+"candidates": [
+"rkqt",
+"rkq",
+"값",
+"까ㅃㅆ"
+],
+"dubeol": "값",
+"keys": "rkqt"
+},
+{
+"word": "ㅋㅋ",
+"key": "ㅋㅋ",
+"candidates": [
+"ㅋㅋ",
+"ㅋ",
+"zz"
+],
+"dubeol": "ㅋㅋ",
+"keys": "zz"
+},
+{
+"word": "zz",
+"key": "zz",
+"candidates": [
+"zz",
+"z",
+"ㅋㅋ"
+],
+"dubeol": "ㅋㅋ",
+"keys": "zz"
+},
+{
+"word": "사과 apple",
+"key": "사과apple",
+"candidates": [
+"사과apple",
+"사과 apple",
+"사과 appl",
+"사과메ㅔㅣㄷ",
+"사과몌ㅖㅣㄸ",
+"tkrhkapple"
+],
+"dubeol": "사과 메ㅔㅣㄷ",
+"keys": "tkrhk apple"
+},
+{
+"word": "ㄳㄵㅀ",
+"key": "ㄳㄵㅀ",
+"candidates": [
+"ㄳㄵㅀ",
+"ㄳㄵ",
+"rtswfg"
+],
+"dubeol": "ㄳㄵㅀ",
+"keys": "rtswfg"
+},
+{
+"word": "의자",
+"key": "의자",
+"candidates": [
+"의자",
+"의",
+"dmlwk"
+],
+"dubeol": "의자",
+"keys": "dmlwk"
+},
+{
+"word": "dmlwk",
+"key": "dmlwk",
+"candidates": [
+"dmlwk",
+"dmlw",
+"의자",
+"의짜"
+],
+"dubeol": "의자",
+"keys": "dmlwk"
+},
+{
+"word": "왜",
+"key": "왜",
+"candidates": [
+"왜",
+"dho"
+],
+"dubeol": "왜",
+"keys": "dho"
+},
+{
+"word": "dho",
+"key": "dho",
+"candidates": [
+"dho",
+"dh",
+"왜",
+"오ㅒ"
+],
+"dubeol": "왜",
+"keys": "dho"
+},
+{
+"word": "웨",
+"key": "웨",
+"candidates": [
+"웨",
+"dnp"
+],
+"dubeol": "웨",
+"keys": "dnp"
+},
+{
+"word": "dnp",
+"key": "dnp",
+"candidates": [
+"dnp",
+"dn",
+"웨",
+"우ㅖ"
+],
+"dubeol": "웨",
+"keys": "dnp"
+},
+{
+"word": "QQQ",
+"key": "qqq",
+"candidates": [
+"qqq",
+"QQQ",
+"QQ",
+"ㅃㅃㅃ",
+"ㅂㅂㅂ"
+],
+"dubeol": "ㅃㅃㅃ",
+"keys": "QQQ"
+},
+{
+"word": "rrr",
+"key": "rrr",
+"candidates": [
+"rrr",
+"rr",
+"ㄱㄱㄱ",
+"ㄲㄲㄲ"
+],
+"dubeol": "ㄱㄱㄱ",
+"keys": "rrr"
+},
+{
+"word": "rkkk",
+"key": "rkkk",
+"candidates": [
+"rkkk",
+"rkk",
+"가ㅏㅏ",
+"까ㅏㅏ"
+],
+"dubeol": "가ㅏㅏ",
+"keys": "rkkk"
+},
+{
+"word": "ㅏㅏ",
+"key": "ㅏㅏ",
+"candidates": [
+"ㅏㅏ",
+"ㅏ",
+"kk"
+],
+"dubeol": "ㅏㅏ",
+"keys": "kk"
+},
+{
+"word": "kk",
+"key": "kk",
+"candidates": [
+"kk",
+"k",
+"ㅏㅏ"
+],
+"dubeol": "ㅏㅏ",
+"keys": "kk"
+},
+{
+"word": "Ω가",
+"key": "Ω가",
+"candidates": [
+"Ω가",
+"Ω",
+"Ωrk"
+],
+"dubeol": "Ω가",
+"keys": "Ωrk"
+},
+{
+"word": "ǅ",
+"key": "ǅ",
+"candidates": [
+"ǅ"
+],
+"dubeol": "ǅ",
+"keys": "ǅ"
+},
+{
+"word": "ß",
+"key": "ß",
+"candidates": [
+"ß"
+],
+"dubeol": "ß",
+"keys": "ß"
+},
+{
+"word": "İ",
+"key": "İ",
+"candidates": [
+"İ"
+],
+"dubeol": "İ",
+"keys": "İ"
+},
+{
+"word": "🍳계란",
+"key": "🍳계란",
+"candidates": [
+"🍳계란",
+"🍳계",
+"🍳rpfks"
+],
+"dubeol": "🍳계란",
+"keys": "🍳rPfks"
+},
+{
+"word": "a　b",
+"key": "ab",
+"candidates": [
+"ab",
+"a　b",
+"a",
+"ㅁㅠ"
+],
+"dubeol": "ㅁ　ㅠ",
+"keys": "a　b"
+},
+{
+"word": "\u001c계란\u001f",
+"key": "\u001c계란\u001f",
+"candidates": [
+"계란",
+"계",
+"rpfks"
+],
+"dubeol": "\u001c계란\u001f",
+"keys": "\u001crPfks\u001f"
+},
+{
+"word": "\t\n",
+"key": "",
+"candidates": [],
+"dubeol": "\t\n",
+"keys": "\t\n"
+},
+{
+"word": "",
+"key": "",
+"candidates": [],
+"dubeol": "",
+"keys": ""
+},
+{
+"word": "   ",
+"key": "",
+"candidates": [],
+"dubeol": "   ",
+"keys": "   "
+},
+{
+"word": "​",
+"key": "​",
+"candidates": [
+"​"
+],
+"dubeol": "​",
+"keys": ""
+},
+{
+"word": "1234",
+"key": "1234",
+"candidates": [
+"1234",
+"123"
+],
+"dubeol": "1234",
+"keys": "1234"
+},
+{
+"word": "１２３",
+"key": "123",
+"candidates": [
+"123",
+"１２３",
+"１２"
+],
+"dubeol": "１２３",
+"keys": "123"
+},
+{
+"word": "ㅇㅇ ㅇ",
+"key": "ㅇㅇㅇ",
+"candidates": [
+"ㅇㅇㅇ",
+"ㅇㅇ ㅇ",
+"ㅇㅇ",
+"ddd"
+],
+"dubeol": "ㅇㅇ ㅇ",
+"keys": "dd d"
+},
+{
+"word": "ᄀ",
+"key": "ᄀ",
+"candidates": [
+"ᄀ"
+],
+"dubeol": "ᄀ",
+"keys": "ᄀ"
+},
+{
+"word": "ᅡ",
+"key": "ᅡ",
+"candidates": [
+"ᅡ"
+],
+"dubeol": "ᅡ",
+"keys": "ᅡ"
+},
+{
+"word": "각",
+"key": "각",
+"candidates": [
+"각",
+"각",
+"가",
+"rkr"
+],
+"dubeol": "각",
+"keys": "rkr"
+},
+{
+"word": "각",
+"key": "각",
+"candidates": [
+"각",
+"각",
+"가",
+"rkr"
+],
+"dubeol": "각",
+"keys": "rkr"
+},
+{
+"word": "ㄱㅏ",
+"key": "ㄱㅏ",
+"candidates": [
+"ㄱㅏ",
+"ㄱ",
+"rk"
+],
+"dubeol": "ㄱㅏ",
+"keys": "rk"
+},
+{
+"word": "Ab Cd",
+"key": "abcd",
+"candidates": [
+"abcd",
+"Ab Cd",
+"Ab C",
+"뮤ㅊㅇ"
+],
+"dubeol": "뮤 ㅊㅇ",
+"keys": "Ab Cd"
+},
+{
+"word": "gksrmf",
+"key": "gksrmf",
+"candidates": [
+"gksrmf",
+"gksrm",
+"한글",
+"한끌"
+],
+"dubeol": "한글",
+"keys": "gksrmf"
+},
+{
+"word": "한글",
+"key": "한글",
+"candidates": [
+"한글",
+"한",
+"gksrmf"
+],
+"dubeol": "한글",
+"keys": "gksrmf"
+},
+{
+"word": "ᄆgW",
+"key": "ᄆgw",
+"candidates": [
+"ᄆgw",
+"ᄆgW",
+"ᄆg",
+"ᄆㅎㅉ",
+"ᄆㅎㅈ"
+],
+"dubeol": "ᄆㅎㅉ",
+"keys": "ᄆgW"
+},
+{
+"word": "묯ᄄgoᆴ",
+"key": "묯ᄄgoᆴ",
+"candidates": [
+"묯ᄄgoᆴ",
+"묯ᄄgo",
+"묯ᄄ햁",
+"묯ᄄ햹",
+"aycᄄgoᆴ"
+],
+"dubeol": "묯ᄄ햁",
+"keys": "aycᄄgoᆴ"
+},
+{
+"word": "uQᅥᆵE",
+"key": "uqᅥᆵe",
+"candidates": [
+"uqᅥᆵe",
+"uQᅥᆵE",
+"uQᅥᆵ",
+"ㅕㅃᅥᆵㄸ",
+"ㅕㅂᅥᆵㄷ"
+],
+"dubeol": "ㅕㅃᅥᆵㄸ",
+"keys": "uQᅥᆵE"
+},
+{
+"word": "ㅔ",
+"key": "ㅔ",
+"candidates": [
+"ㅔ",
+"p"
+],
+"dubeol": "ㅔ",
+"keys": "p"
+},
+{
+"word": "턱h",
+"key": "턱h",
+"candidates": [
+"턱h",
+"턱",
+"턱ㅗ",
+"xjrh"
+],
+"dubeol": "턱ㅗ",
+"keys": "xjrh"
+},
+{
+"word": "wbㅅc걺",
+"key": "wbㅅc걺",
+"candidates": [
+"wbㅅc걺",
+"wbㅅc",
+"쥬ㅅㅊ걺",
+"쮸ㅅㅊ걺",
+"wbtcrjfa"
+],
+"dubeol": "쥬ㅅㅊ걺",
+"keys": "wbtcrjfa"
+},
+{
+"word": "-oj췬mㄿH럵",
+"key": "-oj췬mㄿh럵",
+"candidates": [
+"-oj췬mㄿh럵",
+"-oj췬mㄿH럵",
+"-oj췬mㄿH",
+"-ㅐㅓ췬ㅡㄿㅗ럵",
+"-ㅒㅓ췬ㅡㄿㅗ럵",
+"-ojcnlsmfvhfjfr"
+],
+"dubeol": "-ㅐㅓ췬ㅡㄿㅗ럵",
+"keys": "-ojcnlsmfvHfjfr"
+},
+{
+"word": "EㅀJXZwXIㅣ",
+"key": "eㅀjxzwxiㅣ",
+"candidates": [
+"eㅀjxzwxiㅣ",
+"EㅀJXZwXIㅣ",
+"EㅀJXZwXI",
+"ㄸㅀㅓㅌㅋㅈ탸ㅣ",
+"ㄷㅀㅓㅌㅋㅉ탸ㅣ",
+"efgjxzwxil"
+],
+"dubeol": "ㄸㅀㅓㅌㅋㅈ탸ㅣ",
+"keys": "EfgJXZwXIl"
+},
+{
+"word": "ge😊퇎ᄅᆪ",
+"key": "ge😊퇎ᄅᆪ",
+"candidates": [
+"ge😊퇎ᄅᆪ",
+"ge😊퇎ᄅ",
+"ㅎㄷ😊퇎ᄅᆪ",
+"ㅎㄸ😊퇎ᄅᆪ",
+"ge😊xhkqtᄅᆪ"
+],
+"dubeol": "ㅎㄷ😊퇎ᄅᆪ",
+"keys": "ge😊xhkqtᄅᆪ"
+},
+{
+"word": "ᄑ듾ITéㅠㅊㅜ",
+"key": "ᄑ듾itéㅠㅊㅜ",
+"candidates": [
+"ᄑ듾itéㅠㅊㅜ",
+"ᄑ듾ITéㅠㅊㅜ",
+"ᄑ듾ITéㅠㅊ",
+"ᄑ듾ㅑㅆéㅠㅊㅜ",
+"ᄑ듾ㅑㅅéㅠㅊㅜ",
+"ᄑemlsgitébcn"
+],
+"dubeol": "ᄑ듾ㅑㅆéㅠㅊㅜ",
+"keys": "ᄑemlsgITébcn"
+},
+{
+"word": "！ㄾuSㄵLf",
+"key": "!ㄾusㄵlf",
+"candidates": [
+"!ㄾusㄵlf",
+"！ㄾuSㄵLf",
+"！ㄾuSㄵL",
+"!ㄾㅕㄴㄵㅣㄹ",
+"!fxusswlf"
+],
+"dubeol": "！ㄾㅕㄴㄵㅣㄹ",
+"keys": "!fxuSswLf"
+},
+{
+"word": "jᆿᆾb！ㄿ",
+"key": "jᆿᆾb!ㄿ",
+"candidates": [
+"jᆿᆾb!ㄿ",
+"jᆿᆾb！ㄿ",
+"jᆿᆾb！",
+"ㅓᆿᆾㅠ!ㄿ",
+"jᆿᆾb!fv"
+],
+"dubeol": "ㅓᆿᆾㅠ！ㄿ",
+"keys": "jᆿᆾb!fv"
+},
+{
+"word": "ㅋé",
+"key": "ㅋé",
+"candidates": [
+"ㅋé",
+"ㅋ",
+"zé"
+],
+"dubeol": "ㅋé",
+"keys": "zé"
+},
+{
+"word": "Aᆪ몷no쮲KcF",
+"key": "aᆪ몷no쮲kcf",
+"candidates": [
+"aᆪ몷no쮲kcf",
+"Aᆪ몷no쮲KcF",
+"Aᆪ몷no쮲Kc",
+"ㅁᆪ몷ㅜㅐ쮲ㅏㅊㄹ",
+"ㅁᆪ몷ㅜㅒ쮲ㅏㅊㄹ",
+"aᆪahfgnownlwkcf"
+],
+"dubeol": "ㅁᆪ몷ㅜㅐ쮲ㅏㅊㄹ",
+"keys": "AᆪahfgnoWnlwKcF"
+},
+{
+"word": "I툡턱Rqㅒy얧ᇁ",
+"key": "i툡턱rqㅒy얧ᇁ",
+"candidates": [
+"i툡턱rqㅒy얧ᇁ",
+"I툡턱Rqㅒy얧ᇁ",
+"I툡턱Rqㅒy얧",
+"ㅑ툡턱ㄲㅂㅒㅛ얧ᇁ",
+"ㅑ툡턱ㄱㅃㅒㅛ얧ᇁ",
+"ixyqxjrrqoydofgᇁ"
+],
+"dubeol": "ㅑ툡턱ㄲㅂㅒㅛ얧ᇁ",
+"keys": "IxyqxjrRqOydOfgᇁ"
+},
+{
+"word": "C럆rgᆨvC 긿",
+"key": "c럆rgᆨvc긿",
+"candidates": [
+"c럆rgᆨvc긿",
+"C럆rgᆨvC 긿",
+"C럆rgᆨvC",
+"ㅊ럆ㄱㅎᆨㅍㅊ긿",
+"ㅊ럆ㄲㅎᆨㅍㅊ긿",
+"cfiqtrgᆨvcrlfg"
+],
+"dubeol": "ㅊ럆ㄱㅎᆨㅍㅊ 긿",
+"keys": "CfiqtrgᆨvC rlfg"
+},
+{
+"word": "ㅒARXᆫlhn귑T",
+"key": "ㅒarxᆫlhn귑t",
+"candidates": [
+"ㅒarxᆫlhn귑t",
+"ㅒARXᆫlhn귑T",
+"ㅒARXᆫlhn귑",
+"ㅒㅁㄲㅌᆫㅣㅗㅜ귑ㅆ",
+"ㅒㅁㄱㅌᆫㅣㅗㅜ귑ㅅ",
+"oarxᆫlhnrnlqt"
+],
+"dubeol": "ㅒㅁㄲㅌᆫㅣㅗㅜ귑ㅆ",
+"keys": "OARXᆫlhnrnlqT"
+},
+{
+"word": "Gᆿㅡ",
+"key": "gᆿㅡ",
+"candidates": [
+"gᆿㅡ",
+"Gᆿㅡ",
+"Gᆿ",
+"ㅎᆿㅡ",
+"gᆿm"
+],
+"dubeol": "ㅎᆿㅡ",
+"keys": "Gᆿm"
+},
+{
+"word": "깄ᆱzbSs롣-",
+"key": "깄ᆱzbss롣-",
+"candidates": [
+"깄ᆱzbss롣-",
+"깄ᆱzbSs롣-",
+"깄ᆱzbSs롣",
+"깄ᆱ큔ㄴ롣-",
+"rltᆱzbssfhe-"
+],
+"dubeol": "깄ᆱ큔ㄴ롣-",
+"keys": "rlTᆱzbSsfhe-"
+},
+{
+"word": "Bᆵ",
+"key": "bᆵ",
+"candidates": [
+"bᆵ",
+"Bᆵ",
+"B",
+"ㅠᆵ"
+],
+"dubeol": "ㅠᆵ",
+"keys": "Bᆵ"
+},
+{
+"word": "yᅵㅠ꿰끂ᅦS",
+"key": "yᅵㅠ꿰끂ᅦs",
+"candidates": [
+"yᅵㅠ꿰끂ᅦs",
+"yᅵㅠ꿰끂ᅦS",
+"yᅵㅠ꿰끂ᅦ",
+"ㅛᅵㅠ꿰끂ᅦㄴ",
+"yᅵbrnprbvᅦs"
+],
+"dubeol": "ㅛᅵㅠ꿰끂ᅦㄴ",
+"keys": "yᅵbRnpRbvᅦS"
+},
+{
+"word": "AJ퐛oyㅕ",
+"key": "aj퐛oyㅕ",
+"candidates": [
+"aj퐛oyㅕ",
+"AJ퐛oyㅕ",
+"AJ퐛oy",
+"머퐛ㅐㅛㅕ",
+"머퐛ㅒㅛㅕ",
+"ajvhktoyu"
+],
+"dubeol": "머퐛ㅐㅛㅕ",
+"keys": "AJvhktoyu"
+},
+{
+"word": "ㄵZ",
+"key": "ㄵz",
+"candidates": [
+"ㄵz",
+"ㄵZ",
+"ㄵ",
+"ㄵㅋ",
+"swz"
+],
+"dubeol": "ㄵㅋ",
+"keys": "swZ"
+},
+{
+"word": "A뫥ᆽᇀkㅠrm",
+"key": "a뫥ᆽᇀkㅠrm",
+"candidates": [
+"a뫥ᆽᇀkㅠrm",
+"A뫥ᆽᇀkㅠrm",
+"A뫥ᆽᇀkㅠr",
+"ㅁ뫥ᆽᇀㅏㅠ그",
+"ㅁ뫥ᆽᇀㅏㅠ끄",
+"aahoswᆽᇀkbrm"
+],
+"dubeol": "ㅁ뫥ᆽᇀㅏㅠ그",
+"keys": "Aahoswᆽᇀkbrm"
+},
+{
+"word": "swㄼkhＡㅉㅚ뀪",
+"key": "swㄼkhaㅉㅚ뀪",
+"candidates": [
+"swㄼkhaㅉㅚ뀪",
+"swㄼkhＡㅉㅚ뀪",
+"swㄼkhＡㅉㅚ",
+"ㄴㅈㄼㅏㅗaㅉㅚ뀪",
+"ㄴㅉㄼㅏㅗaㅉㅚ뀪",
+"swfqkhawhlrbr"
+],
+"dubeol": "ㄴㅈㄼㅏㅗＡㅉㅚ뀪",
+"keys": "swfqkhAWhlRbR"
+},
+{
+"word": "ß",
+"key": "ß",
+"candidates": [
+"ß"
+],
+"dubeol": "ß",
+"keys": "ß"
+},
+{
+"word": "B",
+"key": "b",
+"candidates": [
+"b",
+"B",
+"ㅠ"
+],
+"dubeol": "ㅠ",
+"keys": "B"
+},
+{
+"word": "ᆨqᄅW ᅭ",
+"key": "ᆨqᄅwᅭ",
+"candidates": [
+"ᆨqᄅwᅭ",
+"ᆨqᄅW ᅭ",
+"ᆨqᄅW",
+"ᆨㅂᄅㅉᅭ",
+"ᆨㅃᄅㅈᅭ"
+],
+"dubeol": "ᆨㅂᄅㅉ ᅭ",
+"keys": "ᆨqᄅW ᅭ"
+},
+{
+"word": "ᄏymVㅘ",
+"key": "ᄏymvㅘ",
+"candidates": [
+"ᄏymvㅘ",
+"ᄏymVㅘ",
+"ᄏymV",
+"ᄏㅛㅡㅍㅘ",
+"ᄏymvhk"
+],
+"dubeol": "ᄏㅛㅡㅍㅘ",
+"keys": "ᄏymVhk"
+},
+{
+"word": "dOEW뇭",
+"key": "doew뇭",
+"candidates": [
+"doew뇭",
+"dOEW뇭",
+"dOEW",
+"얘ㄸㅉ뇭",
+"앧ㅈ뇭",
+"doewsysw"
+],
+"dubeol": "얘ㄸㅉ뇭",
+"keys": "dOEWsysw"
+},
+{
+"word": "NN캶쮲ㅈᆱᅣj",
+"key": "nn캶쮲ㅈᆱᅣj",
+"candidates": [
+"nn캶쮲ㅈᆱᅣj",
+"NN캶쮲ㅈᆱᅣj",
+"NN캶쮲ㅈᆱᅣ",
+"ㅜㅜ캶쮲ㅈᆱᅣㅓ",
+"nnzifawnlwwᆱᅣj"
+],
+"dubeol": "ㅜㅜ캶쮲ㅈᆱᅣㅓ",
+"keys": "NNzifaWnlwwᆱᅣj"
+},
+{
+"word": "WDv",
+"key": "wdv",
+"candidates": [
+"wdv",
+"WDv",
+"WD",
+"ㅉㅇㅍ",
+"ㅈㅇㅍ"
+],
+"dubeol": "ㅉㅇㅍ",
+"keys": "WDv"
+},
+{
+"word": "ㅣA쮲Lbᅱᅧ쬒",
+"key": "ㅣa쮲lbᅱᅧ쬒",
+"candidates": [
+"ㅣa쮲lbᅱᅧ쬒",
+"ㅣA쮲Lbᅱᅧ쬒",
+"ㅣA쮲Lbᅱᅧ",
+"ㅣㅁ쮲ㅣㅠᅱᅧ쬒",
+"lawnlwlbᅱᅧwhlr"
+],
+"dubeol": "ㅣㅁ쮲ㅣㅠᅱᅧ쬒",
+"keys": "lAWnlwLbᅱᅧWhlR"
+},
+{
+"word": "qz캶Y럆cㄷm",
+"key": "qz캶y럆cㄷm",
+"candidates": [
+"qz캶y럆cㄷm",
+"qz캶Y럆cㄷm",
+"qz캶Y럆cㄷ",
+"ㅂㅋ캶ㅛ럆ㅊㄷㅡ",
+"ㅃㅋ캶ㅛ럆ㅊㄷㅡ",
+"qzzifayfiqtcem"
+],
+"dubeol": "ㅂㅋ캶ㅛ럆ㅊㄷㅡ",
+"keys": "qzzifaYfiqtcem"
+},
+{
+"word": "do쬬M윭Iᅴ F",
+"key": "do쬬m윭iᅴf",
+"candidates": [
+"do쬬m윭iᅴf",
+"do쬬M윭Iᅴ F",
+"do쬬M윭Iᅴ",
+"애쬬ㅡ윭ㅑᅴㄹ",
+"얘쬬ㅡ윭ㅑᅴㄹ",
+"dowymdbfxiᅴf"
+],
+"dubeol": "애쬬ㅡ윭ㅑᅴ ㄹ",
+"keys": "doWyMdbfxIᅴ F"
+},
+{
+"word": "fㄲaDO",
+"key": "fㄲado",
+"candidates": [
+"fㄲado",
+"fㄲaDO",
+"fㄲaD",
+"ㄹㄲㅁ얘",
+"ㄹㄲㅁ애",
+"frado"
+],
+"dubeol": "ㄹㄲㅁ얘",
+"keys": "fRaDO"
+},
+{
+"word": "hㅜB",
+"key": "hㅜb",
+"candidates": [
+"hㅜb",
+"hㅜB",
+"hㅜ",
+"ㅗㅜㅠ",
+"hnb"
+],
+"dubeol": "ㅗㅜㅠ",
+"keys": "hnB"
+},
+{
+"word": "웪럆ㄿㅙ",
+"key": "웪럆ㄿㅙ",
+"candidates": [
+"웪럆ㄿㅙ",
+"웪럆ㄿ",
+"dnprfiqtfvho"
+],
+"dubeol": "웪럆ㄿㅙ",
+"keys": "dnpRfiqtfvho"
+},
+{
+"word": "RㅎBᆿㅃ",
+"key": "rㅎbᆿㅃ",
+"candidates": [
+"rㅎbᆿㅃ",
+"RㅎBᆿㅃ",
+"RㅎBᆿ",
+"ㄲㅎㅠᆿㅃ",
+"ㄱㅎㅠᆿㅃ",
+"rgbᆿq"
+],
+"dubeol": "ㄲㅎㅠᆿㅃ",
+"keys": "RgBᆿQ"
+},
+{
+"word": "g쬬낷Guᄐp",
+"key": "g쬬낷guᄐp",
+"candidates": [
+"g쬬낷guᄐp",
+"g쬬낷Guᄐp",
+"g쬬낷Guᄐ",
+"ㅎ쬬낷혀ᄐㅔ",
+"ㅎ쬬낷혀ᄐㅖ",
+"gwysortguᄐp"
+],
+"dubeol": "ㅎ쬬낷혀ᄐㅔ",
+"keys": "gWysortGuᄐp"
+},
+{
+"word": "E",
+"key": "e",
+"candidates": [
+"e",
+"E",
+"ㄸ",
+"ㄷ"
+],
+"dubeol": "ㄸ",
+"keys": "E"
+},
+{
+"word": "n럵",
+"key": "n럵",
+"candidates": [
+"n럵",
+"n",
+"ㅜ럵",
+"nfjfr"
+],
+"dubeol": "ㅜ럵",
+"keys": "nfjfr"
+},
+{
+"word": "Mv　ᅨㅔi ᆹ",
+"key": "mvᅨㅔiᆹ",
+"candidates": [
+"mvᅨㅔiᆹ",
+"Mv　ᅨㅔi ᆹ",
+"Mv　ᅨㅔi",
+"ㅡㅍᅨㅔㅑᆹ",
+"mvᅨpiᆹ"
+],
+"dubeol": "ㅡㅍ　ᅨㅔㅑ ᆹ",
+"keys": "Mv　ᅨpi ᆹ"
+},
+{
+"word": "xeQVßAJm",
+"key": "xeqvßajm",
+"candidates": [
+"xeqvßajm",
+"xeQVßAJm",
+"xeQVßAJ",
+"ㅌㄷㅃㅍß머ㅡ",
+"ㅌㄸㅂㅍß머ㅡ"
+],
+"dubeol": "ㅌㄷㅃㅍß머ㅡ",
+"keys": "xeQVßAJm"
+},
+{
+"word": "IPtélᅴㄷ꽸ㅆᆲ",
+"key": "iptélᅴㄷ꽸ㅆᆲ",
+"candidates": [
+"iptélᅴㄷ꽸ㅆᆲ",
+"IPtélᅴㄷ꽸ㅆᆲ",
+"IPtélᅴㄷ꽸ㅆ",
+"ㅑㅖㅅéㅣᅴㄷ꽸ㅆᆲ",
+"ㅑㅔㅆéㅣᅴㄷ꽸ㅆᆲ",
+"iptélᅴerhottᆲ"
+],
+"dubeol": "ㅑㅖㅅéㅣᅴㄷ꽸ㅆᆲ",
+"keys": "IPtélᅴeRhoTTᆲ"
+},
+{
+"word": "Nᅢ",
+"key": "nᅢ",
+"candidates": [
+"nᅢ",
+"Nᅢ",
+"N",
+"ㅜᅢ"
+],
+"dubeol": "ㅜᅢ",
+"keys": "Nᅢ"
+},
+{
+"word": "﻿큮쮲NXtgR",
+"key": "큮쮲nxtgr",
+"candidates": [
+"큮쮲nxtgr",
+"﻿큮쮲NXtgR",
+"﻿큮쮲NXtg",
+"큮쮲ㅜㅌㅅㅎㄲ",
+"큮쮲ㅜㅌㅆㅎㄱ",
+"zmrwnlwnxtgr"
+],
+"dubeol": "﻿큮쮲ㅜㅌㅅㅎㄲ",
+"keys": "zmRWnlwNXtgR"
+},
+{
+"word": "Eᆮ쀰y",
+"key": "eᆮ쀰y",
+"candidates": [
+"eᆮ쀰y",
+"Eᆮ쀰y",
+"Eᆮ쀰",
+"ㄸᆮ쀰ㅛ",
+"ㄷᆮ쀰ㅛ",
+"eᆮqnlay"
+],
+"dubeol": "ㄸᆮ쀰ㅛ",
+"keys": "EᆮQnlay"
+},
+{
+"word": "ㅈZᅯ쯥Cᄎ",
+"key": "ㅈzᅯ쯥cᄎ",
+"candidates": [
+"ㅈzᅯ쯥cᄎ",
+"ㅈZᅯ쯥Cᄎ",
+"ㅈZᅯ쯥C",
+"ㅈㅋᅯ쯥ㅊᄎ",
+"wzᅯwmqcᄎ"
+],
+"dubeol": "ㅈㅋᅯ쯥ㅊᄎ",
+"keys": "wZᅯWmqCᄎ"
+},
+{
+"word": "ᅡᄉFㄷㅜｚwE",
+"key": "ᅡᄉfㄷㅜzwe",
+"candidates": [
+"ᅡᄉfㄷㅜzwe",
+"ᅡᄉFㄷㅜｚwE",
+"ᅡᄉFㄷㅜｚw",
+"ᅡᄉㄹㄷㅜzㅈㄸ",
+"ᅡᄉㄹㄷㅜzㅉㄷ",
+"ᅡᄉfenzwe"
+],
+"dubeol": "ᅡᄉㄹㄷㅜｚㅈㄸ",
+"keys": "ᅡᄉFenzwE"
+},
+{
+"word": "ㅃMc툡꽸",
+"key": "ㅃmc툡꽸",
+"candidates": [
+"ㅃmc툡꽸",
+"ㅃMc툡꽸",
+"ㅃMc툡",
+"ㅃㅡㅊ툡꽸",
+"qmcxyqrhot"
+],
+"dubeol": "ㅃㅡㅊ툡꽸",
+"keys": "QMcxyqRhoT"
+},
+{
+"word": "p",
+"key": "p",
+"candidates": [
+"p",
+"ㅔ",
+"ㅖ"
+],
+"dubeol": "ㅔ",
+"keys": "p"
+},
+{
+"word": "AHㄿW",
+"key": "ahㄿw",
+"candidates": [
+"ahㄿw",
+"AHㄿW",
+"AHㄿ",
+"모ㄿㅉ",
+"모ㄿㅈ",
+"ahfvw"
+],
+"dubeol": "모ㄿㅉ",
+"keys": "AHfvW"
+},
+{
+"word": "걺in1",
+"key": "걺in1",
+"candidates": [
+"걺in1",
+"걺in",
+"걺ㅑㅜ1",
+"rjfain1"
+],
+"dubeol": "걺ㅑㅜ1",
+"keys": "rjfain1"
+},
+{
+"word": "뵎ᆨSCV뀪ᆶBh ",
+"key": "뵎ᆨscv뀪ᆶbh",
+"candidates": [
+"뵎ᆨscv뀪ᆶbh",
+"뵎ᆨSCV뀪ᆶBh",
+"뵎ᆨSCV뀪ᆶB",
+"뵎ᆨㄴㅊㅍ뀪ᆶㅠㅗ",
+"qhlsgᆨscvrbrᆶbh"
+],
+"dubeol": "뵎ᆨㄴㅊㅍ뀪ᆶㅠㅗ ",
+"keys": "qhlsgᆨSCVRbRᆶBh "
+},
+{
+"word": "Cᇀ쌝",
+"key": "cᇀ쌝",
+"candidates": [
+"cᇀ쌝",
+"Cᇀ쌝",
+"Cᇀ",
+"ㅊᇀ쌝",
+"cᇀtofr"
+],
+"dubeol": "ㅊᇀ쌝",
+"keys": "CᇀTofr"
+},
+{
+"word": "ㄻ텃p툡ㅙiㄲᆩr뫥",
+"key": "ㄻ텃p툡ㅙiㄲᆩr뫥",
+"candidates": [
+"ㄻ텃p툡ㅙiㄲᆩr뫥",
+"ㄻ텃p툡ㅙiㄲᆩr",
+"ㄻ텃ㅔ툡ㅙㅑㄲᆩㄱ뫥",
+"ㄻ텃ㅖ툡ㅙㅑㄲᆩㄲ뫥",
+"faxjtpxyqhoirᆩrahosw"
+],
+"dubeol": "ㄻ텃ㅔ툡ㅙㅑㄲᆩㄱ뫥",
+"keys": "faxjtpxyqhoiRᆩrahosw"
+},
+{
+"word": "붧nV",
+"key": "붧nv",
+"candidates": [
+"붧nv",
+"붧nV",
+"붧n",
+"붧ㅜㅍ",
+"qnjfqnv"
+],
+"dubeol": "붧ㅜㅍ",
+"keys": "qnjfqnV"
+},
+{
+"word": "럆퍹얈O걺럆",
+"key": "럆퍹얈o걺럆",
+"candidates": [
+"럆퍹얈o걺럆",
+"럆퍹얈O걺럆",
+"럆퍹얈O걺",
+"럆퍹얈ㅒ걺럆",
+"럆퍹얈ㅐ걺럆",
+"fiqtvoxdiftorjfafiqt"
+],
+"dubeol": "럆퍹얈ㅒ걺럆",
+"keys": "fiqtvOxdiftOrjfafiqt"
+},
+{
+"word": "x떄Gㅘᅧ긼g",
+"key": "x떄gㅘᅧ긼g",
+"candidates": [
+"x떄gㅘᅧ긼g",
+"x떄Gㅘᅧ긼g",
+"x떄Gㅘᅧ긼",
+"ㅌ떄ㅎㅘᅧ긼ㅎ",
+"xeoghkᅧrlftg"
+],
+"dubeol": "ㅌ떄ㅎㅘᅧ긼ㅎ",
+"keys": "xEOGhkᅧrlftg"
+},
+{
+"word": "ᄊWᆳㅈß턡Bᄑ",
+"key": "ᄊwᆳㅈß턡bᄑ",
+"candidates": [
+"ᄊwᆳㅈß턡bᄑ",
+"ᄊWᆳㅈß턡Bᄑ",
+"ᄊWᆳㅈß턡B",
+"ᄊㅉᆳㅈß턡ㅠᄑ",
+"ᄊㅈᆳㅈß턡ㅠᄑ",
+"ᄊwᆳwßxofxbᄑ"
+],
+"dubeol": "ᄊㅉᆳㅈß턡ㅠᄑ",
+"keys": "ᄊWᆳwßxOfxBᄑ"
+},
+{
+"word": "ᄈㅃ걂ㅄG윭ᅱM",
+"key": "ᄈㅃ걂ㅄg윭ᅱm",
+"candidates": [
+"ᄈㅃ걂ㅄg윭ᅱm",
+"ᄈㅃ걂ㅄG윭ᅱM",
+"ᄈㅃ걂ㅄG윭ᅱ",
+"ᄈㅃ걂ㅄㅎ윭ᅱㅡ",
+"ᄈqrifaqtgdbfxᅱm"
+],
+"dubeol": "ᄈㅃ걂ㅄㅎ윭ᅱㅡ",
+"keys": "ᄈQrifaqtGdbfxᅱM"
+},
+{
+"word": "WY쬬p",
+"key": "wy쬬p",
+"candidates": [
+"wy쬬p",
+"WY쬬p",
+"WY쬬",
+"쬬쬬ㅔ",
+"죠쬬ㅖ",
+"wywyp"
+],
+"dubeol": "쬬쬬ㅔ",
+"keys": "WYWyp"
+},
+{
+"word": "！yㅐ　ㅢm얈cj",
+"key": "!yㅐㅢm얈cj",
+"candidates": [
+"!yㅐㅢm얈cj",
+"！yㅐ　ㅢm얈cj",
+"！yㅐ　ㅢm얈c",
+"!ㅛㅐㅢㅡ얈처",
+"!yomlmdiftcj"
+],
+"dubeol": "！ㅛㅐ　ㅢㅡ얈처",
+"keys": "!yo　mlmdiftcj"
+},
+{
+"word": "FㄹᆶFᅮev",
+"key": "fㄹᆶfᅮev",
+"candidates": [
+"fㄹᆶfᅮev",
+"FㄹᆶFᅮev",
+"FㄹᆶFᅮe",
+"ㄹㄹᆶㄹᅮㄷㅍ",
+"ㄹㄹᆶㄹᅮㄸㅍ",
+"ffᆶfᅮev"
+],
+"dubeol": "ㄹㄹᆶㄹᅮㄷㅍ",
+"keys": "FfᆶFᅮev"
+},
+{
+"word": "tQᆮ",
+"key": "tqᆮ",
+"candidates": [
+"tqᆮ",
+"tQᆮ",
+"tQ",
+"ㅅㅃᆮ",
+"ㅆㅂᆮ"
+],
+"dubeol": "ㅅㅃᆮ",
+"keys": "tQᆮ"
+},
+{
+"word": "xYㅃㅗU퐛Ａ귁웪",
+"key": "xyㅃㅗu퐛a귁웪",
+"candidates": [
+"xyㅃㅗu퐛a귁웪",
+"xYㅃㅗU퐛Ａ귁웪",
+"xYㅃㅗU퐛Ａ귁",
+"툐ㅃㅗㅕ퐛a귁웪",
+"xyqhuvhktarnlrdnpr"
+],
+"dubeol": "툐ㅃㅗㅕ퐛Ａ귁웪",
+"keys": "xYQhUvhktArnlrdnpR"
+},
+{
+"word": "Σ",
+"key": "Σ",
+"candidates": [
+"Σ"
+],
+"dubeol": "Σ",
+"keys": "Σ"
+},
+{
+"word": "ᆻ　UX",
+"key": "ᆻux",
+"candidates": [
+"ᆻux",
+"ᆻ　UX",
+"ᆻ　U",
+"ᆻㅕㅌ"
+],
+"dubeol": "ᆻ　ㅕㅌ",
+"keys": "ᆻ　UX"
+},
+{
+"word": "bㅉoMsᄆV",
+"key": "bㅉomsᄆv",
+"candidates": [
+"bㅉomsᄆv",
+"bㅉoMsᄆV",
+"bㅉoMsᄆ",
+"ㅠㅉㅐㅡㄴᄆㅍ",
+"ㅠㅉㅒㅡㄴᄆㅍ",
+"bwomsᄆv"
+],
+"dubeol": "ㅠㅉㅐㅡㄴᄆㅍ",
+"keys": "bWoMsᄆV"
+},
+{
+"word": "ᆬ",
+"key": "ᆬ",
+"candidates": [
+"ᆬ"
+],
+"dubeol": "ᆬ",
+"keys": "ᆬ"
+},
+{
+"word": "ㄼᆯGqvㄾ1ᅮㅗㄿ",
+"key": "ㄼᆯgqvㄾ1ᅮㅗㄿ",
+"candidates": [
+"ㄼᆯgqvㄾ1ᅮㅗㄿ",
+"ㄼᆯGqvㄾ1ᅮㅗㄿ",
+"ㄼᆯGqvㄾ1ᅮㅗ",
+"ㄼᆯㅎㅂㅍㄾ1ᅮㅗㄿ",
+"ㄼᆯㅎㅃㅍㄾ1ᅮㅗㄿ",
+"fqᆯgqvfx1ᅮhfv"
+],
+"dubeol": "ㄼᆯㅎㅂㅍㄾ1ᅮㅗㄿ",
+"keys": "fqᆯGqvfx1ᅮhfv"
+},
+{
+"word": "ㅒsi묯뺦uH걺ᅵㄻ",
+"key": "ㅒsi묯뺦uh걺ᅵㄻ",
+"candidates": [
+"ㅒsi묯뺦uh걺ᅵㄻ",
+"ㅒsi묯뺦uH걺ᅵㄻ",
+"ㅒsi묯뺦uH걺ᅵ",
+"ㅒ냐묯뺦ㅕㅗ걺ᅵㄻ",
+"osiaycqifvuhrjfaᅵfa"
+],
+"dubeol": "ㅒ냐묯뺦ㅕㅗ걺ᅵㄻ",
+"keys": "OsiaycQifvuHrjfaᅵfa"
+},
+{
+"word": "zALaㅊaQz꽸쌝",
+"key": "zalaㅊaqz꽸쌝",
+"candidates": [
+"zalaㅊaqz꽸쌝",
+"zALaㅊaQz꽸쌝",
+"zALaㅊaQz꽸",
+"ㅋ밈ㅊㅁㅃㅋ꽸쌝",
+"ㅋ밈ㅊㅁㅂㅋ꽸쌝",
+"zalacaqzrhottofr"
+],
+"dubeol": "ㅋ밈ㅊㅁㅃㅋ꽸쌝",
+"keys": "zALacaQzRhoTTofr"
+},
+{
+"word": "ᆿᄐᆼ끂ᇁㄿY뺦",
+"key": "ᆿᄐᆼ끂ᇁㄿy뺦",
+"candidates": [
+"ᆿᄐᆼ끂ᇁㄿy뺦",
+"ᆿᄐᆼ끂ᇁㄿY뺦",
+"ᆿᄐᆼ끂ᇁㄿY",
+"ᆿᄐᆼ끂ᇁㄿㅛ뺦",
+"ᆿᄐᆼrbvᇁfvyqifv"
+],
+"dubeol": "ᆿᄐᆼ끂ᇁㄿㅛ뺦",
+"keys": "ᆿᄐᆼRbvᇁfvYQifv"
+},
+{
+"word": "ᅮᄇkᅩㅟ쇕ᄏㅚㅎ",
+"key": "ᅮᄇkᅩㅟ쇕ᄏㅚㅎ",
+"candidates": [
+"ᅮᄇkᅩㅟ쇕ᄏㅚㅎ",
+"ᅮᄇkᅩㅟ쇕ᄏㅚ",
+"ᅮᄇㅏᅩㅟ쇕ᄏㅚㅎ",
+"ᅮᄇkᅩnlthoqᄏhlg"
+],
+"dubeol": "ᅮᄇㅏᅩㅟ쇕ᄏㅚㅎ",
+"keys": "ᅮᄇkᅩnlthoqᄏhlg"
+},
+{
+"word": "욯",
+"key": "욯",
+"candidates": [
+"욯",
+"dyg"
+],
+"dubeol": "욯",
+"keys": "dyg"
+},
+{
+"word": "c gF쬬ㅄᄏㅑ곯귑",
+"key": "cgf쬬ㅄᄏㅑ곯귑",
+"candidates": [
+"cgf쬬ㅄᄏㅑ곯귑",
+"c gF쬬ㅄᄏㅑ곯귑",
+"c gF쬬ㅄᄏㅑ곯",
+"ㅊㅎㄹ쬬ㅄᄏㅑ곯귑",
+"cgfwyqtᄏirhfgrnlq"
+],
+"dubeol": "ㅊ ㅎㄹ쬬ㅄᄏㅑ곯귑",
+"keys": "c gFWyqtᄏirhfgrnlq"
+},
+{
+"word": "x뇭U",
+"key": "x뇭u",
+"candidates": [
+"x뇭u",
+"x뇭U",
+"x뇭",
+"ㅌ뇭ㅕ",
+"xsyswu"
+],
+"dubeol": "ㅌ뇭ㅕ",
+"keys": "xsyswU"
+},
+{
+"word": "J",
+"key": "j",
+"candidates": [
+"j",
+"J",
+"ㅓ"
+],
+"dubeol": "ㅓ",
+"keys": "J"
+},
+{
+"word": "Gbᄁg긼",
+"key": "gbᄁg긼",
+"candidates": [
+"gbᄁg긼",
+"Gbᄁg긼",
+"Gbᄁg",
+"휴ᄁㅎ긼",
+"gbᄁgrlft"
+],
+"dubeol": "휴ᄁㅎ긼",
+"keys": "Gbᄁgrlft"
+},
+{
+"word": "RR곬n",
+"key": "rr곬n",
+"candidates": [
+"rr곬n",
+"RR곬n",
+"RR곬",
+"ㄲㄲ곬ㅜ",
+"ㄱㄱ곬ㅜ",
+"rrrhftn"
+],
+"dubeol": "ㄲㄲ곬ㅜ",
+"keys": "RRrhftn"
+},
+{
+"word": "ㅟlUΣ",
+"key": "ㅟluΣ",
+"candidates": [
+"ㅟluΣ",
+"ㅟlUΣ",
+"ㅟlU",
+"ㅟㅣㅕΣ",
+"nlluΣ"
+],
+"dubeol": "ㅟㅣㅕΣ",
+"keys": "nllUΣ"
+},
+{
+"word": "Pᅮ",
+"key": "pᅮ",
+"candidates": [
+"pᅮ",
+"Pᅮ",
+"P",
+"ㅖᅮ",
+"ㅔᅮ"
+],
+"dubeol": "ㅖᅮ",
+"keys": "Pᅮ"
+},
+{
+"word": "Nㄾ",
+"key": "nㄾ",
+"candidates": [
+"nㄾ",
+"Nㄾ",
+"N",
+"ㅜㄾ",
+"nfx"
+],
+"dubeol": "ㅜㄾ",
+"keys": "Nfx"
+},
+{
+"word": "f1캶lᅦᅯᄏW퍹",
+"key": "f1캶lᅦᅯᄏw퍹",
+"candidates": [
+"f1캶lᅦᅯᄏw퍹",
+"f1캶lᅦᅯᄏW퍹",
+"f1캶lᅦᅯᄏW",
+"ㄹ1캶ㅣᅦᅯᄏㅉ퍹",
+"ㄹ1캶ㅣᅦᅯᄏㅈ퍹",
+"f1zifalᅦᅯᄏwvox"
+],
+"dubeol": "ㄹ1캶ㅣᅦᅯᄏㅉ퍹",
+"keys": "f1zifalᅦᅯᄏWvOx"
+},
+{
+"word": "MhLᄆL",
+"key": "mhlᄆl",
+"candidates": [
+"mhlᄆl",
+"MhLᄆL",
+"MhLᄆ",
+"ㅡㅚᄆㅣ"
+],
+"dubeol": "ㅡㅚᄆㅣ",
+"keys": "MhLᄆL"
+},
+{
+"word": "pDO꿰ㄱᆸ",
+"key": "pdo꿰ㄱᆸ",
+"candidates": [
+"pdo꿰ㄱᆸ",
+"pDO꿰ㄱᆸ",
+"pDO꿰ㄱ",
+"ㅔ얘꿰ㄱᆸ",
+"ㅖ애꿰ㄱᆸ",
+"pdornprᆸ"
+],
+"dubeol": "ㅔ얘꿰ㄱᆸ",
+"keys": "pDORnprᆸ"
+},
+{
+"word": "BKㅛᄆD꽸",
+"key": "bkㅛᄆd꽸",
+"candidates": [
+"bkㅛᄆd꽸",
+"BKㅛᄆD꽸",
+"BKㅛᄆD",
+"ㅠㅏㅛᄆㅇ꽸",
+"bkyᄆdrhot"
+],
+"dubeol": "ㅠㅏㅛᄆㅇ꽸",
+"keys": "BKyᄆDRhoT"
+},
+{
+"word": "쇕ᅨㄶᇁㅕᅭ1퀮캶ᅧ",
+"key": "쇕ᅨㄶᇁㅕᅭ1퀮캶ᅧ",
+"candidates": [
+"쇕ᅨㄶᇁㅕᅭ1퀮캶ᅧ",
+"쇕ᅨㄶᇁㅕᅭ1퀮캶",
+"thoqᅨsgᇁuᅭ1znpwzifaᅧ"
+],
+"dubeol": "쇕ᅨㄶᇁㅕᅭ1퀮캶ᅧ",
+"keys": "thoqᅨsgᇁuᅭ1znpwzifaᅧ"
+},
+{
+"word": "ΣJry낷TㅣI",
+"key": "Σjry낷tㅣi",
+"candidates": [
+"Σjry낷tㅣi",
+"ΣJry낷TㅣI",
+"ΣJry낷Tㅣ",
+"Σㅓ교낷ㅆㅣㅑ",
+"Σㅓ꾜낷ㅅㅣㅑ",
+"Σjrysorttli"
+],
+"dubeol": "Σㅓ교낷ㅆㅣㅑ",
+"keys": "ΣJrysortTlI"
+},
+{
+"word": "sRAg럆​v",
+"key": "srag럆v",
+"candidates": [
+"srag럆v",
+"sRAg럆​v",
+"sRAg럆​",
+"ㄴㄲㅁㅎ럆ㅍ",
+"ㄴㄱㅁㅎ럆ㅍ",
+"sragfiqtv"
+],
+"dubeol": "ㄴㄲㅁㅎ럆​ㅍ",
+"keys": "sRAgfiqtv"
+},
+{
+"word": "　뫥　꿭Zㄼᄆㅙᄑ",
+"key": "뫥꿭zㄼᄆㅙᄑ",
+"candidates": [
+"뫥꿭zㄼᄆㅙᄑ",
+"뫥　꿭Zㄼᄆㅙᄑ",
+"뫥　꿭Zㄼᄆㅙ",
+"뫥꿭ㅋㄼᄆㅙᄑ",
+"ahoswrnjxzfqᄆhoᄑ"
+],
+"dubeol": "　뫥　꿭ㅋㄼᄆㅙᄑ",
+"keys": "　ahosw　RnjxZfqᄆhoᄑ"
+},
+{
+"word": "ßPCz텃x😊Imm",
+"key": "ßpcz텃x😊imm",
+"candidates": [
+"ßpcz텃x😊imm",
+"ßPCz텃x😊Imm",
+"ßPCz텃x😊Im",
+"ßㅖㅊㅋ텃ㅌ😊ㅑㅡㅡ",
+"ßㅔㅊㅋ텃ㅌ😊ㅑㅡㅡ",
+"ßpczxjtx😊imm"
+],
+"dubeol": "ßㅖㅊㅋ텃ㅌ😊ㅑㅡㅡ",
+"keys": "ßPCzxjtx😊Imm"
+},
+{
+"word": "ᅪC귑ᄃQㅅᅪ췬",
+"key": "ᅪc귑ᄃqㅅᅪ췬",
+"candidates": [
+"ᅪc귑ᄃqㅅᅪ췬",
+"ᅪC귑ᄃQㅅᅪ췬",
+"ᅪC귑ᄃQㅅᅪ",
+"ᅪㅊ귑ᄃㅃㅅᅪ췬",
+"ᅪㅊ귑ᄃㅂㅅᅪ췬",
+"ᅪcrnlqᄃqtᅪcnls"
+],
+"dubeol": "ᅪㅊ귑ᄃㅃㅅᅪ췬",
+"keys": "ᅪCrnlqᄃQtᅪcnls"
+},
+{
+"word": "kᆽuㄿF끂mi",
+"key": "kᆽuㄿf끂mi",
+"candidates": [
+"kᆽuㄿf끂mi",
+"kᆽuㄿF끂mi",
+"kᆽuㄿF끂m",
+"ㅏᆽㅕㄿㄹ끂ㅡㅑ",
+"kᆽufvfrbvmi"
+],
+"dubeol": "ㅏᆽㅕㄿㄹ끂ㅡㅑ",
+"keys": "kᆽufvFRbvmi"
+},
+{
+"word": "Ａ",
+"key": "a",
+"candidates": [
+"a",
+"Ａ"
+],
+"dubeol": "Ａ",
+"keys": "A"
+},
+{
+"word": "옢몷ᅥXNa",
+"key": "옢몷ᅥxna",
+"candidates": [
+"옢몷ᅥxna",
+"옢몷ᅥXNa",
+"옢몷ᅥXN",
+"옢몷ᅥ툼",
+"dpvahfgᅥxna"
+],
+"dubeol": "옢몷ᅥ툼",
+"keys": "dPvahfgᅥXNa"
+},
+{
+"word": "ＡᆴㄻaᅥGi1ᆭ",
+"key": "aᆴㄻaᅥgi1ᆭ",
+"candidates": [
+"aᆴㄻaᅥgi1ᆭ",
+"ＡᆴㄻaᅥGi1ᆭ",
+"ＡᆴㄻaᅥGi1",
+"aᆴㄻㅁᅥ햐1ᆭ",
+"aᆴfaaᅥgi1ᆭ"
+],
+"dubeol": "Ａᆴㄻㅁᅥ햐1ᆭ",
+"keys": "AᆴfaaᅥGi1ᆭ"
+},
+{
+"word": "ᄍsj ",
+"key": "ᄍsj",
+"candidates": [
+"ᄍsj",
+"ᄍs",
+"ᄍ너"
+],
+"dubeol": "ᄍ너 ",
+"keys": "ᄍsj "
+},
+{
+"word": "ᆴᅤlᅧᅴd깄",
+"key": "ᆴᅤlᅧᅴd깄",
+"candidates": [
+"ᆴᅤlᅧᅴd깄",
+"ᆴᅤlᅧᅴd",
+"ᆴᅤㅣᅧᅴㅇ깄",
+"ᆴᅤlᅧᅴdrlt"
+],
+"dubeol": "ᆴᅤㅣᅧᅴㅇ깄",
+"keys": "ᆴᅤlᅧᅴdrlT"
+},
+{
+"word": "ᆹiaslㄷ",
+"key": "ᆹiaslㄷ",
+"candidates": [
+"ᆹiaslㄷ",
+"ᆹiasl",
+"ᆹㅑㅁ니ㄷ",
+"ᆹiasle"
+],
+"dubeol": "ᆹㅑㅁ니ㄷ",
+"keys": "ᆹiasle"
+},
+{
+"word": "ᅡㅏㅄwML",
+"key": "ᅡㅏㅄwml",
+"candidates": [
+"ᅡㅏㅄwml",
+"ᅡㅏㅄwML",
+"ᅡㅏㅄwM",
+"ᅡㅏㅄ즤",
+"ᅡㅏㅄ쯰",
+"ᅡkqtwml"
+],
+"dubeol": "ᅡㅏㅄ즤",
+"keys": "ᅡkqtwML"
+},
+{
+"word": "ㅁㅢᆨmᅴ",
+"key": "ㅁㅢᆨmᅴ",
+"candidates": [
+"ㅁㅢᆨmᅴ",
+"ㅁㅢᆨm",
+"ㅁㅢᆨㅡᅴ",
+"amlᆨmᅴ"
+],
+"dubeol": "ㅁㅢᆨㅡᅴ",
+"keys": "amlᆨmᅴ"
+},
+{
+"word": "nkKOㅢ",
+"key": "nkkoㅢ",
+"candidates": [
+"nkkoㅢ",
+"nkKOㅢ",
+"nkKO",
+"ㅜㅏㅏㅒㅢ",
+"ㅜㅏㅏㅐㅢ",
+"nkkoml"
+],
+"dubeol": "ㅜㅏㅏㅒㅢ",
+"keys": "nkKOml"
+},
+{
+"word": "ᆹㅂ",
+"key": "ᆹㅂ",
+"candidates": [
+"ᆹㅂ",
+"ᆹ",
+"ᆹq"
+],
+"dubeol": "ᆹㅂ",
+"keys": "ᆹq"
+},
+{
+"word": "ㄻvbㅙ",
+"key": "ㄻvbㅙ",
+"candidates": [
+"ㄻvbㅙ",
+"ㄻvb",
+"ㄻ퓨ㅙ",
+"favbho"
+],
+"dubeol": "ㄻ퓨ㅙ",
+"keys": "favbho"
+},
+{
+"word": "ㅗᅵ퀮nㅗ",
+"key": "ㅗᅵ퀮nㅗ",
+"candidates": [
+"ㅗᅵ퀮nㅗ",
+"ㅗᅵ퀮n",
+"ㅗᅵ퀮ㅜㅗ",
+"hᅵznpwnh"
+],
+"dubeol": "ㅗᅵ퀮ㅜㅗ",
+"keys": "hᅵznpwnh"
+},
+{
+"word": "Zᅢᄀ옢",
+"key": "zᅢᄀ옢",
+"candidates": [
+"zᅢᄀ옢",
+"Zᅢᄀ옢",
+"Zᅢᄀ",
+"ㅋᅢᄀ옢",
+"zᅢᄀdpv"
+],
+"dubeol": "ㅋᅢᄀ옢",
+"keys": "ZᅢᄀdPv"
+},
+{
+"word": "nMㅢjO",
+"key": "nmㅢjo",
+"candidates": [
+"nmㅢjo",
+"nMㅢjO",
+"nMㅢj",
+"ㅜㅡㅢㅓㅒ",
+"ㅜㅡㅢㅓㅐ",
+"nmmljo"
+],
+"dubeol": "ㅜㅡㅢㅓㅒ",
+"keys": "nMmljO"
+},
+{
+"word": "ㅚA Ye욆tㄺjᅫ",
+"key": "ㅚaye욆tㄺjᅫ",
+"candidates": [
+"ㅚaye욆tㄺjᅫ",
+"ㅚA Ye욆tㄺjᅫ",
+"ㅚA Ye욆tㄺj",
+"ㅚㅁㅛㄷ욆ㅅㄺㅓᅫ",
+"ㅚㅁㅛㄸ욆ㅆㄺㅓᅫ",
+"hlayedhlfvtfrjᅫ"
+],
+"dubeol": "ㅚㅁ ㅛㄷ욆ㅅㄺㅓᅫ",
+"keys": "hlA Yedhlfvtfrjᅫ"
+},
+{
+"word": "ᅪ",
+"key": "ᅪ",
+"candidates": [
+"ᅪ"
+],
+"dubeol": "ᅪ",
+"keys": "ᅪ"
+},
+{
+"word": "rjmv",
+"key": "rjmv",
+"candidates": [
+"rjmv",
+"rjm",
+"거ㅡㅍ",
+"꺼ㅡㅍ"
+],
+"dubeol": "거ㅡㅍ",
+"keys": "rjmv"
+},
+{
+"word": "꿭ᅦcㅛ",
+"key": "꿭ᅦcㅛ",
+"candidates": [
+"꿭ᅦcㅛ",
+"꿭ᅦc",
+"꿭ᅦㅊㅛ",
+"rnjxᅦcy"
+],
+"dubeol": "꿭ᅦㅊㅛ",
+"keys": "Rnjxᅦcy"
+},
+{
+"word": "퀮",
+"key": "퀮",
+"candidates": [
+"퀮",
+"znpw"
+],
+"dubeol": "퀮",
+"keys": "znpw"
+},
+{
+"word": "MXQㅛᅵIN얧",
+"key": "mxqㅛᅵin얧",
+"candidates": [
+"mxqㅛᅵin얧",
+"MXQㅛᅵIN얧",
+"MXQㅛᅵIN",
+"ㅡㅌㅃㅛᅵㅑㅜ얧",
+"ㅡㅌㅂㅛᅵㅑㅜ얧",
+"mxqyᅵindofg"
+],
+"dubeol": "ㅡㅌㅃㅛᅵㅑㅜ얧",
+"keys": "MXQyᅵINdOfg"
+},
+{
+"word": "쯥턡ᆻKTᆪｚ-얧N",
+"key": "쯥턡ᆻktᆪz-얧n",
+"candidates": [
+"쯥턡ᆻktᆪz-얧n",
+"쯥턡ᆻKTᆪｚ-얧N",
+"쯥턡ᆻKTᆪｚ-얧",
+"쯥턡ᆻㅏㅆᆪz-얧ㅜ",
+"쯥턡ᆻㅏㅅᆪz-얧ㅜ",
+"wmqxofxᆻktᆪz-dofgn"
+],
+"dubeol": "쯥턡ᆻㅏㅆᆪｚ-얧ㅜ",
+"keys": "WmqxOfxᆻKTᆪz-dOfgN"
+},
+{
+"word": "ᆽᆱㄳᅰJ",
+"key": "ᆽᆱㄳᅰj",
+"candidates": [
+"ᆽᆱㄳᅰj",
+"ᆽᆱㄳᅰJ",
+"ᆽᆱㄳᅰ",
+"ᆽᆱㄳᅰㅓ",
+"ᆽᆱrtᅰj"
+],
+"dubeol": "ᆽᆱㄳᅰㅓ",
+"keys": "ᆽᆱrtᅰJ"
+},
+{
+"word": "ㅁᅳzBㅗ",
+"key": "ㅁᅳzbㅗ",
+"candidates": [
+"ㅁᅳzbㅗ",
+"ㅁᅳzBㅗ",
+"ㅁᅳzB",
+"ㅁᅳ큐ㅗ",
+"aᅳzbh"
+],
+"dubeol": "ㅁᅳ큐ㅗ",
+"keys": "aᅳzBh"
+},
+{
+"word": "­ㅆKcSC",
+"key": "ㅆkcsc",
+"candidates": [
+"ㅆkcsc",
+"­ㅆKcSC",
+"­ㅆKcS",
+"ㅆㅏㅊㄴㅊ",
+"tkcsc"
+],
+"dubeol": "­ㅆㅏㅊㄴㅊ",
+"keys": "TKcSC"
+},
+{
+"word": "ᆲiIVㅕR",
+"key": "ᆲiivㅕr",
+"candidates": [
+"ᆲiivㅕr",
+"ᆲiIVㅕR",
+"ᆲiIVㅕ",
+"ᆲㅑㅑㅍㅕㄲ",
+"ᆲㅑㅑㅍㅕㄱ",
+"ᆲiivur"
+],
+"dubeol": "ᆲㅑㅑㅍㅕㄲ",
+"keys": "ᆲiIVuR"
+},
+{
+"word": "ᄒ캶Hㅄxe",
+"key": "ᄒ캶hㅄxe",
+"candidates": [
+"ᄒ캶hㅄxe",
+"ᄒ캶Hㅄxe",
+"ᄒ캶Hㅄx",
+"ᄒ캶ㅗㅄㅌㄷ",
+"ᄒ캶ㅗㅄㅌㄸ",
+"ᄒzifahqtxe"
+],
+"dubeol": "ᄒ캶ㅗㅄㅌㄷ",
+"keys": "ᄒzifaHqtxe"
+},
+{
+"word": "ㅛsfrr퀮",
+"key": "ㅛsfrr퀮",
+"candidates": [
+"ㅛsfrr퀮",
+"ㅛsfrr",
+"ㅛㄴㄹㄱㄱ퀮",
+"ㅛㄴㄹㄲㄲ퀮",
+"ysfrrznpw"
+],
+"dubeol": "ㅛㄴㄹㄱㄱ퀮",
+"keys": "ysfrrznpw"
+},
+{
+"word": "bDJ롣퇎ㅑᅡᅰY",
+"key": "bdj롣퇎ㅑᅡᅰy",
+"candidates": [
+"bdj롣퇎ㅑᅡᅰy",
+"bDJ롣퇎ㅑᅡᅰY",
+"bDJ롣퇎ㅑᅡᅰ",
+"ㅠ어롣퇎ㅑᅡᅰㅛ",
+"bdjfhexhkqtiᅡᅰy"
+],
+"dubeol": "ㅠ어롣퇎ㅑᅡᅰㅛ",
+"keys": "bDJfhexhkqtiᅡᅰY"
+},
+{
+"word": "ᅪ",
+"key": "ᅪ",
+"candidates": [
+"ᅪ"
+],
+"dubeol": "ᅪ",
+"keys": "ᅪ"
+},
+{
+"word": "ᆻQㅕzᆰ캶ᆷAm",
+"key": "ᆻqㅕzᆰ캶ᆷam",
+"candidates": [
+"ᆻqㅕzᆰ캶ᆷam",
+"ᆻQㅕzᆰ캶ᆷAm",
+"ᆻQㅕzᆰ캶ᆷA",
+"ᆻㅃㅕㅋᆰ캶ᆷ므",
+"ᆻㅂㅕㅋᆰ캶ᆷ므",
+"ᆻquzᆰzifaᆷam"
+],
+"dubeol": "ᆻㅃㅕㅋᆰ캶ᆷ므",
+"keys": "ᆻQuzᆰzifaᆷAm"
+},
+{
+"word": "Lㅔc뛾ᄁC",
+"key": "lㅔc뛾ᄁc",
+"candidates": [
+"lㅔc뛾ᄁc",
+"Lㅔc뛾ᄁC",
+"Lㅔc뛾ᄁ",
+"ㅣㅔㅊ뛾ᄁㅊ",
+"lpcenlfvᄁc"
+],
+"dubeol": "ㅣㅔㅊ뛾ᄁㅊ",
+"keys": "LpcEnlfvᄁC"
+},
+{
+"word": "​F럆X캶ㄽᆼ",
+"key": "f럆x캶ㄽᆼ",
+"candidates": [
+"f럆x캶ㄽᆼ",
+"​F럆X캶ㄽᆼ",
+"​F럆X캶ㄽ",
+"ㄹ럆ㅌ캶ㄽᆼ",
+"ffiqtxzifaftᆼ"
+],
+"dubeol": "​ㄹ럆ㅌ캶ㄽᆼ",
+"keys": "FfiqtXzifaftᆼ"
+},
+{
+"word": "ㅢ둏뀪묯걺ㅈ 떄떄j",
+"key": "ㅢ둏뀪묯걺ㅈ떄떄j",
+"candidates": [
+"ㅢ둏뀪묯걺ㅈ떄떄j",
+"ㅢ둏뀪묯걺ㅈ 떄떄j",
+"ㅢ둏뀪묯걺ㅈ 떄떄",
+"ㅢ둏뀪묯걺ㅈ떄떄ㅓ",
+"mleygrbraycrjfaweoeoj"
+],
+"dubeol": "ㅢ둏뀪묯걺ㅈ 떄떄ㅓ",
+"keys": "mleygRbRaycrjfaw EOEOj"
+},
+{
+"word": "Q몷juUㄷ쇕ｚᆩ",
+"key": "q몷juuㄷ쇕zᆩ",
+"candidates": [
+"q몷juuㄷ쇕zᆩ",
+"Q몷juUㄷ쇕ｚᆩ",
+"Q몷juUㄷ쇕ｚ",
+"ㅃ몷ㅓㅕㅕㄷ쇕zᆩ",
+"ㅂ몷ㅓㅕㅕㄷ쇕zᆩ",
+"qahfgjuuethoqzᆩ"
+],
+"dubeol": "ㅃ몷ㅓㅕㅕㄷ쇕ｚᆩ",
+"keys": "QahfgjuUethoqzᆩ"
+},
+{
+"word": "xF쒭",
+"key": "xf쒭",
+"candidates": [
+"xf쒭",
+"xF쒭",
+"xF",
+"ㅌㄹ쒭",
+"xftnpq"
+],
+"dubeol": "ㅌㄹ쒭",
+"keys": "xFTnpq"
+},
+{
+"word": "M롣KㅘDLLE",
+"key": "m롣kㅘdlle",
+"candidates": [
+"m롣kㅘdlle",
+"M롣KㅘDLLE",
+"M롣KㅘDLL",
+"ㅡ롣ㅏㅘ이ㅣㄸ",
+"ㅡ롣ㅏㅘ이ㅣㄷ",
+"mfhekhkdlle"
+],
+"dubeol": "ㅡ롣ㅏㅘ이ㅣㄸ",
+"keys": "MfheKhkDLLE"
+},
+{
+"word": "eᄌ쬒Sk1ᄒ",
+"key": "eᄌ쬒sk1ᄒ",
+"candidates": [
+"eᄌ쬒sk1ᄒ",
+"eᄌ쬒Sk1ᄒ",
+"eᄌ쬒Sk1",
+"ㄷᄌ쬒나1ᄒ",
+"ㄸᄌ쬒나1ᄒ",
+"eᄌwhlrsk1ᄒ"
+],
+"dubeol": "ㄷᄌ쬒나1ᄒ",
+"keys": "eᄌWhlRSk1ᄒ"
+},
+{
+"word": "ᆰTㅃｚv얧ㅕㅐQß",
+"key": "ᆰtㅃzv얧ㅕㅐqß",
+"candidates": [
+"ᆰtㅃzv얧ㅕㅐqß",
+"ᆰTㅃｚv얧ㅕㅐQß",
+"ᆰTㅃｚv얧ㅕㅐQ",
+"ᆰㅆㅃzㅍ얧ㅕㅐㅃß",
+"ᆰㅅㅃzㅍ얧ㅕㅐㅂß",
+"ᆰtqzvdofguoqß"
+],
+"dubeol": "ᆰㅆㅃｚㅍ얧ㅕㅐㅃß",
+"keys": "ᆰTQzvdOfguoQß"
+},
+{
+"word": "ᆼㄲß췬",
+"key": "ᆼㄲß췬",
+"candidates": [
+"ᆼㄲß췬",
+"ᆼㄲß",
+"ᆼrßcnls"
+],
+"dubeol": "ᆼㄲß췬",
+"keys": "ᆼRßcnls"
+},
+{
+"word": "ᆲᇀㅒ1",
+"key": "ᆲᇀㅒ1",
+"candidates": [
+"ᆲᇀㅒ1",
+"ᆲᇀㅒ",
+"ᆲᇀo1"
+],
+"dubeol": "ᆲᇀㅒ1",
+"keys": "ᆲᇀO1"
+},
+{
+"word": "ᄋ둏Nㅊㅒ-ᅡㅗᆯ",
+"key": "ᄋ둏nㅊㅒ-ᅡㅗᆯ",
+"candidates": [
+"ᄋ둏nㅊㅒ-ᅡㅗᆯ",
+"ᄋ둏Nㅊㅒ-ᅡㅗᆯ",
+"ᄋ둏Nㅊㅒ-ᅡㅗ",
+"ᄋ둏ㅜㅊㅒ-ᅡㅗᆯ",
+"ᄋeygnco-ᅡhᆯ"
+],
+"dubeol": "ᄋ둏ㅜㅊㅒ-ᅡㅗᆯ",
+"keys": "ᄋeygNcO-ᅡhᆯ"
+},
+{
+"word": "럆XᆾᅲCᆭᅥᅡI ",
+"key": "럆xᆾᅲcᆭᅥᅡi",
+"candidates": [
+"럆xᆾᅲcᆭᅥᅡi",
+"럆XᆾᅲCᆭᅥᅡI",
+"럆XᆾᅲCᆭᅥᅡ",
+"럆ㅌᆾᅲㅊᆭᅥᅡㅑ",
+"fiqtxᆾᅲcᆭᅥᅡi"
+],
+"dubeol": "럆ㅌᆾᅲㅊᆭᅥᅡㅑ ",
+"keys": "fiqtXᆾᅲCᆭᅥᅡI "
+},
+{
+"word": "nᅴgᅳㅖnㅑᅣX",
+"key": "nᅴgᅳㅖnㅑᅣx",
+"candidates": [
+"nᅴgᅳㅖnㅑᅣx",
+"nᅴgᅳㅖnㅑᅣX",
+"nᅴgᅳㅖnㅑᅣ",
+"ㅜᅴㅎᅳㅖㅜㅑᅣㅌ",
+"nᅴgᅳpniᅣx"
+],
+"dubeol": "ㅜᅴㅎᅳㅖㅜㅑᅣㅌ",
+"keys": "nᅴgᅳPniᅣX"
+},
+{
+"word": "y",
+"key": "y",
+"candidates": [
+"y",
+"ㅛ"
+],
+"dubeol": "ㅛ",
+"keys": "y"
+},
+{
+"word": "XYᆵ께jR",
+"key": "xyᆵ께jr",
+"candidates": [
+"xyᆵ께jr",
+"XYᆵ께jR",
+"XYᆵ께j",
+"툞께ㅓㄲ",
+"툞께ㅓㄱ",
+"xyᆵrpjr"
+],
+"dubeol": "툞께ㅓㄲ",
+"keys": "XYᆵRpjR"
+},
+{
+"word": " 꿰kvu",
+"key": "꿰kvu",
+"candidates": [
+"꿰kvu",
+"꿰kv",
+"꿰ㅏ펴",
+"rnpkvu"
+],
+"dubeol": " 꿰ㅏ펴",
+"keys": " Rnpkvu"
+},
+{
+"word": "1ᅲgl",
+"key": "1ᅲgl",
+"candidates": [
+"1ᅲgl",
+"1ᅲg",
+"1ᅲ히"
+],
+"dubeol": "1ᅲ히",
+"keys": "1ᅲgl"
+},
+{
+"word": "큮mbᆳDᆵ​",
+"key": "큮mbᆳdᆵ",
+"candidates": [
+"큮mbᆳdᆵ",
+"큮mbᆳDᆵ​",
+"큮mbᆳDᆵ",
+"큮ㅡㅠᆳㅇᆵ",
+"zmrmbᆳdᆵ"
+],
+"dubeol": "큮ㅡㅠᆳㅇᆵ​",
+"keys": "zmRmbᆳDᆵ"
+},
+{
+"word": "Wᇁ쀰G",
+"key": "wᇁ쀰g",
+"candidates": [
+"wᇁ쀰g",
+"Wᇁ쀰G",
+"Wᇁ쀰",
+"ㅉᇁ쀰ㅎ",
+"ㅈᇁ쀰ㅎ",
+"wᇁqnlag"
+],
+"dubeol": "ㅉᇁ쀰ㅎ",
+"keys": "WᇁQnlaG"
+},
+{
+"word": "ㅚjZL",
+"key": "ㅚjzl",
+"candidates": [
+"ㅚjzl",
+"ㅚjZL",
+"ㅚjZ",
+"ㅚㅓ키",
+"hljzl"
+],
+"dubeol": "ㅚㅓ키",
+"keys": "hljZL"
+},
+{
+"word": "V긼HaᅵIaㅈk",
+"key": "v긼haᅵiaㅈk",
+"candidates": [
+"v긼haᅵiaㅈk",
+"V긼HaᅵIaㅈk",
+"V긼HaᅵIaㅈ",
+"ㅍ긼ㅗㅁᅵㅑㅁㅈㅏ",
+"vrlfthaᅵiawk"
+],
+"dubeol": "ㅍ긼ㅗㅁᅵㅑㅁㅈㅏ",
+"keys": "VrlftHaᅵIawk"
+},
+{
+"word": "L",
+"key": "l",
+"candidates": [
+"l",
+"L",
+"ㅣ"
+],
+"dubeol": "ㅣ",
+"keys": "L"
+},
+{
+"word": "ᄆ큮H뺦걂뵎JyTM",
+"key": "ᄆ큮h뺦걂뵎jytm",
+"candidates": [
+"ᄆ큮h뺦걂뵎jytm",
+"ᄆ큮H뺦걂뵎JyTM",
+"ᄆ큮H뺦걂뵎JyT",
+"ᄆ큮ㅗ뺦걂뵎ㅓㅛ쓰",
+"ᄆ큮ㅗ뺦걂뵎ㅓㅛ스",
+"ᄆzmrhqifvrifaqhlsgjytm"
+],
+"dubeol": "ᄆ큮ㅗ뺦걂뵎ㅓㅛ쓰",
+"keys": "ᄆzmRHQifvrifaqhlsgJyTM"
+},
+{
+"word": "dLSQNᆹe턡",
+"key": "dlsqnᆹe턡",
+"candidates": [
+"dlsqnᆹe턡",
+"dLSQNᆹe턡",
+"dLSQNᆹe",
+"인뿞ㄷ턡",
+"인붒ㄸ턡",
+"dlsqnᆹexofx"
+],
+"dubeol": "인뿞ㄷ턡",
+"keys": "dLSQNᆹexOfx"
+},
+{
+"word": "곯ᄄsᄆBC",
+"key": "곯ᄄsᄆbc",
+"candidates": [
+"곯ᄄsᄆbc",
+"곯ᄄsᄆBC",
+"곯ᄄsᄆB",
+"곯ᄄㄴᄆㅠㅊ",
+"rhfgᄄsᄆbc"
+],
+"dubeol": "곯ᄄㄴᄆㅠㅊ",
+"keys": "rhfgᄄsᄆBC"
+},
+{
+"word": "뇭ㅀ 럵PJᅦH",
+"key": "뇭ㅀ럵pjᅦh",
+"candidates": [
+"뇭ㅀ럵pjᅦh",
+"뇭ㅀ 럵PJᅦH",
+"뇭ㅀ 럵PJᅦ",
+"뇭ㅀ럵ㅖㅓᅦㅗ",
+"뇭ㅀ럵ㅔㅓᅦㅗ",
+"syswfgfjfrpjᅦh"
+],
+"dubeol": "뇭ㅀ 럵ㅖㅓᅦㅗ",
+"keys": "syswfg fjfrPJᅦH"
+},
+{
+"word": "WMucKㅝᅫ뇭s",
+"key": "wmuckㅝᅫ뇭s",
+"candidates": [
+"wmuckㅝᅫ뇭s",
+"WMucKㅝᅫ뇭s",
+"WMucKㅝᅫ뇭",
+"쯔ㅕ차ㅝᅫ뇭ㄴ",
+"즈ㅕ차ㅝᅫ뇭ㄴ",
+"wmucknjᅫsysws"
+],
+"dubeol": "쯔ㅕ차ㅝᅫ뇭ㄴ",
+"keys": "WMucKnjᅫsysws"
+},
+{
+"word": "ㄱ",
+"key": "ㄱ",
+"candidates": [
+"ㄱ",
+"r"
+],
+"dubeol": "ㄱ",
+"keys": "r"
+},
+{
+"word": "턱tᆵ！Ａ",
+"key": "턱tᆵ!a",
+"candidates": [
+"턱tᆵ!a",
+"턱tᆵ！Ａ",
+"턱tᆵ！",
+"턱ㅅᆵ!a",
+"턱ㅆᆵ!a",
+"xjrtᆵ!a"
+],
+"dubeol": "턱ㅅᆵ！Ａ",
+"keys": "xjrtᆵ!A"
+},
+{
+"word": "Lmᅴ ᆭᅣᆿᇀㅇ",
+"key": "lmᅴᆭᅣᆿᇀㅇ",
+"candidates": [
+"lmᅴᆭᅣᆿᇀㅇ",
+"Lmᅴ ᆭᅣᆿᇀㅇ",
+"Lmᅴ ᆭᅣᆿᇀ",
+"ㅣㅡᅴᆭᅣᆿᇀㅇ",
+"lmᅴᆭᅣᆿᇀd"
+],
+"dubeol": "ㅣㅡᅴ ᆭᅣᆿᇀㅇ",
+"keys": "Lmᅴ ᆭᅣᆿᇀd"
+},
+{
+"word": "둏K뫹몷yJ",
+"key": "둏k뫹몷yj",
+"candidates": [
+"둏k뫹몷yj",
+"둏K뫹몷yJ",
+"둏K뫹몷y",
+"둏ㅏ뫹몷ㅛㅓ",
+"eygkahoxahfgyj"
+],
+"dubeol": "둏ㅏ뫹몷ㅛㅓ",
+"keys": "eygKahoxahfgyJ"
+},
+{
+"word": "ᆲcDᆵ",
+"key": "ᆲcdᆵ",
+"candidates": [
+"ᆲcdᆵ",
+"ᆲcDᆵ",
+"ᆲcD",
+"ᆲㅊㅇᆵ"
+],
+"dubeol": "ᆲㅊㅇᆵ",
+"keys": "ᆲcDᆵ"
+},
+{
+"word": "LㅄrQᆾᄒㄵ쯥",
+"key": "lㅄrqᆾᄒㄵ쯥",
+"candidates": [
+"lㅄrqᆾᄒㄵ쯥",
+"LㅄrQᆾᄒㄵ쯥",
+"LㅄrQᆾᄒㄵ",
+"ㅣㅄㄱㅃᆾᄒㄵ쯥",
+"ㅣㅄㄲㅂᆾᄒㄵ쯥",
+"lqtrqᆾᄒswwmq"
+],
+"dubeol": "ㅣㅄㄱㅃᆾᄒㄵ쯥",
+"keys": "LqtrQᆾᄒswWmq"
+},
+{
+"word": "ᆻbㄼㅡT",
+"key": "ᆻbㄼㅡt",
+"candidates": [
+"ᆻbㄼㅡt",
+"ᆻbㄼㅡT",
+"ᆻbㄼㅡ",
+"ᆻㅠㄼㅡㅆ",
+"ᆻㅠㄼㅡㅅ",
+"ᆻbfqmt"
+],
+"dubeol": "ᆻㅠㄼㅡㅆ",
+"keys": "ᆻbfqmT"
+},
+{
+"word": "OㅛvfI",
+"key": "oㅛvfi",
+"candidates": [
+"oㅛvfi",
+"OㅛvfI",
+"Oㅛvf",
+"ㅒㅛㅍ랴",
+"ㅐㅛㅍ랴",
+"oyvfi"
+],
+"dubeol": "ㅒㅛㅍ랴",
+"keys": "OyvfI"
+},
+{
+"word": "ᄐnᅲㅗㄼPAㄽ",
+"key": "ᄐnᅲㅗㄼpaㄽ",
+"candidates": [
+"ᄐnᅲㅗㄼpaㄽ",
+"ᄐnᅲㅗㄼPAㄽ",
+"ᄐnᅲㅗㄼPA",
+"ᄐㅜᅲㅗㄼㅖㅁㄽ",
+"ᄐㅜᅲㅗㄼㅔㅁㄽ",
+"ᄐnᅲhfqpaft"
+],
+"dubeol": "ᄐㅜᅲㅗㄼㅖㅁㄽ",
+"keys": "ᄐnᅲhfqPAft"
+},
+{
+"word": "ᄃZ",
+"key": "ᄃz",
+"candidates": [
+"ᄃz",
+"ᄃZ",
+"ᄃ",
+"ᄃㅋ"
+],
+"dubeol": "ᄃㅋ",
+"keys": "ᄃZ"
+},
+{
+"word": "낷퍹TᆸㅔO",
+"key": "낷퍹tᆸㅔo",
+"candidates": [
+"낷퍹tᆸㅔo",
+"낷퍹TᆸㅔO",
+"낷퍹Tᆸㅔ",
+"낷퍹ㅆᆸㅔㅒ",
+"낷퍹ㅅᆸㅔㅐ",
+"sortvoxtᆸpo"
+],
+"dubeol": "낷퍹ㅆᆸㅔㅒ",
+"keys": "sortvOxTᆸpO"
+},
+{
+"word": "퐛",
+"key": "퐛",
+"candidates": [
+"퐛",
+"vhkt"
+],
+"dubeol": "퐛",
+"keys": "vhkt"
+},
+{
+"word": "ㄴㅐᄉXLᆱᆩ",
+"key": "ㄴㅐᄉxlᆱᆩ",
+"candidates": [
+"ㄴㅐᄉxlᆱᆩ",
+"ㄴㅐᄉXLᆱᆩ",
+"ㄴㅐᄉXLᆱ",
+"ㄴㅐᄉ틺ᆩ",
+"soᄉxlᆱᆩ"
+],
+"dubeol": "ㄴㅐᄉ틺ᆩ",
+"keys": "soᄉXLᆱᆩ"
+},
+{
+"word": "ᆬ",
+"key": "ᆬ",
+"candidates": [
+"ᆬ"
+],
+"dubeol": "ᆬ",
+"keys": "ᆬ"
+},
+{
+"word": "J얈zdᅴᆪㅇ",
+"key": "j얈zdᅴᆪㅇ",
+"candidates": [
+"j얈zdᅴᆪㅇ",
+"J얈zdᅴᆪㅇ",
+"J얈zdᅴᆪ",
+"ㅓ얈ㅋㅇᅴᆪㅇ",
+"jdiftzdᅴᆪd"
+],
+"dubeol": "ㅓ얈ㅋㅇᅴᆪㅇ",
+"keys": "Jdiftzdᅴᆪd"
+},
+{
+"word": "ᆶ",
+"key": "ᆶ",
+"candidates": [
+"ᆶ"
+],
+"dubeol": "ᆶ",
+"keys": "ᆶ"
+},
+{
+"word": "P",
+"key": "p",
+"candidates": [
+"p",
+"P",
+"ㅖ",
+"ㅔ"
+],
+"dubeol": "ㅖ",
+"keys": "P"
+},
+{
+"word": "ᅯᆮㄺC",
+"key": "ᅯᆮㄺc",
+"candidates": [
+"ᅯᆮㄺc",
+"ᅯᆮㄺC",
+"ᅯᆮㄺ",
+"ᅯᆮㄺㅊ",
+"ᅯᆮfrc"
+],
+"dubeol": "ᅯᆮㄺㅊ",
+"keys": "ᅯᆮfrC"
+},
+{
+"word": "둏ᆽVLᆺ！ᆾhㅝ",
+"key": "둏ᆽvlᆺ!ᆾhㅝ",
+"candidates": [
+"둏ᆽvlᆺ!ᆾhㅝ",
+"둏ᆽVLᆺ！ᆾhㅝ",
+"둏ᆽVLᆺ！ᆾh",
+"둏ᆽ핏!ᆾㅗㅝ",
+"eygᆽvlᆺ!ᆾhnj"
+],
+"dubeol": "둏ᆽ핏！ᆾㅗㅝ",
+"keys": "eygᆽVLᆺ!ᆾhnj"
+},
+{
+"word": "ㅐᅯ",
+"key": "ㅐᅯ",
+"candidates": [
+"ㅐᅯ",
+"ㅐ",
+"oᅯ"
+],
+"dubeol": "ㅐᅯ",
+"keys": "oᅯ"
+},
+{
+"word": "ㅖbㅚㅉㄿHI",
+"key": "ㅖbㅚㅉㄿhi",
+"candidates": [
+"ㅖbㅚㅉㄿhi",
+"ㅖbㅚㅉㄿHI",
+"ㅖbㅚㅉㄿH",
+"ㅖㅠㅚㅉㄿㅗㅑ",
+"pbhlwfvhi"
+],
+"dubeol": "ㅖㅠㅚㅉㄿㅗㅑ",
+"keys": "PbhlWfvHI"
+},
+{
+"word": "ᄃᄁ ㅘ퐛t뫹",
+"key": "ᄃᄁㅘ퐛t뫹",
+"candidates": [
+"ᄃᄁㅘ퐛t뫹",
+"ᄃᄁ ㅘ퐛t뫹",
+"ᄃᄁ ㅘ퐛t",
+"ᄃᄁㅘ퐛ㅅ뫹",
+"ᄃᄁㅘ퐛ㅆ뫹",
+"ᄃᄁhkvhkttahox"
+],
+"dubeol": "ᄃᄁ ㅘ퐛ㅅ뫹",
+"keys": "ᄃᄁ hkvhkttahox"
+},
+{
+"word": "Efn",
+"key": "efn",
+"candidates": [
+"efn",
+"Efn",
+"Ef",
+"ㄸ루",
+"ㄷ루"
+],
+"dubeol": "ㄸ루",
+"keys": "Efn"
+},
+{
+"word": "뀪ᆰᄃwㅕ걺ㅋㅌ",
+"key": "뀪ᆰᄃwㅕ걺ㅋㅌ",
+"candidates": [
+"뀪ᆰᄃwㅕ걺ㅋㅌ",
+"뀪ᆰᄃwㅕ걺ㅋ",
+"뀪ᆰᄃㅈㅕ걺ㅋㅌ",
+"뀪ᆰᄃㅉㅕ걺ㅋㅌ",
+"rbrᆰᄃwurjfazx"
+],
+"dubeol": "뀪ᆰᄃㅈㅕ걺ㅋㅌ",
+"keys": "RbRᆰᄃwurjfazx"
+},
+{
+"word": "IukFh",
+"key": "iukfh",
+"candidates": [
+"iukfh",
+"IukFh",
+"IukF",
+"ㅑㅕㅏ로"
+],
+"dubeol": "ㅑㅕㅏ로",
+"keys": "IukFh"
+},
+{
+"word": "ibᇀj걎sᅮJ",
+"key": "ibᇀj걎sᅮj",
+"candidates": [
+"ibᇀj걎sᅮj",
+"ibᇀj걎sᅮJ",
+"ibᇀj걎sᅮ",
+"ㅑㅠᇀㅓ걎ㄴᅮㅓ",
+"ibᇀjriwsᅮj"
+],
+"dubeol": "ㅑㅠᇀㅓ걎ㄴᅮㅓ",
+"keys": "ibᇀjriwsᅮJ"
+},
+{
+"word": "떄Aㄴㅔ퇎ｚㅛᆸᆳᇂ",
+"key": "떄aㄴㅔ퇎zㅛᆸᆳᇂ",
+"candidates": [
+"떄aㄴㅔ퇎zㅛᆸᆳᇂ",
+"떄Aㄴㅔ퇎ｚㅛᆸᆳᇂ",
+"떄Aㄴㅔ퇎ｚㅛᆸᆳ",
+"떄ㅁㄴㅔ퇎zㅛᆸᆳᇂ",
+"eoaspxhkqtzyᆸᆳᇂ"
+],
+"dubeol": "떄ㅁㄴㅔ퇎ｚㅛᆸᆳᇂ",
+"keys": "EOAspxhkqtzyᆸᆳᇂ"
+},
+{
+"word": "ᆳᄊKS",
+"key": "ᆳᄊks",
+"candidates": [
+"ᆳᄊks",
+"ᆳᄊKS",
+"ᆳᄊK",
+"ᆳᄊㅏㄴ"
+],
+"dubeol": "ᆳᄊㅏㄴ",
+"keys": "ᆳᄊKS"
+},
+{
+"word": "aㄷ",
+"key": "aㄷ",
+"candidates": [
+"aㄷ",
+"a",
+"ㅁㄷ",
+"ae"
+],
+"dubeol": "ㅁㄷ",
+"keys": "ae"
+},
+{
+"word": "1ᆷᆺᆮmㅗㅎcSㅎ",
+"key": "1ᆷᆺᆮmㅗㅎcsㅎ",
+"candidates": [
+"1ᆷᆺᆮmㅗㅎcsㅎ",
+"1ᆷᆺᆮmㅗㅎcSㅎ",
+"1ᆷᆺᆮmㅗㅎcS",
+"1ᆷᆺᆮㅡㅗㅎㅊㄴㅎ",
+"1ᆷᆺᆮmhgcsg"
+],
+"dubeol": "1ᆷᆺᆮㅡㅗㅎㅊㄴㅎ",
+"keys": "1ᆷᆺᆮmhgcSg"
+},
+{
+"word": "sx텃ᄋ",
+"key": "sx텃ᄋ",
+"candidates": [
+"sx텃ᄋ",
+"sx텃",
+"ㄴㅌ텃ᄋ",
+"sxxjtᄋ"
+],
+"dubeol": "ㄴㅌ텃ᄋ",
+"keys": "sxxjtᄋ"
+},
+{
+"word": "DGㅀEᆯᆫㅟa",
+"key": "dgㅀeᆯᆫㅟa",
+"candidates": [
+"dgㅀeᆯᆫㅟa",
+"DGㅀEᆯᆫㅟa",
+"DGㅀEᆯᆫㅟ",
+"ㅇㅎㅀㄸᆯᆫㅟㅁ",
+"ㅇㅎㅀㄷᆯᆫㅟㅁ",
+"dgfgeᆯᆫnla"
+],
+"dubeol": "ㅇㅎㅀㄸᆯᆫㅟㅁ",
+"keys": "DGfgEᆯᆫnla"
+},
+{
+"word": "AᅴO끂꿭턱PDkㅖ",
+"key": "aᅴo끂꿭턱pdkㅖ",
+"candidates": [
+"aᅴo끂꿭턱pdkㅖ",
+"AᅴO끂꿭턱PDkㅖ",
+"AᅴO끂꿭턱PDk",
+"ㅁᅴㅒ끂꿭턱ㅖ아ㅖ",
+"ㅁᅴㅐ끂꿭턱ㅔ아ㅖ",
+"aᅴorbvrnjxxjrpdkp"
+],
+"dubeol": "ㅁᅴㅒ끂꿭턱ㅖ아ㅖ",
+"keys": "AᅴORbvRnjxxjrPDkP"
+},
+{
+"word": "D둏ㅁ",
+"key": "d둏ㅁ",
+"candidates": [
+"d둏ㅁ",
+"D둏ㅁ",
+"D둏",
+"ㅇ둏ㅁ",
+"deyga"
+],
+"dubeol": "ㅇ둏ㅁ",
+"keys": "Deyga"
+},
+{
+"word": "ㄲ볘떄VjJᇂᆪ",
+"key": "ㄲ볘떄vjjᇂᆪ",
+"candidates": [
+"ㄲ볘떄vjjᇂᆪ",
+"ㄲ볘떄VjJᇂᆪ",
+"ㄲ볘떄VjJᇂ",
+"ㄲ볘떄퍼ㅓᇂᆪ",
+"rqpeovjjᇂᆪ"
+],
+"dubeol": "ㄲ볘떄퍼ㅓᇂᆪ",
+"keys": "RqPEOVjJᇂᆪ"
+},
+{
+"word": "ㅅWMxFㅏoK",
+"key": "ㅅwmxfㅏok",
+"candidates": [
+"ㅅwmxfㅏok",
+"ㅅWMxFㅏoK",
+"ㅅWMxFㅏo",
+"ㅅ쯭ㄹㅏㅐㅏ",
+"ㅅ즡ㄹㅏㅒㅏ",
+"twmxfkok"
+],
+"dubeol": "ㅅ쯭ㄹㅏㅐㅏ",
+"keys": "tWMxFkoK"
+},
+{
+"word": "JᅩCjᆹᆿEᆽ",
+"key": "jᅩcjᆹᆿeᆽ",
+"candidates": [
+"jᅩcjᆹᆿeᆽ",
+"JᅩCjᆹᆿEᆽ",
+"JᅩCjᆹᆿE",
+"ㅓᅩ첪ᆿㄸᆽ",
+"ㅓᅩ첪ᆿㄷᆽ"
+],
+"dubeol": "ㅓᅩ첪ᆿㄸᆽ",
+"keys": "JᅩCjᆹᆿEᆽ"
+},
+{
+"word": "롣",
+"key": "롣",
+"candidates": [
+"롣",
+"fhe"
+],
+"dubeol": "롣",
+"keys": "fhe"
+},
+{
+"word": "ㅢhㅂㅆ　c",
+"key": "ㅢhㅂㅆc",
+"candidates": [
+"ㅢhㅂㅆc",
+"ㅢhㅂㅆ　c",
+"ㅢhㅂㅆ",
+"ㅢㅗㅂㅆㅊ",
+"mlhqtc"
+],
+"dubeol": "ㅢㅗㅂㅆ　ㅊ",
+"keys": "mlhqT　c"
+},
+{
+"word": "걺V﻿dㄾ챠",
+"key": "걺vdㄾ챠",
+"candidates": [
+"걺vdㄾ챠",
+"걺V﻿dㄾ챠",
+"걺V﻿dㄾᄎ",
+"걺ㅍㅇㄾ챠",
+"rjfavdfxci"
+],
+"dubeol": "걺ㅍ﻿ㅇㄾ챠",
+"keys": "rjfaVdfxci"
+},
+{
+"word": "ᅵ",
+"key": "ᅵ",
+"candidates": [
+"ᅵ"
+],
+"dubeol": "ᅵ",
+"keys": "ᅵ"
+},
+{
+"word": "ㅃIkU끂xdZ",
+"key": "ㅃiku끂xdz",
+"candidates": [
+"ㅃiku끂xdz",
+"ㅃIkU끂xdZ",
+"ㅃIkU끂xd",
+"ㅃㅑㅏㅕ끂ㅌㅇㅋ",
+"qikurbvxdz"
+],
+"dubeol": "ㅃㅑㅏㅕ끂ㅌㅇㅋ",
+"keys": "QIkURbvxdZ"
+},
+{
+"word": "걎QΣㄻ",
+"key": "걎qΣㄻ",
+"candidates": [
+"걎qΣㄻ",
+"걎QΣㄻ",
+"걎QΣ",
+"걎ㅃΣㄻ",
+"걎ㅂΣㄻ",
+"riwqΣfa"
+],
+"dubeol": "걎ㅃΣㄻ",
+"keys": "riwQΣfa"
+},
+{
+"word": "ㅛ",
+"key": "ㅛ",
+"candidates": [
+"ㅛ",
+"y"
+],
+"dubeol": "ㅛ",
+"keys": "y"
+},
+{
+"word": "ㅟᆲᄎᄏㅁnᆾㅎ뫹",
+"key": "ㅟᆲᄎᄏㅁnᆾㅎ뫹",
+"candidates": [
+"ㅟᆲᄎᄏㅁnᆾㅎ뫹",
+"ㅟᆲᄎᄏㅁnᆾㅎ",
+"ㅟᆲᄎᄏㅁㅜᆾㅎ뫹",
+"nlᆲᄎᄏanᆾgahox"
+],
+"dubeol": "ㅟᆲᄎᄏㅁㅜᆾㅎ뫹",
+"keys": "nlᆲᄎᄏanᆾgahox"
+},
+{
+"word": "uㅐd귑ᅵΣᄌ",
+"key": "uㅐd귑ᅵΣᄌ",
+"candidates": [
+"uㅐd귑ᅵΣᄌ",
+"uㅐd귑ᅵΣ",
+"ㅕㅐㅇ귑ᅵΣᄌ",
+"uodrnlqᅵΣᄌ"
+],
+"dubeol": "ㅕㅐㅇ귑ᅵΣᄌ",
+"keys": "uodrnlqᅵΣᄌ"
+},
+{
+"word": "ᄁuaCᅪ 퇎v",
+"key": "ᄁuacᅪ퇎v",
+"candidates": [
+"ᄁuacᅪ퇎v",
+"ᄁuaCᅪ 퇎v",
+"ᄁuaCᅪ 퇎",
+"ᄁㅕㅁㅊᅪ퇎ㅍ",
+"ᄁuacᅪxhkqtv"
+],
+"dubeol": "ᄁㅕㅁㅊᅪ 퇎ㅍ",
+"keys": "ᄁuaCᅪ xhkqtv"
+},
+{
+"word": "Q퇎aㄶYᆹC럆욆",
+"key": "q퇎aㄶyᆹc럆욆",
+"candidates": [
+"q퇎aㄶyᆹc럆욆",
+"Q퇎aㄶYᆹC럆욆",
+"Q퇎aㄶYᆹC럆",
+"ㅃ퇎ㅁㄶㅛᆹㅊ럆욆",
+"ㅂ퇎ㅁㄶㅛᆹㅊ럆욆",
+"qxhkqtasgyᆹcfiqtdhlfv"
+],
+"dubeol": "ㅃ퇎ㅁㄶㅛᆹㅊ럆욆",
+"keys": "QxhkqtasgYᆹCfiqtdhlfv"
+},
+{
+"word": "ᅢㅏGㅊᆮ",
+"key": "ᅢㅏgㅊᆮ",
+"candidates": [
+"ᅢㅏgㅊᆮ",
+"ᅢㅏGㅊᆮ",
+"ᅢㅏGㅊ",
+"ᅢㅏㅎㅊᆮ",
+"ᅢkgcᆮ"
+],
+"dubeol": "ᅢㅏㅎㅊᆮ",
+"keys": "ᅢkGcᆮ"
+},
+{
+"word": "q c욆Dᆪㄻ",
+"key": "qc욆dᆪㄻ",
+"candidates": [
+"qc욆dᆪㄻ",
+"q c욆Dᆪㄻ",
+"q c욆Dᆪ",
+"ㅂㅊ욆ㅇᆪㄻ",
+"ㅃㅊ욆ㅇᆪㄻ",
+"qcdhlfvdᆪfa"
+],
+"dubeol": "ㅂ ㅊ욆ㅇᆪㄻ",
+"keys": "q cdhlfvDᆪfa"
+},
+{
+"word": "Q 윭ᅣᆿᆻo뫥W",
+"key": "q윭ᅣᆿᆻo뫥w",
+"candidates": [
+"q윭ᅣᆿᆻo뫥w",
+"Q 윭ᅣᆿᆻo뫥W",
+"Q 윭ᅣᆿᆻo뫥",
+"ㅃ윭ᅣᆿᆻㅐ뫥ㅉ",
+"ㅂ윭ᅣᆿᆻㅒ뫥ㅈ",
+"qdbfxᅣᆿᆻoahosww"
+],
+"dubeol": "ㅃ 윭ᅣᆿᆻㅐ뫥ㅉ",
+"keys": "Q dbfxᅣᆿᆻoahoswW"
+},
+{
+"word": "di떙RZHㄻo",
+"key": "di떙rzhㄻo",
+"candidates": [
+"di떙rzhㄻo",
+"di떙RZHㄻo",
+"di떙RZHㄻ",
+"야떙ㄲ코ㄻㅐ",
+"야떙ㄱ코ㄻㅒ",
+"dieodrzhfao"
+],
+"dubeol": "야떙ㄲ코ㄻㅐ",
+"keys": "diEOdRZHfao"
+},
+{
+"word": "ㅘGΣ떄！ㅣShᄌF",
+"key": "ㅘgΣ떄!ㅣshᄌf",
+"candidates": [
+"ㅘgΣ떄!ㅣshᄌf",
+"ㅘGΣ떄！ㅣShᄌF",
+"ㅘGΣ떄！ㅣShᄌ",
+"ㅘㅎΣ떄!ㅣ노ᄌㄹ",
+"hkgΣeo!lshᄌf"
+],
+"dubeol": "ㅘㅎΣ떄！ㅣ노ᄌㄹ",
+"keys": "hkGΣEO!lShᄌF"
+},
+{
+"word": "ᆪMFAtNfㄸ",
+"key": "ᆪmfatnfㄸ",
+"candidates": [
+"ᆪmfatnfㄸ",
+"ᆪMFAtNfㄸ",
+"ᆪMFAtNf",
+"ᆪㅡㄹㅁ술ㄸ",
+"ᆪㅡㄹㅁ쑬ㄸ",
+"ᆪmfatnfe"
+],
+"dubeol": "ᆪㅡㄹㅁ술ㄸ",
+"keys": "ᆪMFAtNfE"
+},
+{
+"word": "IgCㄳㅝgᆴ",
+"key": "igcㄳㅝgᆴ",
+"candidates": [
+"igcㄳㅝgᆴ",
+"IgCㄳㅝgᆴ",
+"IgCㄳㅝg",
+"ㅑㅎㅊㄳㅝㅎᆴ",
+"igcrtnjgᆴ"
+],
+"dubeol": "ㅑㅎㅊㄳㅝㅎᆴ",
+"keys": "IgCrtnjgᆴ"
+},
+{
+"word": "Y",
+"key": "y",
+"candidates": [
+"y",
+"Y",
+"ㅛ"
+],
+"dubeol": "ㅛ",
+"keys": "Y"
+},
+{
+"word": "ᄍE웪iㅄ꽸",
+"key": "ᄍe웪iㅄ꽸",
+"candidates": [
+"ᄍe웪iㅄ꽸",
+"ᄍE웪iㅄ꽸",
+"ᄍE웪iㅄ",
+"ᄍㄸ웪ㅑㅄ꽸",
+"ᄍㄷ웪ㅑㅄ꽸",
+"ᄍednpriqtrhot"
+],
+"dubeol": "ᄍㄸ웪ㅑㅄ꽸",
+"keys": "ᄍEdnpRiqtRhoT"
+},
+{
+"word": "ᆾkᆸㅋ！aᄐㅠXᄁ",
+"key": "ᆾkᆸㅋ!aᄐㅠxᄁ",
+"candidates": [
+"ᆾkᆸㅋ!aᄐㅠxᄁ",
+"ᆾkᆸㅋ！aᄐㅠXᄁ",
+"ᆾkᆸㅋ！aᄐㅠX",
+"ᆾㅏᆸㅋ!ㅁᄐㅠㅌᄁ",
+"ᆾkᆸz!aᄐbxᄁ"
+],
+"dubeol": "ᆾㅏᆸㅋ！ㅁᄐㅠㅌᄁ",
+"keys": "ᆾkᆸz!aᄐbXᄁ"
+},
+{
+"word": "ㄲqᅯDᄆ",
+"key": "ㄲqᅯdᄆ",
+"candidates": [
+"ㄲqᅯdᄆ",
+"ㄲqᅯDᄆ",
+"ㄲqᅯD",
+"ㄲㅂᅯㅇᄆ",
+"ㄲㅃᅯㅇᄆ",
+"rqᅯdᄆ"
+],
+"dubeol": "ㄲㅂᅯㅇᄆ",
+"keys": "RqᅯDᄆ"
+},
+{
+"word": "걺OH깄Rㅅ",
+"key": "걺oh깄rㅅ",
+"candidates": [
+"걺oh깄rㅅ",
+"걺OH깄Rㅅ",
+"걺OH깄R",
+"걺ㅒㅗ깄ㄲㅅ",
+"걺ㅐㅗ깄ㄱㅅ",
+"rjfaohrltrt"
+],
+"dubeol": "걺ㅒㅗ깄ㄲㅅ",
+"keys": "rjfaOHrlTRt"
+},
+{
+"word": "é",
+"key": "é",
+"candidates": [
+"é"
+],
+"dubeol": "é",
+"keys": "é"
+},
+{
+"word": "ᅧㄽ뇭Pㅝm",
+"key": "ᅧㄽ뇭pㅝm",
+"candidates": [
+"ᅧㄽ뇭pㅝm",
+"ᅧㄽ뇭Pㅝm",
+"ᅧㄽ뇭Pㅝ",
+"ᅧㄽ뇭ㅖㅝㅡ",
+"ᅧㄽ뇭ㅔㅝㅡ",
+"ᅧftsyswpnjm"
+],
+"dubeol": "ᅧㄽ뇭ㅖㅝㅡ",
+"keys": "ᅧftsyswPnjm"
+},
+{
+"word": "qᆻᄏㅓㅕ긿ㄾ꿭R",
+"key": "qᆻᄏㅓㅕ긿ㄾ꿭r",
+"candidates": [
+"qᆻᄏㅓㅕ긿ㄾ꿭r",
+"qᆻᄏㅓㅕ긿ㄾ꿭R",
+"qᆻᄏㅓㅕ긿ㄾ꿭",
+"ㅂᆻᄏㅓㅕ긿ㄾ꿭ㄲ",
+"ㅃᆻᄏㅓㅕ긿ㄾ꿭ㄱ",
+"qᆻᄏjurlfgfxrnjxr"
+],
+"dubeol": "ㅂᆻᄏㅓㅕ긿ㄾ꿭ㄲ",
+"keys": "qᆻᄏjurlfgfxRnjxR"
+},
+{
+"word": "YㅖVVk",
+"key": "yㅖvvk",
+"candidates": [
+"yㅖvvk",
+"YㅖVVk",
+"YㅖVV",
+"ㅛㅖㅍ파",
+"ypvvk"
+],
+"dubeol": "ㅛㅖㅍ파",
+"keys": "YPVVk"
+},
+{
+"word": "ᆫᆪD",
+"key": "ᆫᆪd",
+"candidates": [
+"ᆫᆪd",
+"ᆫᆪD",
+"ᆫᆪ",
+"ᆫᆪㅇ"
+],
+"dubeol": "ᆫᆪㅇ",
+"keys": "ᆫᆪD"
+},
+{
+"word": "ㄵq쮲뺦",
+"key": "ㄵq쮲뺦",
+"candidates": [
+"ㄵq쮲뺦",
+"ㄵq쮲",
+"ㄵㅂ쮲뺦",
+"ㄵㅃ쮲뺦",
+"swqwnlwqifv"
+],
+"dubeol": "ㄵㅂ쮲뺦",
+"keys": "swqWnlwQifv"
+},
+{
+"word": "ㅁeᆸP­y",
+"key": "ㅁeᆸpy",
+"candidates": [
+"ㅁeᆸpy",
+"ㅁeᆸP­y",
+"ㅁeᆸP­",
+"ㅁㄷᆸㅖㅛ",
+"ㅁㄸᆸㅔㅛ",
+"aeᆸpy"
+],
+"dubeol": "ㅁㄷᆸㅖ­ㅛ",
+"keys": "aeᆸPy"
+},
+{
+"word": "j",
+"key": "j",
+"candidates": [
+"j",
+"ㅓ"
+],
+"dubeol": "ㅓ",
+"keys": "j"
+},
+{
+"word": "ㄺQ​jᅣpoeᆵᅣ",
+"key": "ㄺqjᅣpoeᆵᅣ",
+"candidates": [
+"ㄺqjᅣpoeᆵᅣ",
+"ㄺQ​jᅣpoeᆵᅣ",
+"ㄺQ​jᅣpoeᆵ",
+"ㄺㅃㅓᅣㅔㅐㄷᆵᅣ",
+"ㄺㅂㅓᅣㅖㅒㄸᆵᅣ",
+"frqjᅣpoeᆵᅣ"
+],
+"dubeol": "ㄺㅃ​ㅓᅣㅔㅐㄷᆵᅣ",
+"keys": "frQjᅣpoeᆵᅣ"
+},
+{
+"word": "큮ㅐ",
+"key": "큮ㅐ",
+"candidates": [
+"큮ㅐ",
+"큮",
+"zmro"
+],
+"dubeol": "큮ㅐ",
+"keys": "zmRo"
+},
+{
+"word": "V얈ᅨ뉥ᆵ쬒쬒턱eㅊ",
+"key": "v얈ᅨ뉥ᆵ쬒쬒턱eㅊ",
+"candidates": [
+"v얈ᅨ뉥ᆵ쬒쬒턱eㅊ",
+"V얈ᅨ뉥ᆵ쬒쬒턱eㅊ",
+"V얈ᅨ뉥ᆵ쬒쬒턱e",
+"ㅍ얈ᅨ뉥ᆵ쬒쬒턱ㄷㅊ",
+"ㅍ얈ᅨ뉥ᆵ쬒쬒턱ㄸㅊ",
+"vdiftᅨsnlfxᆵwhlrwhlrxjrec"
+],
+"dubeol": "ㅍ얈ᅨ뉥ᆵ쬒쬒턱ㄷㅊ",
+"keys": "VdiftᅨsnlfxᆵWhlRWhlRxjrec"
+},
+{
+"word": "붧Wᄂd",
+"key": "붧wᄂd",
+"candidates": [
+"붧wᄂd",
+"붧Wᄂd",
+"붧Wᄂ",
+"붧ㅉᄂㅇ",
+"붧ㅈᄂㅇ",
+"qnjfqwᄂd"
+],
+"dubeol": "붧ㅉᄂㅇ",
+"keys": "qnjfqWᄂd"
+},
+{
+"word": "HI낷ㅃ 퍹a귑뇭",
+"key": "hi낷ㅃ퍹a귑뇭",
+"candidates": [
+"hi낷ㅃ퍹a귑뇭",
+"HI낷ㅃ 퍹a귑뇭",
+"HI낷ㅃ 퍹a귑",
+"ㅗㅑ낷ㅃ퍹ㅁ귑뇭",
+"hisortqvoxarnlqsysw"
+],
+"dubeol": "ㅗㅑ낷ㅃ 퍹ㅁ귑뇭",
+"keys": "HIsortQ vOxarnlqsysw"
+},
+{
+"word": "gA",
+"key": "ga",
+"candidates": [
+"ga",
+"gA",
+"g",
+"ㅎㅁ"
+],
+"dubeol": "ㅎㅁ",
+"keys": "gA"
+},
+{
+"word": "텃eᅴv뫥둏ONᅣI",
+"key": "텃eᅴv뫥둏onᅣi",
+"candidates": [
+"텃eᅴv뫥둏onᅣi",
+"텃eᅴv뫥둏ONᅣI",
+"텃eᅴv뫥둏ONᅣ",
+"텃ㄷᅴㅍ뫥둏ㅒㅜᅣㅑ",
+"텃ㄸᅴㅍ뫥둏ㅐㅜᅣㅑ",
+"xjteᅴvahosweygonᅣi"
+],
+"dubeol": "텃ㄷᅴㅍ뫥둏ㅒㅜᅣㅑ",
+"keys": "xjteᅴvahosweygONᅣI"
+},
+{
+"word": "Lᅢm롣D츔y",
+"key": "lᅢm롣d츔y",
+"candidates": [
+"lᅢm롣d츔y",
+"Lᅢm롣D츔y",
+"Lᅢm롣D츔",
+"ㅣᅢㅡ롣ㅇ츔ㅛ",
+"lᅢmfhedcbay"
+],
+"dubeol": "ㅣᅢㅡ롣ㅇ츔ㅛ",
+"keys": "LᅢmfheDcbay"
+},
+{
+"word": "ㄿ",
+"key": "ㄿ",
+"candidates": [
+"ㄿ",
+"fv"
+],
+"dubeol": "ㄿ",
+"keys": "fv"
+},
+{
+"word": "ᆾEWㄷ뵎ᆭㅢ",
+"key": "ᆾewㄷ뵎ᆭㅢ",
+"candidates": [
+"ᆾewㄷ뵎ᆭㅢ",
+"ᆾEWㄷ뵎ᆭㅢ",
+"ᆾEWㄷ뵎ᆭ",
+"ᆾㄸㅉㄷ뵎ᆭㅢ",
+"ᆾㄷㅈㄷ뵎ᆭㅢ",
+"ᆾeweqhlsgᆭml"
+],
+"dubeol": "ᆾㄸㅉㄷ뵎ᆭㅢ",
+"keys": "ᆾEWeqhlsgᆭml"
+},
+{
+"word": "ᅯ",
+"key": "ᅯ",
+"candidates": [
+"ᅯ"
+],
+"dubeol": "ᅯ",
+"keys": "ᅯ"
+},
+{
+"word": "ᆪ",
+"key": "ᆪ",
+"candidates": [
+"ᆪ"
+],
+"dubeol": "ᆪ",
+"keys": "ᆪ"
+},
+{
+"word": "ᆩBᄅ귑Y꿭ᄇZ",
+"key": "ᆩbᄅ귑y꿭ᄇz",
+"candidates": [
+"ᆩbᄅ귑y꿭ᄇz",
+"ᆩBᄅ귑Y꿭ᄇZ",
+"ᆩBᄅ귑Y꿭ᄇ",
+"ᆩㅠᄅ귑ㅛ꿭ᄇㅋ",
+"ᆩbᄅrnlqyrnjxᄇz"
+],
+"dubeol": "ᆩㅠᄅ귑ㅛ꿭ᄇㅋ",
+"keys": "ᆩBᄅrnlqYRnjxᄇZ"
+},
+{
+"word": "꿰cᅯ",
+"key": "꿰cᅯ",
+"candidates": [
+"꿰cᅯ",
+"꿰c",
+"꿰ㅊᅯ",
+"rnpcᅯ"
+],
+"dubeol": "꿰ㅊᅯ",
+"keys": "Rnpcᅯ"
+},
+{
+"word": "ᄊㅊljéᅫᅢㄽFt",
+"key": "ᄊㅊljéᅫᅢㄽft",
+"candidates": [
+"ᄊㅊljéᅫᅢㄽft",
+"ᄊㅊljéᅫᅢㄽFt",
+"ᄊㅊljéᅫᅢㄽF",
+"ᄊㅊㅣㅓéᅫᅢㄽㄹㅅ",
+"ᄊㅊㅣㅓéᅫᅢㄽㄹㅆ",
+"ᄊcljéᅫᅢftft"
+],
+"dubeol": "ᄊㅊㅣㅓéᅫᅢㄽㄹㅅ",
+"keys": "ᄊcljéᅫᅢftFt"
+},
+{
+"word": "O",
+"key": "o",
+"candidates": [
+"o",
+"O",
+"ㅒ",
+"ㅐ"
+],
+"dubeol": "ㅒ",
+"keys": "O"
+},
+{
+"word": "귁둏ㅐ낷Xk으",
+"key": "귁둏ㅐ낷xk으",
+"candidates": [
+"귁둏ㅐ낷xk으",
+"귁둏ㅐ낷Xk으",
+"귁둏ㅐ낷Xkᄋ",
+"귁둏ㅐ낷타으",
+"rnlreygosortxkdm"
+],
+"dubeol": "귁둏ㅐ낷타으",
+"keys": "rnlreygosortXkdm"
+},
+{
+"word": "　ᅵWㄳk웪FF걂f",
+"key": "ᅵwㄳk웪ff걂f",
+"candidates": [
+"ᅵwㄳk웪ff걂f",
+"ᅵWㄳk웪FF걂f",
+"ᅵWㄳk웪FF걂",
+"ᅵㅉㄳㅏ웪ㄹㄹ걂ㄹ",
+"ᅵㅈㄳㅏ웪ㄹㄹ걂ㄹ",
+"ᅵwrtkdnprffrifaf"
+],
+"dubeol": "　ᅵㅉㄳㅏ웪ㄹㄹ걂ㄹ",
+"keys": "　ᅵWrtkdnpRFFrifaf"
+},
+{
+"word": "rㄷh꿭쬒",
+"key": "rㄷh꿭쬒",
+"candidates": [
+"rㄷh꿭쬒",
+"rㄷh꿭",
+"ㄱㄷㅗ꿭쬒",
+"ㄲㄷㅗ꿭쬒",
+"rehrnjxwhlr"
+],
+"dubeol": "ㄱㄷㅗ꿭쬒",
+"keys": "rehRnjxWhlR"
+},
+{
+"word": "뺦ㄹI쇕ᆷㅐㅓㄱᆯ",
+"key": "뺦ㄹi쇕ᆷㅐㅓㄱᆯ",
+"candidates": [
+"뺦ㄹi쇕ᆷㅐㅓㄱᆯ",
+"뺦ㄹI쇕ᆷㅐㅓㄱᆯ",
+"뺦ㄹI쇕ᆷㅐㅓㄱ",
+"뺦ㄹㅑ쇕ᆷㅐㅓㄱᆯ",
+"qifvfithoqᆷojrᆯ"
+],
+"dubeol": "뺦ㄹㅑ쇕ᆷㅐㅓㄱᆯ",
+"keys": "QifvfIthoqᆷojrᆯ"
+},
+{
+"word": "ᄐ",
+"key": "ᄐ",
+"candidates": [
+"ᄐ"
+],
+"dubeol": "ᄐ",
+"keys": "ᄐ"
+},
+{
+"word": "ᄈC곯kJ😊h",
+"key": "ᄈc곯kj😊h",
+"candidates": [
+"ᄈc곯kj😊h",
+"ᄈC곯kJ😊h",
+"ᄈC곯kJ😊",
+"ᄈㅊ곯ㅏㅓ😊ㅗ",
+"ᄈcrhfgkj😊h"
+],
+"dubeol": "ᄈㅊ곯ㅏㅓ😊ㅗ",
+"keys": "ᄈCrhfgkJ😊h"
+},
+{
+"word": "j",
+"key": "j",
+"candidates": [
+"j",
+"ㅓ"
+],
+"dubeol": "ㅓ",
+"keys": "j"
+},
+{
+"word": "QwᅰQ럆TnB﻿b",
+"key": "qwᅰq럆tnbb",
+"candidates": [
+"qwᅰq럆tnbb",
+"QwᅰQ럆TnB﻿b",
+"QwᅰQ럆TnB﻿",
+"ㅃㅈᅰㅃ럆쑤ㅠㅠ",
+"ㅂㅉᅰㅂ럆수ㅠㅠ",
+"qwᅰqfiqttnbb"
+],
+"dubeol": "ㅃㅈᅰㅃ럆쑤ㅠ﻿ㅠ",
+"keys": "QwᅰQfiqtTnBb"
+},
+{
+"word": "Gㅜl",
+"key": "gㅜl",
+"candidates": [
+"gㅜl",
+"Gㅜl",
+"Gㅜ",
+"ㅎㅜㅣ",
+"gnl"
+],
+"dubeol": "ㅎㅜㅣ",
+"keys": "Gnl"
+},
+{
+"word": "걎ㅉ",
+"key": "걎ㅉ",
+"candidates": [
+"걎ㅉ",
+"걎",
+"riww"
+],
+"dubeol": "걎ㅉ",
+"keys": "riwW"
+},
+{
+"word": "1ㅊkK귁",
+"key": "1ㅊkk귁",
+"candidates": [
+"1ㅊkk귁",
+"1ㅊkK귁",
+"1ㅊkK",
+"1ㅊㅏㅏ귁",
+"1ckkrnlr"
+],
+"dubeol": "1ㅊㅏㅏ귁",
+"keys": "1ckKrnlr"
+},
+{
+"word": "ᆱᆼG﻿oᆿ",
+"key": "ᆱᆼgoᆿ",
+"candidates": [
+"ᆱᆼgoᆿ",
+"ᆱᆼG﻿oᆿ",
+"ᆱᆼG﻿o",
+"ᆱᆼㅎㅐᆿ",
+"ᆱᆼㅎㅒᆿ"
+],
+"dubeol": "ᆱᆼㅎ﻿ㅐᆿ",
+"keys": "ᆱᆼGoᆿ"
+},
+{
+"word": "ｚᆩMAbifc",
+"key": "zᆩmabifc",
+"candidates": [
+"zᆩmabifc",
+"ｚᆩMAbifc",
+"ｚᆩMAbif",
+"zᆩㅡ뮤ㅑㄹㅊ"
+],
+"dubeol": "ｚᆩㅡ뮤ㅑㄹㅊ",
+"keys": "zᆩMAbifc"
+},
+{
+"word": "﻿쀰ᅬEV",
+"key": "쀰ᅬev",
+"candidates": [
+"쀰ᅬev",
+"﻿쀰ᅬEV",
+"﻿쀰ᅬE",
+"쀰ᅬㄸㅍ",
+"쀰ᅬㄷㅍ",
+"qnlaᅬev"
+],
+"dubeol": "﻿쀰ᅬㄸㅍ",
+"keys": "QnlaᅬEV"
+},
+{
+"word": "pz",
+"key": "pz",
+"candidates": [
+"pz",
+"p",
+"ㅔㅋ",
+"ㅖㅋ"
+],
+"dubeol": "ㅔㅋ",
+"keys": "pz"
+},
+{
+"word": "yᆶᆩᆯ",
+"key": "yᆶᆩᆯ",
+"candidates": [
+"yᆶᆩᆯ",
+"yᆶᆩ",
+"ㅛᆶᆩᆯ"
+],
+"dubeol": "ㅛᆶᆩᆯ",
+"keys": "yᆶᆩᆯ"
+},
+{
+"word": "ᆨ퐛옢뺦둏qY",
+"key": "ᆨ퐛옢뺦둏qy",
+"candidates": [
+"ᆨ퐛옢뺦둏qy",
+"ᆨ퐛옢뺦둏qY",
+"ᆨ퐛옢뺦둏q",
+"ᆨ퐛옢뺦둏뵤",
+"ᆨ퐛옢뺦둏뾰",
+"ᆨvhktdpvqifveygqy"
+],
+"dubeol": "ᆨ퐛옢뺦둏뵤",
+"keys": "ᆨvhktdPvQifveygqY"
+},
+{
+"word": "쮲ㅞX뉥FIc",
+"key": "쮲ㅞx뉥fic",
+"candidates": [
+"쮲ㅞx뉥fic",
+"쮲ㅞX뉥FIc",
+"쮲ㅞX뉥FI",
+"쮲ㅞㅌ뉥럋",
+"wnlwnpxsnlfxfic"
+],
+"dubeol": "쮲ㅞㅌ뉥럋",
+"keys": "WnlwnpXsnlfxFIc"
+},
+{
+"word": "듾얈jᅩ",
+"key": "듾얈jᅩ",
+"candidates": [
+"듾얈jᅩ",
+"듾얈j",
+"듾얈ㅓᅩ",
+"emlsgdiftjᅩ"
+],
+"dubeol": "듾얈ㅓᅩ",
+"keys": "emlsgdiftjᅩ"
+},
+{
+"word": "u",
+"key": "u",
+"candidates": [
+"u",
+"ㅕ"
+],
+"dubeol": "ㅕ",
+"keys": "u"
+},
+{
+"word": "ㄱxㅐㅏQxRq",
+"key": "ㄱxㅐㅏqxrq",
+"candidates": [
+"ㄱxㅐㅏqxrq",
+"ㄱxㅐㅏQxRq",
+"ㄱxㅐㅏQxR",
+"ㄱㅌㅐㅏㅃㅌㄲㅂ",
+"ㄱㅌㅐㅏㅂㅌㄱㅃ",
+"rxokqxrq"
+],
+"dubeol": "ㄱㅌㅐㅏㅃㅌㄲㅂ",
+"keys": "rxokQxRq"
+},
+{
+"word": "FpVzKtNh",
+"key": "fpvzktnh",
+"candidates": [
+"fpvzktnh",
+"FpVzKtNh",
+"FpVzKtN",
+"렢카수ㅗ",
+"롚카쑤ㅗ"
+],
+"dubeol": "렢카수ㅗ",
+"keys": "FpVzKtNh"
+},
+{
+"word": "yᄀ욆ᆹ윭Wv",
+"key": "yᄀ욆ᆹ윭wv",
+"candidates": [
+"yᄀ욆ᆹ윭wv",
+"yᄀ욆ᆹ윭Wv",
+"yᄀ욆ᆹ윭W",
+"ㅛᄀ욆ᆹ윭ㅉㅍ",
+"ㅛᄀ욆ᆹ윭ㅈㅍ",
+"yᄀdhlfvᆹdbfxwv"
+],
+"dubeol": "ㅛᄀ욆ᆹ윭ㅉㅍ",
+"keys": "yᄀdhlfvᆹdbfxWv"
+},
+{
+"word": "곬K욯Cᄑᇁ쇕",
+"key": "곬k욯cᄑᇁ쇕",
+"candidates": [
+"곬k욯cᄑᇁ쇕",
+"곬K욯Cᄑᇁ쇕",
+"곬K욯Cᄑᇁ",
+"곬ㅏ욯ㅊᄑᇁ쇕",
+"rhftkdygcᄑᇁthoq"
+],
+"dubeol": "곬ㅏ욯ㅊᄑᇁ쇕",
+"keys": "rhftKdygCᄑᇁthoq"
+},
+{
+"word": "곬캶gㅂ얧B",
+"key": "곬캶gㅂ얧b",
+"candidates": [
+"곬캶gㅂ얧b",
+"곬캶gㅂ얧B",
+"곬캶gㅂ얧",
+"곬캶ㅎㅂ얧ㅠ",
+"rhftzifagqdofgb"
+],
+"dubeol": "곬캶ㅎㅂ얧ㅠ",
+"keys": "rhftzifagqdOfgB"
+},
+{
+"word": "M얈Q쬬",
+"key": "m얈q쬬",
+"candidates": [
+"m얈q쬬",
+"M얈Q쬬",
+"M얈Q",
+"ㅡ얈ㅃ쬬",
+"ㅡ얈ㅂ쬬",
+"mdiftqwy"
+],
+"dubeol": "ㅡ얈ㅃ쬬",
+"keys": "MdiftQWy"
+},
+{
+"word": "mᄊㅆt",
+"key": "mᄊㅆt",
+"candidates": [
+"mᄊㅆt",
+"mᄊㅆ",
+"ㅡᄊㅆㅅ",
+"ㅡᄊㅆㅆ",
+"mᄊtt"
+],
+"dubeol": "ㅡᄊㅆㅅ",
+"keys": "mᄊTt"
+},
+{
+"word": "퍹k긼eᆴᄐ쇕Oㅋ",
+"key": "퍹k긼eᆴᄐ쇕oㅋ",
+"candidates": [
+"퍹k긼eᆴᄐ쇕oㅋ",
+"퍹k긼eᆴᄐ쇕Oㅋ",
+"퍹k긼eᆴᄐ쇕O",
+"퍹ㅏ긼ㄷᆴᄐ쇕ㅒㅋ",
+"퍹ㅏ긼ㄸᆴᄐ쇕ㅐㅋ",
+"voxkrlfteᆴᄐthoqoz"
+],
+"dubeol": "퍹ㅏ긼ㄷᆴᄐ쇕ㅒㅋ",
+"keys": "vOxkrlfteᆴᄐthoqOz"
+},
+{
+"word": "l깄ᆵep 췬곯",
+"key": "l깄ᆵep췬곯",
+"candidates": [
+"l깄ᆵep췬곯",
+"l깄ᆵep 췬곯",
+"l깄ᆵep 췬",
+"ㅣ깄ᆵ데췬곯",
+"ㅣ깄ᆵ뗴췬곯",
+"lrltᆵepcnlsrhfg"
+],
+"dubeol": "ㅣ깄ᆵ데 췬곯",
+"keys": "lrlTᆵep cnlsrhfg"
+},
+{
+"word": "ouf",
+"key": "ouf",
+"candidates": [
+"ouf",
+"ou",
+"ㅐㅕㄹ",
+"ㅒㅕㄹ"
+],
+"dubeol": "ㅐㅕㄹ",
+"keys": "ouf"
+},
+{
+"word": "M",
+"key": "m",
+"candidates": [
+"m",
+"M",
+"ㅡ"
+],
+"dubeol": "ㅡ",
+"keys": "M"
+},
+{
+"word": "캶",
+"key": "캶",
+"candidates": [
+"캶",
+"zifa"
+],
+"dubeol": "캶",
+"keys": "zifa"
+},
+{
+"word": "쏘",
+"key": "쏘",
+"candidates": [
+"쏘",
+"쏘",
+"ᄊ",
+"th"
+],
+"dubeol": "쏘",
+"keys": "Th"
+},
+{
+"word": "ᄇ",
+"key": "ᄇ",
+"candidates": [
+"ᄇ"
+],
+"dubeol": "ᄇ",
+"keys": "ᄇ"
+},
+{
+"word": "yㅋᆭ­xb퍹ᇂg",
+"key": "yㅋᆭxb퍹ᇂg",
+"candidates": [
+"yㅋᆭxb퍹ᇂg",
+"yㅋᆭ­xb퍹ᇂg",
+"yㅋᆭ­xb퍹ᇂ",
+"ㅛㅋᆭ튜퍹ᇂㅎ",
+"yzᆭxbvoxᇂg"
+],
+"dubeol": "ㅛㅋᆭ­튜퍹ᇂㅎ",
+"keys": "yzᆭxbvOxᇂg"
+},
+{
+"word": "ᆮㄱrㄺ쯥",
+"key": "ᆮㄱrㄺ쯥",
+"candidates": [
+"ᆮㄱrㄺ쯥",
+"ᆮㄱrㄺ",
+"ᆮㄱㄱㄺ쯥",
+"ᆮㄱㄲㄺ쯥",
+"ᆮrrfrwmq"
+],
+"dubeol": "ᆮㄱㄱㄺ쯥",
+"keys": "ᆮrrfrWmq"
+},
+{
+"word": "ㅕ끂ᄈ ᅤP얈ㅅk",
+"key": "ㅕ끂뺴p얈ㅅk",
+"candidates": [
+"ㅕ끂뺴p얈ㅅk",
+"ㅕ끂ᄈ ᅤP얈ㅅk",
+"ㅕ끂ᄈ ᅤP얈ㅅ",
+"ㅕ끂뺴ㅖ얈ㅅㅏ",
+"ㅕ끂뺴ㅔ얈ㅅㅏ",
+"urbv뺴pdifttk"
+],
+"dubeol": "ㅕ끂ᄈ ᅤㅖ얈ㅅㅏ",
+"keys": "uRbvᄈ ᅤPdifttk"
+},
+{
+"word": "Dㅕ캶욆stYᄋ",
+"key": "dㅕ캶욆styᄋ",
+"candidates": [
+"dㅕ캶욆styᄋ",
+"Dㅕ캶욆stYᄋ",
+"Dㅕ캶욆stY",
+"ㅇㅕ캶욆ㄴ쇼ᄋ",
+"ㅇㅕ캶욆ㄴ쑈ᄋ",
+"duzifadhlfvstyᄋ"
+],
+"dubeol": "ㅇㅕ캶욆ㄴ쇼ᄋ",
+"keys": "DuzifadhlfvstYᄋ"
+},
+{
+"word": "ㅎMy럵",
+"key": "ㅎmy럵",
+"candidates": [
+"ㅎmy럵",
+"ㅎMy럵",
+"ㅎMy",
+"ㅎㅡㅛ럵",
+"gmyfjfr"
+],
+"dubeol": "ㅎㅡㅛ럵",
+"keys": "gMyfjfr"
+},
+{
+"word": "뵎꿰V꺳ᆶ",
+"key": "뵎꿰v꺳ᆶ",
+"candidates": [
+"뵎꿰v꺳ᆶ",
+"뵎꿰V꺳ᆶ",
+"뵎꿰V꺳",
+"뵎꿰ㅍ꺳ᆶ",
+"qhlsgrnpvrotᆶ"
+],
+"dubeol": "뵎꿰ㅍ꺳ᆶ",
+"keys": "qhlsgRnpVROtᆶ"
+},
+{
+"word": "MKㅉOnᄃVb",
+"key": "mkㅉonᄃvb",
+"candidates": [
+"mkㅉonᄃvb",
+"MKㅉOnᄃVb",
+"MKㅉOnᄃV",
+"ㅡㅏㅉㅒㅜᄃ퓨",
+"ㅡㅏㅉㅐㅜᄃ퓨",
+"mkwonᄃvb"
+],
+"dubeol": "ㅡㅏㅉㅒㅜᄃ퓨",
+"keys": "MKWOnᄃVb"
+},
+{
+"word": "ᆹᅣ퍹Nc",
+"key": "ᆹᅣ퍹nc",
+"candidates": [
+"ᆹᅣ퍹nc",
+"ᆹᅣ퍹Nc",
+"ᆹᅣ퍹N",
+"ᆹᅣ퍹ㅜㅊ",
+"ᆹᅣvoxnc"
+],
+"dubeol": "ᆹᅣ퍹ㅜㅊ",
+"keys": "ᆹᅣvOxNc"
+},
+{
+"word": "쌝ᆵIsx쀰롣ㅟ",
+"key": "쌝ᆵisx쀰롣ㅟ",
+"candidates": [
+"쌝ᆵisx쀰롣ㅟ",
+"쌝ᆵIsx쀰롣ㅟ",
+"쌝ᆵIsx쀰롣",
+"쌝ᆵㅑㄴㅌ쀰롣ㅟ",
+"tofrᆵisxqnlafhenl"
+],
+"dubeol": "쌝ᆵㅑㄴㅌ쀰롣ㅟ",
+"keys": "TofrᆵIsxQnlafhenl"
+},
+{
+"word": "툡ㄲTㅊ곯Jᅧ",
+"key": "툡ㄲtㅊ곯jᅧ",
+"candidates": [
+"툡ㄲtㅊ곯jᅧ",
+"툡ㄲTㅊ곯Jᅧ",
+"툡ㄲTㅊ곯J",
+"툡ㄲㅆㅊ곯ㅓᅧ",
+"툡ㄲㅅㅊ곯ㅓᅧ",
+"xyqrtcrhfgjᅧ"
+],
+"dubeol": "툡ㄲㅆㅊ곯ㅓᅧ",
+"keys": "xyqRTcrhfgJᅧ"
+},
+{
+"word": "ᅢqAㄱ",
+"key": "ᅢqaㄱ",
+"candidates": [
+"ᅢqaㄱ",
+"ᅢqAㄱ",
+"ᅢqA",
+"ᅢㅂㅁㄱ",
+"ᅢㅃㅁㄱ",
+"ᅢqar"
+],
+"dubeol": "ᅢㅂㅁㄱ",
+"keys": "ᅢqAr"
+},
+{
+"word": "ㄷᆴ귁F곯aㄸx",
+"key": "ㄷᆴ귁f곯aㄸx",
+"candidates": [
+"ㄷᆴ귁f곯aㄸx",
+"ㄷᆴ귁F곯aㄸx",
+"ㄷᆴ귁F곯aㄸ",
+"ㄷᆴ귁ㄹ곯ㅁㄸㅌ",
+"eᆴrnlrfrhfgaex"
+],
+"dubeol": "ㄷᆴ귁ㄹ곯ㅁㄸㅌ",
+"keys": "eᆴrnlrFrhfgaEx"
+},
+{
+"word": "ᄄㄹW퓝ㅍooᄊㅕㅘ",
+"key": "ᄄㄹw퓝ㅍooᄊㅕㅘ",
+"candidates": [
+"ᄄㄹw퓝ㅍooᄊㅕㅘ",
+"ᄄㄹW퓝ㅍooᄊㅕㅘ",
+"ᄄㄹW퓝ㅍooᄊㅕ",
+"ᄄㄹㅉ퓝ㅍㅐㅐᄊㅕㅘ",
+"ᄄㄹㅈ퓝ㅍㅒㅒᄊㅕㅘ",
+"ᄄfwvnlqvooᄊuhk"
+],
+"dubeol": "ᄄㄹㅉ퓝ㅍㅐㅐᄊㅕㅘ",
+"keys": "ᄄfWvnlqvooᄊuhk"
+},
+{
+"word": "ᆱㅁㅚPJyᆮßR",
+"key": "ᆱㅁㅚpjyᆮßr",
+"candidates": [
+"ᆱㅁㅚpjyᆮßr",
+"ᆱㅁㅚPJyᆮßR",
+"ᆱㅁㅚPJyᆮß",
+"ᆱㅁㅚㅖㅓㅛᆮßㄲ",
+"ᆱㅁㅚㅔㅓㅛᆮßㄱ",
+"ᆱahlpjyᆮßr"
+],
+"dubeol": "ᆱㅁㅚㅖㅓㅛᆮßㄲ",
+"keys": "ᆱahlPJyᆮßR"
+},
+{
+"word": "ᄌ턡ᇂᆪ",
+"key": "ᄌ턡ᇂᆪ",
+"candidates": [
+"ᄌ턡ᇂᆪ",
+"ᄌ턡ᇂ",
+"ᄌxofxᇂᆪ"
+],
+"dubeol": "ᄌ턡ᇂᆪ",
+"keys": "ᄌxOfxᇂᆪ"
+},
+{
+"word": "a꽸wᄐD",
+"key": "a꽸wᄐd",
+"candidates": [
+"a꽸wᄐd",
+"a꽸wᄐD",
+"a꽸wᄐ",
+"ㅁ꽸ㅈᄐㅇ",
+"ㅁ꽸ㅉᄐㅇ",
+"arhotwᄐd"
+],
+"dubeol": "ㅁ꽸ㅈᄐㅇ",
+"keys": "aRhoTwᄐD"
+},
+{
+"word": "몷",
+"key": "몷",
+"candidates": [
+"몷",
+"ahfg"
+],
+"dubeol": "몷",
+"keys": "ahfg"
+},
+{
+"word": "Reᅰᅤㅑ",
+"key": "reᅰᅤㅑ",
+"candidates": [
+"reᅰᅤㅑ",
+"Reᅰᅤㅑ",
+"Reᅰᅤ",
+"ㄲㄷᅰᅤㅑ",
+"ㄱㄸᅰᅤㅑ",
+"reᅰᅤi"
+],
+"dubeol": "ㄲㄷᅰᅤㅑ",
+"keys": "Reᅰᅤi"
+},
+{
+"word": "gsdᅵYㅞ﻿ㅗ",
+"key": "gsdᅵyㅞㅗ",
+"candidates": [
+"gsdᅵyㅞㅗ",
+"gsdᅵYㅞ﻿ㅗ",
+"gsdᅵYㅞ﻿",
+"ㅎㄴㅇᅵㅛㅞㅗ",
+"gsdᅵynph"
+],
+"dubeol": "ㅎㄴㅇᅵㅛㅞ﻿ㅗ",
+"keys": "gsdᅵYnph"
+},
+{
+"word": "zᄀW",
+"key": "zᄀw",
+"candidates": [
+"zᄀw",
+"zᄀW",
+"zᄀ",
+"ㅋᄀㅉ",
+"ㅋᄀㅈ"
+],
+"dubeol": "ㅋᄀㅉ",
+"keys": "zᄀW"
+},
+{
+"word": "U럵yF",
+"key": "u럵yf",
+"candidates": [
+"u럵yf",
+"U럵yF",
+"U럵y",
+"ㅕ럵ㅛㄹ",
+"ufjfryf"
+],
+"dubeol": "ㅕ럵ㅛㄹ",
+"keys": "UfjfryF"
+},
+{
+"word": "ㅃKㅞㅟᄉ",
+"key": "ㅃkㅞㅟᄉ",
+"candidates": [
+"ㅃkㅞㅟᄉ",
+"ㅃKㅞㅟᄉ",
+"ㅃKㅞㅟ",
+"ㅃㅏㅞㅟᄉ",
+"qknpnlᄉ"
+],
+"dubeol": "ㅃㅏㅞㅟᄉ",
+"keys": "QKnpnlᄉ"
+},
+{
+"word": "ᇁᆸZzㄳlß",
+"key": "ᇁᆸzzㄳlß",
+"candidates": [
+"ᇁᆸzzㄳlß",
+"ᇁᆸZzㄳlß",
+"ᇁᆸZzㄳl",
+"ᇁᆸㅋㅋㄳㅣß",
+"ᇁᆸzzrtlß"
+],
+"dubeol": "ᇁᆸㅋㅋㄳㅣß",
+"keys": "ᇁᆸZzrtlß"
+},
+{
+"word": "ㅒ뇭wZTDTᆶn",
+"key": "ㅒ뇭wztdtᆶn",
+"candidates": [
+"ㅒ뇭wztdtᆶn",
+"ㅒ뇭wZTDTᆶn",
+"ㅒ뇭wZTDTᆶ",
+"ㅒ뇭ㅈㅋㅆㅇㅆᆶㅜ",
+"ㅒ뇭ㅉㅋㅅㅇㅅᆶㅜ",
+"osyswwztdtᆶn"
+],
+"dubeol": "ㅒ뇭ㅈㅋㅆㅇㅆᆶㅜ",
+"keys": "OsyswwZTDTᆶn"
+},
+{
+"word": "r캶몷ᅩㅝㅙ럵ㄶ",
+"key": "r캶몷ᅩㅝㅙ럵ㄶ",
+"candidates": [
+"r캶몷ᅩㅝㅙ럵ㄶ",
+"r캶몷ᅩㅝㅙ럵",
+"ㄱ캶몷ᅩㅝㅙ럵ㄶ",
+"ㄲ캶몷ᅩㅝㅙ럵ㄶ",
+"rzifaahfgᅩnjhofjfrsg"
+],
+"dubeol": "ㄱ캶몷ᅩㅝㅙ럵ㄶ",
+"keys": "rzifaahfgᅩnjhofjfrsg"
+},
+{
+"word": "ㅢn　lㅃY뵎긿A",
+"key": "ㅢnlㅃy뵎긿a",
+"candidates": [
+"ㅢnlㅃy뵎긿a",
+"ㅢn　lㅃY뵎긿A",
+"ㅢn　lㅃY뵎긿",
+"ㅢㅜㅣㅃㅛ뵎긿ㅁ",
+"mlnlqyqhlsgrlfga"
+],
+"dubeol": "ㅢㅜ　ㅣㅃㅛ뵎긿ㅁ",
+"keys": "mln　lQYqhlsgrlfgA"
+},
+{
+"word": "ᅵjuᅭᆷsᄌ",
+"key": "ᅵjuᅭᆷsᄌ",
+"candidates": [
+"ᅵjuᅭᆷsᄌ",
+"ᅵjuᅭᆷs",
+"ᅵㅓㅕᅭᆷㄴᄌ"
+],
+"dubeol": "ᅵㅓㅕᅭᆷㄴᄌ",
+"keys": "ᅵjuᅭᆷsᄌ"
+},
+{
+"word": "Qa",
+"key": "qa",
+"candidates": [
+"qa",
+"Qa",
+"Q",
+"ㅃㅁ",
+"ㅂㅁ"
+],
+"dubeol": "ㅃㅁ",
+"keys": "Qa"
+},
+{
+"word": "AㅂIᄋ귑q",
+"key": "aㅂiᄋ귑q",
+"candidates": [
+"aㅂiᄋ귑q",
+"AㅂIᄋ귑q",
+"AㅂIᄋ귑",
+"ㅁㅂㅑᄋ귑ㅂ",
+"ㅁㅂㅑᄋ귑ㅃ",
+"aqiᄋrnlqq"
+],
+"dubeol": "ㅁㅂㅑᄋ귑ㅂ",
+"keys": "AqIᄋrnlqq"
+}
+]

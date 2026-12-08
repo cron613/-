@@ -28,6 +28,24 @@ class Vectors(unittest.TestCase):
                 text = L.read_text(os.path.join(VEC, name + ".mia"), word=e["word"])
                 self.assertEqual(text, e["text"])
 
+    def test_also_words(self):
+        """말 규칙: 같은 말을 다르게 입력해도(띄어쓰기·한영 전환·NFD·Caps Lock·전각·숨은 글자) 열린다."""
+        for name, e in self.expected.items():
+            for w in e.get("also_words", []):
+                with self.subTest(name, word=w):
+                    L._DECODE_CACHE.clear()
+                    self.assertEqual(L.read_text(os.path.join(VEC, name + ".mia"), word=w), e["text"])
+
+    def test_word_rule_vectors_are_current(self):
+        """word_rule.json(Go 가 맞춰 보는 견본)이 지금 mia_letter.py 의 말 규칙과 같다.
+        말 규칙을 고쳤으면: python tools/make_letter_vectors.py"""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("mlv", os.path.join(ROOT, "tools", "make_letter_vectors.py"))
+        mlv = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mlv)
+        with open(os.path.join(VEC, "word_rule.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f), mlv.word_rule_cases())
+
     def test_wrong_words(self):
         for name, e in self.expected.items():
             for w in e["wrong_words"]:
@@ -77,8 +95,8 @@ class RoundTrip(unittest.TestCase):
         self.assertFalse(L.looks_valid(os.path.join(self.dir, "없는 파일.mia")))
 
     def test_word_candidates(self):
-        self.assertEqual(L.word_candidates("  계란말이 "), ["계란말이", "계란말"])
-        self.assertEqual(L.word_candidates("귤"), ["귤"])
+        self.assertEqual(L.word_candidates("  계란말이 ")[:2], ["계란말이", "계란말"])
+        self.assertEqual(L.word_candidates("귤"), ["귤", "rbf"])   # 한 글자: 마지막 글자 빼기 없음, 한글 자판으로 친 영문 후보만
         self.assertEqual(L.word_candidates("  "), [])
 
 

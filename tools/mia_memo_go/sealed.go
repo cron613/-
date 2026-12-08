@@ -106,22 +106,7 @@ func gcm(key []byte) cipher.AEAD {
 	return g
 }
 
-// wordCandidates 는 편지를 열 때 맞춰 볼 말: 적은 말 그대로, 그다음 마지막 한 글자를 뺀 말.
-// v3.19 까지 게임의 입력 칸은 한글을 조합하는 중에 「적었다」를 누르면 마지막 글자가 빠진 채로 편지를 잠갔다.
-// 그런 편지도 플레이어가 기억하는 말 그대로 열리게 한다. (mia_letter.py word_candidates 와 같은 규칙)
-func wordCandidates(word string) []string {
-	w := strings.TrimSpace(word)
-	if w == "" {
-		return nil
-	}
-	out := []string{w}
-	if r := []rune(w); len(r) >= 2 {
-		if c := strings.TrimSpace(string(r[:len(r)-1])); c != "" && c != w {
-			out = append(out, c)
-		}
-	}
-	return out
-}
+// wordCandidates 는 word.go 에 (말 규칙)
 
 // DecodeWord 는 v3 편지를 말로 연다. data 는 그 자리에서 바뀔 수 있다.
 func DecodeWord(data []byte, word string) (string, *sealInfo, error) {
