@@ -69,6 +69,18 @@ _KEY_MASK = hashlib.sha256("S-07 / 열쇠 / 嘉夢".encode("utf-8")).digest()
 _HEAD2 = struct.Struct("<4sBBHII16s16s")
 
 
+MAX_TEXT_BYTES = 8 << 20   # 풀린 글 최대 8MB (Go 메모장 mem.go maxTextBytes 와 같다)
+
+
+def _utf8(raw):
+    """무결성(CRC·HMAC·GCM)을 다 통과해도 글이 UTF-8 이 아닐 수 있다 — 말·열쇠를 아는 사람이 위조한 편지.
+    UnicodeDecodeError 는 MiaFormatError 가 아니라 게임의 except 를 빠져나가므로 여기서 바꿔 준다. (하루카: 위조 편지)"""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        raise MiaFormatError(BROKEN_TEXT)
+
+
 class MiaFormatError(ValueError):
     pass
 
@@ -147,7 +159,7 @@ def decode_locked(data, key):
     if key is None:
         raise MiaLockedError(LOCKED_TEXT)
     _, ver, flags, subject, size, stamp, salt, nonce = _HEAD2.unpack_from(data)
-    if size > 8 << 20:
+    if size > MAX_TEXT_BYTES:
         raise MiaFormatError("파일이 너무 큽니다.")
     head, ct, tag = data[:_HEAD2.size], data[_HEAD2.size:-32], data[-32:]
     k_enc, k_mac = _subkeys(key, salt)
@@ -160,7 +172,7 @@ def decode_locked(data, key):
         raise MiaFormatError(BROKEN_TEXT)
     if len(raw) != size:
         raise MiaFormatError(BROKEN_TEXT)
-    return raw.decode("utf-8")
+    return _utf8(raw)
 
 
 # ---------- SLH-DSA-SHA2-128f (FIPS 205) — 양자내성 서명, 표준 라이브러리(hashlib, hmac)만 ----------
@@ -933,7 +945,7 @@ def _decode_word(data, word):
     if not word:
         raise MiaWordError(WORD_TEXT)
     _, ver, flags, subject, size, stamp, salt, nonce, iters, pk = _HEAD3.unpack_from(data)
-    if size > 8 << 20 or not (1000 <= iters <= 5000000):
+    if size > MAX_TEXT_BYTES or not (1000 <= iters <= 5000000):
         raise MiaFormatError(BROKEN_TEXT)
     head, ct, tag = data[:_HEAD3.size], data[_HEAD3.size:-32], data[-32:]
     for cand in word_candidates(word):
@@ -963,7 +975,7 @@ def _decode_word(data, word):
         rsig, pos = payload[pos + 4:pos + 4 + rn], pos + 4 + rn
     if len(payload) != pos + size:
         raise MiaFormatError(BROKEN_TEXT)
-    text = payload[pos:].decode("utf-8")
+    text = _utf8(payload[pos:])
     _, want_pk = _seal_keys(master)
     sealed = hmac.compare_digest(want_pk, pk) and slh_verify(letter_body(text).encode("utf-8"), sig, pk, SEAL_CTX)
     reply = letter_reply(text)
@@ -1018,13 +1030,17 @@ def decode(data, key=None, word=None):
         return decode_locked(data, key)
     if h["version"] != VERSION:
         raise MiaFormatError("지원하지 않는 버전입니다.")
+    if h["size"] > MAX_TEXT_BYTES:
+        raise MiaFormatError("파일이 너무 큽니다.")
     try:
-        raw = zlib.decompress(_xor(data[_HEAD.size:], h["written"]))
+        # 머리말의 크기 + 1 까지만 푼다 — 압축 폭탄(작은 파일이 풀리면 수 GB)을 메모리를 불리기 전에 끊는다.
+        # v2·v3·Go 메모장(zlibInflate limit)과 같은 규칙. (하루카: 압축 폭탄)
+        raw = zlib.decompressobj().decompress(_xor(data[_HEAD.size:], h["written"]), h["size"] + 1)
     except zlib.error:
         raise MiaFormatError(BROKEN_TEXT)
     if len(raw) != h["size"] or zlib.crc32(raw) & 0xFFFFFFFF != h["crc"]:
         raise MiaFormatError(BROKEN_TEXT)
-    return raw.decode("utf-8")
+    return _utf8(raw)
 
 
 def read_text(path, key=None, word=None):

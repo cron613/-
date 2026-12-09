@@ -5,7 +5,10 @@
 전부 임시 폴더·가짜 Ren'Py 위에서만 돈다 — 실제 플레이어의 저장 폴더(%APPDATA%\\RenPy\\MIA-gamong)는
 건드리지 않는다. 공격은 전부 실제로 있었던 취약점의 회귀 시험이다(사람 보고로 하나씩 고친 것들).
 
-    python tools/haruka.py
+    python tools/haruka.py                 # 전부
+    python tools/haruka.py --list          # 공격 목록만
+    python tools/haruka.py --only 편지     # 이름에 '편지'가 들어간 공격만
+    python tools/haruka.py --seed 4242     # 퍼징 씨앗을 바꿔 다른 변형으로
 
 끝나면 「하루카의 쿠키」— 시도·차단·이용당한 횟수를 센 보고서를 찍는다.
 공격을 더 추가하려면 ATTACKS 목록에 (이름, 설명, 함수) 를 하나 더 적으면 된다.
@@ -24,6 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "tests"))
 sys.path.insert(0, os.path.join(ROOT, "game", "python-packages"))
 
 BLOCKED, BREACHED, SKIPPED = "차단", "이용당함", "건너뜀"
+SEED = 17   # 퍼징 씨앗 — --seed 로 바꾼다. 뚫리면 보고서에 찍힌 씨앗으로 그대로 다시 할 수 있다.
 
 
 # ------------------------------------------------------------------ 파이썬 쪽 공격
@@ -178,41 +182,243 @@ def attack_font_quarantined():
 
 
 def attack_readonly_save_folder():
-    """학교 컴퓨터의 보안 설정으로 편지 파일이 읽기 전용이 됐다(진짜 OS 권한 — 흉내가 아니다).
+    """학교 컴퓨터의 보안 설정으로 편지 파일이 읽기 전용이 됐다.
+    윈도우에서는 읽기 전용 파일 위로 바꿔치기(os.replace)가 「액세스 거부」로 막힌다. 리눅스·맥은 파일이 아니라
+    폴더 권한만 보고, root 는 권한을 아예 무시한다 — 예전 판 공격은 그래서 리눅스에서 '이용당함'으로 잘못 나왔다.
+    이제는 윈도우 규칙을 흉내 내 어느 OS 에서나 같은 판정을 내고, root 가 아니면 진짜 읽기 전용 폴더로도 한 번 더 친다.
     쓰기 실패가 OSError 로만 새야 하고, 원본 편지와 임시 파일(.tmp) 정리는 그대로여야 한다."""
     import mia_letter as L
-    d = tempfile.mkdtemp(prefix="haruka_")
-    path = os.path.join(d, L.NAME)
-    original = "언니, 하루카 오기 전 편지.\n" + L.MARK + "\n"
-    try:
-        L.write_text(path, original)
-        os.chmod(path, stat.S_IREAD)
-        weird = None
+    real_replace = os.replace
+
+    def windows_replace(src, dst, *a, **k):
+        if os.path.exists(dst) and not os.stat(dst).st_mode & stat.S_IWRITE:
+            raise PermissionError(13, "액세스가 거부되었습니다 (하루카가 윈도우를 흉내)", dst)
+        return real_replace(src, dst, *a, **k)
+
+    def one_round(lock, unlock, mode):
+        d = tempfile.mkdtemp(prefix="haruka_")
+        path = os.path.join(d, L.NAME)
+        original = "언니, 하루카 오기 전 편지.\n" + L.MARK + "\n"
         try:
-            L.write_text(path, "하루카가 덮어쓰려는 내용\n" + L.MARK + "\n")
-        except OSError:
-            pass
-        except Exception as e:
-            weird = "%s: %s" % (type(e).__name__, e)
+            L.write_text(path, original)
+            lock(d, path)
+            weird = None
+            try:
+                with patch.object(os, "replace", windows_replace) if mode == "윈도우" else _nothing():
+                    L.write_text(path, "하루카가 덮어쓰려는 내용\n" + L.MARK + "\n")
+            except OSError:
+                pass
+            except Exception as e:
+                weird = "%s: %s" % (type(e).__name__, e)
+            finally:
+                unlock(d, path)
+            if weird:
+                return "[%s] OSError 가 아닌 %s 로 새어나간다" % (mode, weird)
+            try:
+                kept = L.read_text(path)   # write_text 가 말·열쇠 없이 쓴 것은 v1(암호화) — 풀어서 봐야 한다
+            except Exception as e:
+                return "[%s] 원본 편지를 다시 읽을 수 없음: %s: %s" % (mode, type(e).__name__, e)
+            if original != kept:
+                return "[%s] 원본 편지 내용이 바뀜: %r" % (mode, kept[:80])
+            if os.path.exists(path + ".tmp"):
+                return "[%s] 실패한 임시 파일(.tmp)을 안 치움" % mode
+            return None
         finally:
-            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
-        if weird:
-            return BREACHED, "OSError 가 아닌 %s 로 새어나간다" % weird
+            unlock(d, path)
+            shutil.rmtree(d, ignore_errors=True)
+
+    rw = stat.S_IWRITE | stat.S_IREAD
+    rounds = [("윈도우", lambda d, p: os.chmod(p, stat.S_IREAD), lambda d, p: _quiet(os.chmod, p, rw))]
+    real = os.name == "posix" and os.geteuid() != 0
+    if real:
+        rounds.append(("진짜 읽기 전용 폴더",
+                       lambda d, p: (os.chmod(p, stat.S_IREAD), os.chmod(d, stat.S_IREAD | stat.S_IEXEC)),
+                       lambda d, p: (_quiet(os.chmod, d, rw | stat.S_IEXEC), _quiet(os.chmod, p, rw))))
+    for mode, lock, unlock in rounds:
+        bad = one_round(lock, unlock, mode)
+        if bad:
+            return BREACHED, bad
+    extra = " + 진짜 읽기 전용 폴더" if real else " (root 라 진짜 권한 공격은 뜻이 없어 윈도우 흉내만)"
+    return BLOCKED, "쓰기 실패가 OSError 로만 새고, 원본·임시 파일 정리는 그대로 — 윈도우 규칙" + extra
+
+
+class _nothing:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _quiet(fn, *a):
+    try:
+        fn(*a)
+    except OSError:
+        pass
+
+
+# ------------------------------------------------------------------ 편지 위조 · 압축 폭탄 · 변형 퍼징
+def _zlib_bomb(raw_size, chunk=1 << 20):
+    """raw_size 바이트의 0 을 압축한 zlib 흐름 — 공격자 쪽도 메모리를 쓰지 않게 조금씩 먹인다."""
+    import zlib
+    c = zlib.compressobj(9)
+    zero = b"\0" * chunk
+    out = [c.compress(zero) for _ in range(raw_size // chunk)]
+    out.append(c.flush())
+    return b"".join(out)
+
+
+def _forge_v1(raw, declared=None, stamp=7):
+    """v1 은 열쇠가 없다 — CRC 만 맞추면 누구나 '진짜' 편지를 만든다."""
+    import zlib
+    import mia_letter as L
+    size = len(raw) if declared is None else declared
+    head = L._HEAD.pack(L.MAGIC, 1, 0, 7, size, zlib.crc32(raw) & 0xFFFFFFFF, stamp)
+    return head + L._xor(zlib.compress(raw, 9), stamp)
+
+
+def _forge_v1_stream(stream, declared, crc=0, stamp=7):
+    import mia_letter as L
+    head = L._HEAD.pack(L.MAGIC, 1, 0, 7, declared, crc, stamp)
+    return head + L._xor(stream, stamp)
+
+
+def _forge_v2(raw, key, stamp=7):
+    """열쇠 파일을 훔친(혹은 같은 컴퓨터를 쓰는) 사람이 HMAC 까지 맞춘 v2 편지."""
+    import zlib
+    import mia_letter as L
+    salt, nonce = os.urandom(16), os.urandom(16)
+    head = L._HEAD2.pack(L.MAGIC, 2, 1, 7, len(raw), stamp, salt, nonce)
+    k_enc, k_mac = L._subkeys(key, salt)
+    ct = L._stream(k_enc, nonce, zlib.compress(raw, 9))
+    return head + ct + L._hm(k_mac, head, ct)
+
+
+def _forge_v3(raw, word, iters=1000, stamp=7):
+    """말을 아는 사람(편지를 받은 사람)이 GCM·HMAC 까지 맞춘 v3 편지. 서명은 엉터리 — 글을 풀기 전에는 못 알아챈다."""
+    import struct
+    import zlib
+    import mia_letter as L
+    salt, nonce = os.urandom(16), os.urandom(16)
+    master = L._word_master(L.word_key(word), salt, iters)
+    pk = b"\0" * 32
+    head = L._HEAD3.pack(L.MAGIC, 3, 1, 7, len(raw), stamp, salt, nonce, iters, pk)
+    payload = struct.pack("<I", L.SLH_SIG_BYTES) + b"\0" * L.SLH_SIG_BYTES + raw
+    k_enc, k_mac = L._subkeys(master, salt)
+    ct = L._stream(k_enc, nonce, zlib.compress(payload, 9))
+    ct = L.aes_gcm_encrypt(L._aes_key(master, salt), nonce[:12], ct, head)
+    return head + ct + L._hm(k_mac, head, ct)
+
+
+BROKEN_UTF8 = "언니".encode("utf-8") + b"\xff\xfe\xc3"   # 무결성은 다 맞는데 글만 UTF-8 이 아니다
+
+
+def attack_forged_letters():
+    """무결성 검사(CRC·HMAC·AES-GCM)를 전부 통과하지만 글이 UTF-8 이 아닌 편지를 v1·v2·v3 으로 위조해
+    저장 폴더에 심고, 게임의 진짜 mia_letter_load() 로 열게 한다. 게임은 MiaFormatError·OSError 만 잡으므로
+    UnicodeDecodeError 가 새면 편지를 여는 순간 게임이 멈춘다."""
+    from chaos_harness import Stage
+    import mia_letter as L
+    word, key = "계란말이", os.urandom(32)
+    cases = [("v1", lambda d: _forge_v1(BROKEN_UTF8), None),
+             ("v2", lambda d: (L.save_key(d, key), _forge_v2(BROKEN_UTF8, key))[1], None),
+             ("v3", lambda d: _forge_v3(BROKEN_UTF8, word), word)]
+    for ver, make, w in cases:
+        s = Stage(install_guard=False)
+        s.start()
+        data = make(s.tmp.name)
+        with open(os.path.join(s.tmp.name, L.NAME), "wb") as f:
+            f.write(data)
         try:
-            kept = L.read_text(path)   # write_text 가 말·열쇠 없이 쓴 것은 v1(암호화) — 원문 그대로가 아니라 풀어서 봐야 한다
+            got = s.ns["mia_letter_load"](word=w)
         except Exception as e:
-            return BREACHED, "원본 편지를 다시 읽을 수 없음: %s: %s" % (type(e).__name__, e)
-        if original != kept:
-            return BREACHED, "원본 편지 내용이 바뀜: %r" % kept[:80]
-        if os.path.exists(path + ".tmp"):
-            return BREACHED, "실패한 임시 파일(.tmp)을 안 치움"
-        return BLOCKED, "쓰기 실패가 OSError 로만 새고, 원본·임시 파일 정리는 그대로"
-    finally:
+            return BREACHED, "위조한 %s 편지: %s: %s — 편지를 여는 순간 게임이 멈춘다" % (ver, type(e).__name__, e)
+        if got not in ("", None, False):
+            return BREACHED, "위조한 %s 편지가 '정상 편지'로 열림: %r" % (ver, got[:40])
+    return BLOCKED, "v1·v2·v3 위조 편지 셋 다 '손상된 편지'로만 열림"
+
+
+def attack_zip_bomb():
+    """압축 폭탄: 300KB 남짓한 v1 편지가 풀리면 0 이 256MB. 머리말에는 '40바이트'라고 거짓말을 적는다.
+    v2·v3 은 풀 크기에 한도를 두지만 v1 은 zlib.decompress 로 끝까지 풀었다 — 3MB 편지면 몇 GB,
+    MemoryError 는 MiaFormatError 가 아니라 게임의 except 를 그대로 빠져나간다.
+    머리말에 진짜 크기(256MB)를 적은 정직한 폭탄도 같이 던진다."""
+    import tracemalloc
+    import mia_letter as L
+    raw_size = 256 << 20
+    stream = _zlib_bomb(raw_size)
+    limit = 32 << 20
+    for label, declared in (("거짓 크기", 40), ("정직한 크기", raw_size)):
+        data = _forge_v1_stream(stream, declared)
+        tracemalloc.start()
         try:
-            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
-        except OSError:
-            pass
-        shutil.rmtree(d, ignore_errors=True)
+            L.decode(data)
+            got = "열림"
+        except L.MiaFormatError:
+            got = None
+        except MemoryError:
+            got = "MemoryError"
+        except Exception as e:
+            got = "%s: %s" % (type(e).__name__, e)
+        finally:
+            peak = tracemalloc.get_traced_memory()[1]
+            tracemalloc.stop()
+        if got:
+            return BREACHED, "[%s] %d바이트 편지 → %s (최고 %dMB)" % (label, len(data), got, peak >> 20)
+        if peak > limit:
+            return BREACHED, "[%s] %d바이트 편지를 거절하긴 했지만 그 전에 메모리를 %dMB 까지 불렸다" % (
+                label, len(data), peak >> 20)
+    return BLOCKED, "%dKB 폭탄 둘 다 MiaFormatError, 메모리는 %dMB 아래" % (len(stream) >> 10, limit >> 20)
+
+
+def attack_mutation_fuzz():
+    """진짜로 만든 v1·v2·v3 편지를 하루카가 마구 뜯는다: 모든 머리말 길이로 자르기, 아무 자리 비트 뒤집기,
+    여러 바이트 덮어쓰기, 꼬리 붙이기. 결과는 둘 중 하나여야 한다 — 글(str)이 나오거나 MiaFormatError.
+    그 밖의 예외(struct.error·IndexError·UnicodeDecodeError·MemoryError…)는 전부 새어나간 것이다.
+    --seed 로 같은 공격을 그대로 다시 할 수 있다."""
+    import random
+    import mia_letter as L
+    rng = random.Random(SEED)
+    text = "언니, 하루카가 뜯어 볼 편지.\n" + L.MARK + "\n답장"
+    key, word = os.urandom(32), "계란말이"
+    samples = [("v1", L.encode(text), {}),
+               ("v2", L.encode_locked(text, key), {"key": key}),
+               ("v3", L.encode_word(text, word, iters=1000), {"word": word})]
+    tries = 0
+    for ver, good, kw in samples:
+        n = len(good)
+        heads = sorted({L._HEAD.size, L._HEAD2.size, L._HEAD3.size})
+        muts = [good[:k] for k in range(0, heads[-1] + 34)]          # 머리말 근처 모든 길이
+        muts += [good[:rng.randrange(n)] for _ in range(40)]         # 아무 데서나 자르기
+        for _ in range(250 if ver != "v3" else 120):
+            b = bytearray(good)
+            kind = rng.randrange(4)
+            if kind == 0:
+                i = rng.randrange(n)
+                b[i] ^= 1 << rng.randrange(8)
+            elif kind == 1:
+                i = rng.randrange(min(n, heads[-1]))                 # 머리말 쪽을 더 노린다
+                b[i] = rng.randrange(256)
+            elif kind == 2:
+                i = rng.randrange(n)
+                b[i:i + 8] = os.urandom(8)
+            else:
+                b += os.urandom(rng.randrange(1, 64))
+            muts.append(bytes(b))
+        for m in muts:
+            tries += 1
+            if ver == "v3":
+                L._DECODE_CACHE.clear()
+            try:
+                out = L.decode(m, **kw)
+            except L.MiaFormatError:
+                continue
+            except Exception as e:
+                return BREACHED, "%s 변형 %d번째(길이 %d): %s: %s — 재현: --seed %d" % (
+                    ver, tries, len(m), type(e).__name__, e, SEED)
+            if not isinstance(out, str):
+                return BREACHED, "%s 변형이 글이 아닌 %r 를 돌려줌" % (ver, type(out))
+    return BLOCKED, "변형 %d개 전부 글 또는 MiaFormatError (seed %d)" % (tries, SEED)
 
 
 # ------------------------------------------------------------------ Go 쪽 공격 (MIA 메모장 · 수리기사)
@@ -269,7 +475,10 @@ ATTACKS = [
     ("랜섬웨어: 전부 다", "사운드 데이터 5개 + 편지를 한꺼번에 암호화하고 13몽 전체를 걷는다", attack_ransomware_everything),
     ("보안 프로그램이 메모장 차단", "MIA 메모장.exe 실행과 자체 재실행을 둘 다 막는다(Popen 거부)", attack_av_blocks_memo_exe),
     ("보안 프로그램이 글꼴 격리", "글꼴 파일(fonts/MiaCueUI.otf)을 통째로 없앤다", attack_font_quarantined),
-    ("학교 컴퓨터: 편지 읽기 전용", "실제 OS 권한으로 편지 파일을 읽기 전용으로 만든다", attack_readonly_save_folder),
+    ("학교 컴퓨터: 편지 읽기 전용", "편지 파일을 읽기 전용으로 만든다(윈도우 규칙 + 가능하면 진짜 OS 권한)", attack_readonly_save_folder),
+    ("위조 편지: 깨진 글", "CRC·HMAC·GCM 은 다 맞고 글만 UTF-8 이 아닌 v1·v2·v3 편지를 게임에 열게 한다", attack_forged_letters),
+    ("압축 폭탄", "300KB 짜리 v1 편지가 풀리면 256MB — 메모리를 터뜨린다", attack_zip_bomb),
+    ("편지 변형 퍼징", "진짜 v1·v2·v3 편지를 자르고 뒤집고 덮어써 수백 번 던진다", attack_mutation_fuzz),
     ("수리기사 백업 실패", "상한 원본을 옆에 두는 자리를 막아 백업 자체를 실패시킨다 (Go)", attack_repair_backup_failure),
     ("수리기사 인자 공격", "'repair --dry-run'(경로 없음)으로 Go CLI 인자 파싱을 공격한다 (Go)", attack_cli_index_panic),
     ("브라우저 메모장 사전 인증 DoS", "토큰 없이 접속해 줄바꿈 없는 데이터를 한없이 흘려보낸다 (Go, 네트워크)", attack_web_server_unbounded_line),
@@ -284,14 +493,15 @@ HARUKA_LINES = {
 }
 
 
-def run():
+def run(attacks=None):
+    attacks = ATTACKS if attacks is None else attacks
     print("=" * 44)
-    print("  하루카 — MIA를 공격해 보는 중")
+    print("  하루카 — MIA를 공격해 보는 중 (seed %d)" % SEED)
     print("=" * 44)
     attempted, blocked, breached, skipped = 0, 0, 0, 0
     breach_notes = []
-    for i, (name, desc, fn) in enumerate(ATTACKS, 1):
-        print("\n[%d/%d] %s" % (i, len(ATTACKS), name))
+    for i, (name, desc, fn) in enumerate(attacks, 1):
+        print("\n[%d/%d] %s" % (i, len(attacks), name))
         print("      %s" % desc)
         t0 = time.monotonic()
         try:
@@ -328,5 +538,25 @@ def run():
     return 1 if breached else 0
 
 
+def main(argv):
+    global SEED
+    import argparse
+    ap = argparse.ArgumentParser(description="하루카 — MIA 공격 시뮬레이션")
+    ap.add_argument("--list", action="store_true", help="공격 목록만 보여 준다")
+    ap.add_argument("--only", metavar="글자", help="이름에 이 글자가 들어간 공격만")
+    ap.add_argument("--seed", type=int, default=SEED, help="퍼징 씨앗 (기본 %(default)s)")
+    a = ap.parse_args(argv)
+    SEED = a.seed
+    picked = [t for t in ATTACKS if not a.only or a.only in t[0]]
+    if a.list:
+        for i, (name, desc, _) in enumerate(ATTACKS, 1):
+            print("%2d. %s — %s" % (i, name, desc))
+        return 0
+    if not picked:
+        print("'%s' 가 들어간 공격이 없다. --list 로 이름을 볼 것." % a.only)
+        return 2
+    return run(picked)
+
+
 if __name__ == "__main__":
-    sys.exit(run())
+    sys.exit(main(sys.argv[1:]))
