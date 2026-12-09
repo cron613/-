@@ -136,7 +136,12 @@ func looksLikeBrokenMia(data []byte) bool {
 // atomicWrite: 임시 파일에 다 쓰고 디스크에 내려쓴(Sync) 뒤에만 바꿔치기. 실패하면 임시 파일을 지운다.
 func atomicWrite(path string, data []byte) error {
 	tmp := path + ".tmp"
-	f, err := os.Create(tmp)
+	// .tmp 자리에 미리 심어 둔 바로가기(심볼릭·하드 링크)를 따라가 다른 파일을 덮어쓰지 않게:
+	// 있던 것은 이름만 지우고, 새 파일로만 연다(O_EXCL). 파이썬 mia_letter._atomic_write 와 같은 규칙. (하루카: 바로가기 덮어쓰기)
+	if err := os.Remove(tmp); err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	f, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o666)
 	if err != nil {
 		return err
 	}

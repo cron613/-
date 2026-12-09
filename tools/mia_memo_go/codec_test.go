@@ -354,3 +354,38 @@ func TestPythonVectors(t *testing.T) {
 		}
 	}
 }
+
+// 하루카: 편지.mia.tmp 자리에 다른 파일을 가리키는 바로가기를 심어 두고 저장시킨다.
+// 고치기 전에는 os.Create 가 링크를 따라가 가리키던 파일을 편지 내용으로 덮어썼다.
+func TestAtomicWriteDoesNotFollowPlantedTmpLink(t *testing.T) {
+	for _, kind := range []string{"symlink", "hardlink"} {
+		dir := t.TempDir()
+		victim := filepath.Join(dir, "소중한 파일.txt")
+		if err := os.WriteFile(victim, []byte("지우면 안 되는 것"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		letter := filepath.Join(dir, "언니에게.mia")
+		var err error
+		if kind == "symlink" {
+			err = os.Symlink(victim, letter+".tmp")
+		} else {
+			err = os.Link(victim, letter+".tmp")
+		}
+		if err != nil {
+			t.Logf("%s 를 만들 수 없어 건너뜀: %v", kind, err)
+			continue
+		}
+		if err := atomicWrite(letter, []byte("하루카")); err != nil {
+			t.Fatalf("%s: 저장 실패: %v", kind, err)
+		}
+		if b, _ := os.ReadFile(victim); string(b) != "지우면 안 되는 것" {
+			t.Fatalf("%s: 바로가기를 따라가 다른 파일을 덮어씀: %q", kind, b)
+		}
+		if fi, err := os.Lstat(letter); err != nil || fi.Mode()&os.ModeSymlink != 0 {
+			t.Fatalf("%s: 편지 자리가 진짜 파일이 아님: %v", kind, err)
+		}
+		if b, _ := os.ReadFile(letter); string(b) != "하루카" {
+			t.Fatalf("%s: 편지 내용이 다름: %q", kind, b)
+		}
+	}
+}

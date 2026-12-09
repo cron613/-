@@ -1103,8 +1103,15 @@ def _atomic_write(path, data):
     디스크가 꽉 차거나 쓰는 도중 꺼져도 원래 편지는 그대로 남고, 반쯤 쓴 .tmp 도 남기지 않는다.
     (시험: tests/test_native_faults.py — C 로 만든 장애 주입으로 write·fsync·rename 을 실패시킨다)"""
     tmp = path + ".tmp"
+    # .tmp 자리에 미리 심어 둔 바로가기(심볼릭·하드 링크)를 따라가 다른 파일을 덮어쓰지 않게:
+    # 있던 것은 이름만 지우고(가리키던 파일은 그대로), 새 파일로만 연다(O_EXCL — 그 사이 다시 생기면 실패). (하루카: 바로가기 덮어쓰기)
     try:
-        with open(tmp, "wb") as f:
+        os.remove(tmp)
+    except FileNotFoundError:
+        pass
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        with os.fdopen(os.open(tmp, flags, 0o666), "wb") as f:
             f.write(data)
             f.flush()
             try:

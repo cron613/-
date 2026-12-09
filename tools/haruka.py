@@ -421,6 +421,49 @@ def attack_mutation_fuzz():
     return BLOCKED, "변형 %d개 전부 글 또는 MiaFormatError (seed %d)" % (tries, SEED)
 
 
+def attack_planted_tmp_link():
+    """같은 컴퓨터를 쓰는 다른 사람(또는 악성 프로그램)이 저장 폴더의 「언니에게.mia.tmp」 자리에
+    다른 파일을 가리키는 바로가기(심볼릭 링크·하드 링크)를 심어 둔다. 게임이 다음에 편지를 저장하면
+    .tmp 를 열 때 링크를 따라가, 가리키던 파일을 편지 내용으로 덮어쓰게 된다(고치기 전에는 그랬다).
+    가리키던 파일은 그대로, 편지 자리에는 진짜 파일이 있어야 한다. 링크를 만들 권한이 없으면(윈도우 일반 계정) 건너뛴다."""
+    import mia_letter as L
+    tried = []
+    for kind, make in (("심볼릭 링크", os.symlink), ("하드 링크", os.link)):
+        d = tempfile.mkdtemp(prefix="haruka_")
+        try:
+            victim = os.path.join(d, "소중한 파일.txt")
+            with open(victim, "w", encoding="utf-8") as f:
+                f.write("지우면 안 되는 것")
+            path = os.path.join(d, L.NAME)
+            try:
+                make(victim, path + ".tmp")
+            except (OSError, NotImplementedError, AttributeError):
+                continue
+            tried.append(kind)
+            try:
+                L.write_text(path, "하루카가 심은 바로가기\n" + L.MARK + "\n")
+            except Exception as e:
+                return BREACHED, "[%s] 저장이 실패함(바로가기 하나로 편지 저장을 막을 수 있다): %s: %s" % (kind, type(e).__name__, e)
+            with open(victim, "rb") as f:
+                got = f.read()
+            if got != "지우면 안 되는 것".encode("utf-8"):
+                return BREACHED, "[%s] 바로가기를 따라가 다른 파일을 덮어씀 (%d바이트)" % (kind, len(got))
+            if os.path.islink(path):
+                return BREACHED, "[%s] 편지 자리가 바로가기로 바뀜" % kind
+            if "하루카가 심은" not in L.read_text(path):
+                return BREACHED, "[%s] 편지가 제대로 저장되지 않음" % kind
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    if not tried:
+        return SKIPPED, "이 컴퓨터에서는 링크를 만들 권한이 없어 건너뜀"
+    return BLOCKED, "%s — 심어 둔 바로가기만 지우고, 가리키던 파일은 그대로" % "·".join(tried)
+
+
+def attack_go_planted_tmp_link():
+    """같은 공격을 MIA 메모장(Go)의 저장(atomicWrite)에."""
+    return _go_test("TestAtomicWriteDoesNotFollowPlantedTmpLink")
+
+
 # ------------------------------------------------------------------ Go 쪽 공격 (MIA 메모장 · 수리기사)
 def _go_test(name):
     go = shutil.which("go")
@@ -478,6 +521,8 @@ ATTACKS = [
     ("학교 컴퓨터: 편지 읽기 전용", "편지 파일을 읽기 전용으로 만든다(윈도우 규칙 + 가능하면 진짜 OS 권한)", attack_readonly_save_folder),
     ("위조 편지: 깨진 글", "CRC·HMAC·GCM 은 다 맞고 글만 UTF-8 이 아닌 v1·v2·v3 편지를 게임에 열게 한다", attack_forged_letters),
     ("압축 폭탄", "300KB 짜리 v1 편지가 풀리면 256MB — 메모리를 터뜨린다", attack_zip_bomb),
+    ("바로가기 덮어쓰기", "「언니에게.mia.tmp」 자리에 다른 파일로 가는 링크를 심고 편지를 저장시킨다", attack_planted_tmp_link),
+    ("메모장 바로가기 덮어쓰기", "같은 링크 공격을 MIA 메모장 저장에 (Go)", attack_go_planted_tmp_link),
     ("편지 변형 퍼징", "진짜 v1·v2·v3 편지를 자르고 뒤집고 덮어써 수백 번 던진다", attack_mutation_fuzz),
     ("수리기사 백업 실패", "상한 원본을 옆에 두는 자리를 막아 백업 자체를 실패시킨다 (Go)", attack_repair_backup_failure),
     ("수리기사 인자 공격", "'repair --dry-run'(경로 없음)으로 Go CLI 인자 파싱을 공격한다 (Go)", attack_cli_index_panic),
