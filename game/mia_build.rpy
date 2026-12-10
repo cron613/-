@@ -10,7 +10,9 @@ init python:
 
     ## 게임 폴더 맨 위의 개발용 자료(음향 데모, 문서, 브라우저 도구, 시험, 기록)
     for _pat in ("*.mp3", "*.wav", "START_HERE.md", "CHANGELOG.md", "README.txt", "README.md", ".gitignore", "errors.txt", "log.txt", "traceback.txt",
-                 "ai/**", "docs/**", "studio/**", "screen-studio/**", "tests/**", "tools/**"):
+                 "ai/**", "docs/**", "studio/**", "screen-studio/**", "tests/**", "tools/**",
+                 ## 개발 중 생기는 잡다한 산출물(그래프 도구 출력, 테스트 결과 보관본) — 소스가 아니라 실수로라도 배포판에 들어가면 안 됨
+                 "graphify-out/**", "test-results*", "DESIGN-IS-*/**"):
         build.classify(_pat, None)
 
     ## 난독화: 배포판에는 대본 원본(.rpy)을 넣지 않고, 컴파일된 대본(.rpyc)을 mia.rpa 하나로 묶는다.
