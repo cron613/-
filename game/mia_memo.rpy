@@ -219,7 +219,12 @@ init 999 python:
             self.load()
 
         def load(self):
-            if self.word:
+            letter_ok = True
+            if _mia_authz is not None:
+                letter_ok, _reason = _mia_authz.check_letter_request(mia_letter_path(), config.savedir)
+            if not letter_ok:
+                text = None   # 기존 "파일을 찾을 수 없음" 줄로 그대로 흘러간다 — 새 문구를 만들지 않는다
+            elif self.word:
                 try:
                     text, info = _mia_letter_codec.read_sealed(mia_letter_path(), self.word)
                     self.sealed = info["sealed"]

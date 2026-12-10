@@ -23,6 +23,7 @@ init python:
     _mia_sp = mia_import("subprocess", MiaMissingModule("subprocess"))
     ## 편지 모듈을 못 불러오면 편지만 빠진다(이야기는 끝까지) — game/mia_fallback.rpy
     _mia_letter_codec = mia_import("mia_letter") or MiaLetterUnavailable()
+    _mia_authz = mia_import("mia_authz")  # 못 불러와도 편지는 그대로 동작한다(이 확인 없이도)
 
     # ---------- 1. 편지 ----------
     ## 엔딩을 보면 저장 폴더에 "언니에게.mia"를 쓴다. 다른 폴더는 절대 건드리지 않는다.
@@ -49,6 +50,10 @@ init python:
 
     def mia_letter_load(word=None):
         """편지 내용(문자열). 없으면 None, 말이 없거나 틀리면 False, 깨졌으면 빈 문자열."""
+        if _mia_authz is not None:
+            ok, _reason = _mia_authz.check_letter_request(mia_letter_path(), config.savedir)
+            if not ok:
+                return None   # 기존 "파일을 찾을 수 없음" 문구와 같은 자리로 — 새 문구를 만들지 않는다
         try:
             return _mia_letter_codec.read_text(mia_letter_path(), word=word)
         except _mia_letter_codec.MiaWordError:
@@ -118,6 +123,10 @@ init python:
     def mia_letter_save(text, word=None, remember=True):
         """word 가 있으면 둘만 아는 말로 잠그고 미아의 인장(SLH-DSA)을 찍는다.
         remember=False: 메모장에서 저장할 때. 게임은 파일이 바뀐 것을 '답장'으로 알아채야 하므로 기억하지 않는다."""
+        if _mia_authz is not None:
+            ok, reason = _mia_authz.check_letter_request(mia_letter_path(), config.savedir)
+            if not ok:
+                raise _mia_authz.MiaAuthzError(reason)   # 부른 쪽이 이미 Exception 을 narrative-safe 하게 처리한다
         _mia_letter_codec.write_text(mia_letter_path(), text, mtime=_mia_letter_mtime(), word=word)
         try:   # 자체 수리용 예비본 (mia_repair.rpy)
             import shutil as _mia_sh
