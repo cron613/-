@@ -1,0 +1,5 @@
+.zig-cache/
+zig-out/
+mia_verify.exe
+mia_verify.pdb
+mia_verify

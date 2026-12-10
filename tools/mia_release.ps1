@@ -23,6 +23,7 @@ param(
     [string]$Out = '',                         # 결과 폴더 (기본: 프로젝트 옆 "MIA_배포")
     [switch]$BuildMemo,                        # MIA 메모장 7개를 다시 빌드
     [string]$Go = 'go',                        # go.exe 경로
+    [string]$Zig = 'zig',                      # zig.exe 경로(학교판 검증 도구 mia_verify 빌드용)
     [switch]$SkipLint
 )
 
@@ -58,6 +59,8 @@ if (-not $RenPy -or -not (Test-Path -LiteralPath $RenPy)) {
 }
 $goCommand = Get-Command $Go -CommandType Application -ErrorAction SilentlyContinue
 if (-not $goCommand) { Fail "학교용 메모장을 빌드할 Go 실행 파일을 찾을 수 없습니다: $Go" }
+$zigCommand = Get-Command $Zig -CommandType Application -ErrorAction SilentlyContinue
+if (-not $zigCommand) { Fail "학교판 검증 도구(mia_verify)를 빌드할 Zig 실행 파일을 찾을 수 없습니다: $Zig" }
 
 $python = Get-Command python -ErrorAction SilentlyContinue
 if (-not $python) { $python = Get-Command py -ErrorAction SilentlyContinue }
@@ -157,6 +160,19 @@ foreach ($devMemoName in @('MIA 메모장', 'MIA 메모장 브라우저로 열�
     $devMemoPath = Join-Path $unpack $devMemoName
     if (Test-Path -LiteralPath $devMemoPath -PathType Leaf) { Remove-Item -LiteralPath $devMemoPath -ErrorAction Stop }
 }
+
+# 학교판 메모장이 부르는 독립 검증 도구(Zig) — 배포 무결성(아래 integrity make 가 만드는
+# 기준 그대로 재사용)과 .mia 머리말 형식만 본다. 무결성 기준을 만들기 전에 넣어야
+# mia_verify.exe 자기 자신도 그 기준에 포함된다.
+$verifyRoot = Join-Path $Project 'tools\mia_verify_zig'
+$verifyPath = Join-Path $unpack 'mia_verify.exe'
+Push-Location -LiteralPath $verifyRoot
+try {
+    & $zigCommand.Source build-exe (Join-Path $verifyRoot 'src\main.zig') -OReleaseSafe --name mia_verify "-femit-bin=$verifyPath"
+    if ($LASTEXITCODE -ne 0) { Fail 'mia_verify(Zig 검증 도구) 빌드에 실패했습니다.' }
+} finally { Pop-Location }
+$verifyPdb = Join-Path $unpack 'mia_verify.pdb'
+if (Test-Path -LiteralPath $verifyPdb) { Remove-Item -LiteralPath $verifyPdb }
 
 $integrity = Join-Path $PSScriptRoot 'mia_integrity.ps1'
 & $integrity make $unpack
