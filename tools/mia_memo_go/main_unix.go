@@ -11,6 +11,10 @@ import (
 
 func main() {
 	setupMemory()
+	if schoolMemo {
+		os.Stderr.WriteString("학교 배포판에서는 게임 내 메모장을 사용하세요.\n")
+		os.Exit(2)
+	}
 	if runCLI(os.Args) {
 		return
 	}

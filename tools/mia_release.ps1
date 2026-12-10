@@ -8,7 +8,7 @@
   3. (-BuildMemo 일 때) MIA 메모장 다시 빌드   Go 필요. -Go 로 go.exe 경로를 주면 그것을 쓴다(Windows 7·8 이면 Go 1.20)
   4. Ren'Py 스크립트 오류 검사(lint)       -SkipLint 로 건너뜀
   5. Ren'Py 배포판 빌드 (PC: Windows and Linux)
-  6. 배포판 압축을 풀고, 그 폴더에 무결성 기준(MIA_무결성.json)을 만든 뒤 바로 검사
+  6. 배포판 압축을 풀고 학교용 Windows 메모장을 넣은 뒤 무결성 기준을 만들고 검사
   7. 축제 컴퓨터로 옮길 압축파일 하나(MIA_축제.zip)를 만든다
 
   하나라도 실패하면 거기서 멈추고 무엇이 실패했는지 알려 준다.
@@ -56,6 +56,8 @@ Write-Host ("  결과 폴더: " + $Out)
 if (-not $RenPy -or -not (Test-Path -LiteralPath $RenPy)) {
     Fail ("Ren'Py 를 찾을 수 없습니다. -RenPy 로 renpy.exe 경로를 주거나 환경 변수 MIA_RENPY 를 설정하세요.")
 }
+$goCommand = Get-Command $Go -CommandType Application -ErrorAction SilentlyContinue
+if (-not $goCommand) { Fail "학교용 메모장을 빌드할 Go 실행 파일을 찾을 수 없습니다: $Go" }
 
 $python = Get-Command python -ErrorAction SilentlyContinue
 if (-not $python) { $python = Get-Command py -ErrorAction SilentlyContinue }
@@ -135,6 +137,27 @@ if (-not (Test-Path -LiteralPath $unpack)) {
     $unpack = (Get-ChildItem -LiteralPath $Out -Directory | Where-Object { $_.Name -ne '_renpy' } |
                Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
 }
+
+# Keep the developer memo binaries in the repository for tooling and tests.
+# The school archive always receives the native, restricted build.
+$memoRoot = Join-Path $Project 'tools\mia_memo_go'
+$schoolMemoPath = Join-Path $unpack 'MIA 메모장.exe'
+$memoBuildEnv = @{ GOOS = $env:GOOS; GOARCH = $env:GOARCH; CGO_ENABLED = $env:CGO_ENABLED }
+try {
+    $env:GOOS = 'windows'; $env:GOARCH = 'amd64'; $env:CGO_ENABLED = '0'
+    Push-Location -LiteralPath $memoRoot
+    try {
+        & $goCommand.Source build -tags mia_school -buildvcs=false -trimpath -ldflags '-H windowsgui' -o $schoolMemoPath .
+        if ($LASTEXITCODE -ne 0) { Fail '학교용 메모장 빌드에 실패했습니다.' }
+    } finally { Pop-Location }
+} finally {
+    $env:GOOS = $memoBuildEnv.GOOS; $env:GOARCH = $memoBuildEnv.GOARCH; $env:CGO_ENABLED = $memoBuildEnv.CGO_ENABLED
+}
+foreach ($devMemoName in @('MIA 메모장', 'MIA 메모장 브라우저로 열기.bat')) {
+    $devMemoPath = Join-Path $unpack $devMemoName
+    if (Test-Path -LiteralPath $devMemoPath -PathType Leaf) { Remove-Item -LiteralPath $devMemoPath -ErrorAction Stop }
+}
+
 $integrity = Join-Path $PSScriptRoot 'mia_integrity.ps1'
 & $integrity make $unpack
 if ($LASTEXITCODE -ne 0) { Fail '무결성 기준을 만들지 못했습니다.' }

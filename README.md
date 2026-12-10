@@ -17,7 +17,7 @@
 
 ## 빌드 (개발)
 
-[Ren'Py 8.5.3 SDK](https://www.renpy.org/) 가 필요합니다.
+[Ren'Py 8.5.3 SDK](https://www.renpy.org/)와 학교용 메모장을 빌드할 Go가 필요합니다.
 
 ```
 setx MIA_RENPY "C:\경로\renpy-8.5.3-sdk\renpy.exe"

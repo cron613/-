@@ -50,6 +50,21 @@ func letterPlaces() []string {
 	return places
 }
 
+func schoolLetterArgs(args []string) bool {
+	if len(args) == 1 {
+		return true
+	}
+	if len(args) != 2 || !filepath.IsAbs(args[1]) {
+		return false
+	}
+	for _, dir := range letterPlaces() {
+		if strings.EqualFold(filepath.Clean(args[1]), filepath.Join(dir, letterName)) {
+			return true
+		}
+	}
+	return false
+}
+
 // findLetter: 명령줄 인자 → 저장 폴더들
 func findLetter(args []string) string {
 	if len(args) > 1 && args[1] != "" {

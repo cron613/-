@@ -1,6 +1,10 @@
+//go:build !mia_school
+
 package main
 
 import "os"
+
+const schoolMemo = false
 
 // runCLI 는 시험용 명령을 처리한다. 처리했으면 true.
 //

@@ -28,7 +28,8 @@
 
 | 할 일 | 명령 | 필요한 것 |
 |---|---|---|
-| 축제용 배포판 만들기 | `tools\release.bat` | Ren'Py SDK (경로: 환경 변수 `MIA_RENPY` 또는 `-RenPy`) |
+| 축제용 배포판 만들기 | `tools\release.bat` | Go 및 Ren'Py SDK (경로: 환경 변수 `MIA_RENPY` 또는 `-RenPy`) |
+| 개발용 편지 도구 | `python tools/mia_letter_cli.py --help` | 파이썬 |
 | 메모장 다시 빌드 | `tools\memo_build.bat` | Go |
 | 무결성 기준 만들기·검사 | `tools\integrity.bat make|check <폴더>` | 없음 |
 | 처음 상태로 되돌리기 | `tools\clean.bat` | 없음 |

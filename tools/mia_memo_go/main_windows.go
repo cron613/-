@@ -615,6 +615,10 @@ func main() {
 			args = append(args, a)
 		}
 	}
+	if schoolMemo && (web || !schoolLetterArgs(args)) {
+		msgBox("학교 배포판에서는 게임 저장 폴더의 편지만 열 수 있습니다.", mbIconWarning)
+		os.Exit(2)
+	}
 	if repairOnly {
 		runRepairUI(findLetterForRepair(args))
 		return
@@ -630,7 +634,7 @@ func main() {
 	m.name = filepath.Base(m.path)
 	var text string
 	var err error
-	if web {
+	if !schoolMemo && web {
 		// 브라우저 화면이 직접 말을 묻는다(안 열리면 수리기사가 같은 말로 살펴본다)
 		var report string
 		if text, m.path, report, err = prepareWeb(m.path); err != nil {
@@ -672,7 +676,11 @@ func main() {
 	}
 	wc.cbSize = uint32(unsafe.Sizeof(wc))
 	if atom, _, _ := pRegisterClassExW.Call(uintptr(unsafe.Pointer(&wc))); atom == 0 {
-		runWeb(m.path, text) // 창을 못 만들면 브라우저로
+		if schoolMemo {
+			os.Exit(1)
+		} else {
+			runWeb(m.path, text) // 창을 못 만들면 브라우저로
+		}
 		return
 	}
 
@@ -689,7 +697,11 @@ func main() {
 	m.hwnd, _, _ = pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16(m.name+" - MIA 메모장"))),
 		wsOverlappedWindow, cwUseDefault, cwUseDefault, uintptr(ww), uintptr(wh), 0, buildMenu(), inst, 0)
 	if m.hwnd == 0 {
-		runWeb(m.path, text) // 창을 못 만들면 브라우저로
+		if schoolMemo {
+			os.Exit(1)
+		} else {
+			runWeb(m.path, text) // 창을 못 만들면 브라우저로
+		}
 		return
 	}
 
