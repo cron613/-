@@ -619,8 +619,24 @@ func main() {
 		msgBox("학교 배포판에서는 게임 저장 폴더의 편지만 열 수 있습니다.", mbIconWarning)
 		os.Exit(2)
 	}
+	// 학교 배포판은 Zig 검증 도구로 배포 전체의 무결성을 한 번 더(독립적으로) 확인한다.
+	// 검증 도구가 없거나·시간 초과·응답이 깨졌거나 하면 전부 거부로 본다 — 이 시점에는
+	// 아직 어떤 편지도 읽거나 고치지 않았으므로, 거부돼도 잃는 파일이 없다.
+	if schoolMemo {
+		if err := verifyDeployment(); err != nil {
+			msgBox(err.Error(), mbIconWarning)
+			os.Exit(2)
+		}
+	}
 	if repairOnly {
-		runRepairUI(findLetterForRepair(args))
+		p := findLetterForRepair(args)
+		if p != "" {
+			if err := verifyLetterFormat(p); err != nil {
+				msgBox(err.Error(), mbIconWarning)
+				os.Exit(2)
+			}
+		}
+		runRepairUI(p)
 		return
 	}
 	m.path = findLetter(args)
@@ -630,6 +646,10 @@ func main() {
 	if m.path == "" {
 		msgBox(letterName+notFoundText+"\n게임에서 엔딩을 보면 저장 폴더에 생깁니다.", mbIconWarning)
 		return
+	}
+	if err := verifyLetterFormat(m.path); err != nil {
+		msgBox(err.Error(), mbIconWarning)
+		os.Exit(2)
 	}
 	m.name = filepath.Base(m.path)
 	var text string
