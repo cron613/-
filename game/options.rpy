@@ -192,6 +192,7 @@ init python:
     build.classify('MIA 메모장', 'linux')
     build.executable('MIA 메모장')
     build.classify('tools/**', None)  # tools/memo_builds 의 다른 OS용 메모장도 여기
+    build.classify('launcher.exe', None)  # 이 배포판 자체를 담아 만드는 런처 — 그 안에 또 넣으면 안 됨
 
     ## To archive files, classify them as 'archive'.
 

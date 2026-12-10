@@ -1,0 +1,6 @@
+# 빌드로 만드는 것 — 커밋하면 저장소가 수십 MB씩 커진다(이 프로젝트의 다른 실행 파일과 달리
+# game.zip 은 소스가 아니라 Ren'Py 가 만든 배포판 그 자체라 git 에 안 둔다). 필요할 때
+# tools\mia_launcher_build.ps1 로 다시 만든다.
+game.zip
+launcher.exe
+MIA/
