@@ -2,5 +2,12 @@
 # game.zip 은 소스가 아니라 Ren'Py 가 만든 배포판 그 자체라 git 에 안 둔다). 필요할 때
 # tools\mia_launcher_build.ps1 로 다시 만든다.
 game.zip
+game.tar.zst
+manifest.json
+manifest.sig
 launcher.exe
 MIA/
+
+# 서명용 비밀키 — 절대 git 에 올리지 않는다. genkey 로 한 번 만들고 이 컴퓨터에만 둔다.
+.private/
+signing_key.bin
