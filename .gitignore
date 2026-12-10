@@ -18,3 +18,9 @@ MIA_무결성.json
 mia_errors.sqlite3*
 mia_errors.jsonl*
 test-results/
+test-results*/
+test-results*.zip
+tools/mia_memo_go/memo
+tools/mia_memo_go/memo.exe
+graphify-out/
+/DESIGN-IS-*/
