@@ -292,3 +292,19 @@ test "verifyDeploy rejects a missing manifest" {
     const r = try verifyDeploy(io, allocator, path_buf[0..len]);
     try std.testing.expect(!r.ok);
 }
+
+test "verifyDeploy rejects a corrupted (not just missing) manifest" {
+    const allocator = std.testing.allocator;
+    const io = std.testing.io;
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+
+    try tmp.dir.writeFile(io, .{ .sub_path = "a.txt", .data = "hello" });
+    // 유효한 JSON 이 아니다 — "손상"과 "없음"은 서로 다른 실패라서 따로 시험한다.
+    try tmp.dir.writeFile(io, .{ .sub_path = "MIA_\xeb\xac\xb4\xea\xb2\xb0\xec\x84\xb1.json", .data = "{ 이건 JSON 이 아님 ..." });
+
+    var path_buf: [std.Io.Dir.max_path_bytes]u8 = undefined;
+    const len = try tmp.dir.realPath(io, &path_buf);
+    const r = try verifyDeploy(io, allocator, path_buf[0..len]);
+    try std.testing.expect(!r.ok);
+}
