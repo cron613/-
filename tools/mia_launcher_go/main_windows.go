@@ -440,7 +440,7 @@ func main() {
 	}()
 
 	if slices.Contains(os.Args[1:], "--uninstall") {
-		runUninstall()
+		runUninstall(slices.Contains(os.Args[1:], "--silent"))
 		return
 	}
 

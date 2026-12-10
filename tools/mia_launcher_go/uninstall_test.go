@@ -34,6 +34,13 @@ func TestRegisterUninstallWritesExpectedValues(t *testing.T) {
 	if !strings.Contains(uninstallString, "--uninstall") {
 		t.Fatalf("UninstallString 이 이상하다: %q", uninstallString)
 	}
+	quietUninstallString, _, err := k.GetStringValue("QuietUninstallString")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(quietUninstallString, "--uninstall") || !strings.Contains(quietUninstallString, "--silent") {
+		t.Fatalf("QuietUninstallString 이 이상하다: %q", quietUninstallString)
+	}
 	loc, _, err := k.GetStringValue("InstallLocation")
 	if err != nil || loc != `C:\시험\MIA` {
 		t.Fatalf("InstallLocation 이 안 맞는다: %v %q", err, loc)

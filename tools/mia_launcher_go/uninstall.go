@@ -33,6 +33,7 @@ func registerUninstall(destDir string, installedBytes int64) {
 	defer k.Close()
 	k.SetStringValue("DisplayName", "MIA — 嘉夢(가몽)")
 	k.SetStringValue("UninstallString", fmt.Sprintf(`"%s" --uninstall`, exe))
+	k.SetStringValue("QuietUninstallString", fmt.Sprintf(`"%s" --uninstall --silent`, exe))
 	k.SetStringValue("DisplayIcon", exe)
 	k.SetStringValue("InstallLocation", destDir)
 	k.SetStringValue("Publisher", "cron613")
@@ -47,21 +48,26 @@ func unregisterUninstall() {
 	registry.DeleteKey(registry.CURRENT_USER, uninstallKeyPath)
 }
 
-// runUninstall 은 "launcher.exe --uninstall" 로 실행됐을 때 돈다 — 설치 마법사
-// 창은 전혀 띄우지 않는다.
-func runUninstall() {
+// runUninstall 은 "launcher.exe --uninstall[ --silent]" 로 실행됐을 때 돈다 —
+// 설치 마법사 창은 전혀 띄우지 않는다. silent 면 확인·완료 대화상자를 건너뛴다
+// (레지스트리의 QuietUninstallString, 자동/무인 제거용). 실패했을 때의 오류
+// 창은 silent 에서도 보여준다 — 달리 알릴 방법(로그 파일 등)이 없어서, 조용히
+// 삼키면 사용자가 왜 폴더가 안 지워졌는지 알 길이 없어진다.
+func runUninstall(silent bool) {
 	exe, err := os.Executable()
 	if err != nil {
 		exe, _ = filepath.Abs(os.Args[0])
 	}
 	destDir := filepath.Join(filepath.Dir(exe), "MIA")
 
-	r, _, _ := pMessageBoxW.Call(0,
-		uintptr(unsafe.Pointer(u16("\"MIA — 嘉夢(가몽)\"을 제거하시겠습니까?\n\""+destDir+"\" 폴더가 지워집니다."))),
-		uintptr(unsafe.Pointer(u16("MIA 제거"))),
-		mbYesNo|mbIconQuestion)
-	if r != idYes {
-		return
+	if !silent {
+		r, _, _ := pMessageBoxW.Call(0,
+			uintptr(unsafe.Pointer(u16("\"MIA — 嘉夢(가몽)\"을 제거하시겠습니까?\n\""+destDir+"\" 폴더가 지워집니다."))),
+			uintptr(unsafe.Pointer(u16("MIA 제거"))),
+			mbYesNo|mbIconQuestion)
+		if r != idYes {
+			return
+		}
 	}
 
 	unregisterUninstall()
@@ -71,7 +77,9 @@ func runUninstall() {
 			uintptr(unsafe.Pointer(u16("MIA 제거"))), mbIconError)
 		return
 	}
-	pMessageBoxW.Call(0,
-		uintptr(unsafe.Pointer(u16("제거를 마쳤습니다."))),
-		uintptr(unsafe.Pointer(u16("MIA 제거"))), mbIconInfo)
+	if !silent {
+		pMessageBoxW.Call(0,
+			uintptr(unsafe.Pointer(u16("제거를 마쳤습니다."))),
+			uintptr(unsafe.Pointer(u16("MIA 제거"))), mbIconInfo)
+	}
 }
